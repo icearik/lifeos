@@ -54,4 +54,6 @@ jobs:
           PY
 
       - name: Run tests
+        env:
+          PYTHONPATH: ../..    
         run: python -m pytest tests/ -v

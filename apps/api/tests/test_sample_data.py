@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, "/scripts")
 
-from generate_sample_data import generate_transactions
+from scripts.generate_sample_data import generate_transactions
 
 
 def test_generator_is_deterministic():
