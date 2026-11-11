@@ -4,7 +4,7 @@
 
 LifeOS is a portfolio and engineering project combining **data engineering**, **backend development**, and **AI engineering**. The long-term goal is to ingest personal data from multiple sources, build trustworthy analytical datasets, and provide a conversational assistant that can answer questions using both structured metrics and retrieved documents.
 
-> **Project status:** Sprint 1 — infrastructure and data-model foundation. Features described under *Roadmap* are planned, not yet implemented.
+> **Project status:** Sprint 2 — CSV ingestion implementation added to the Sprint 1 foundation. Database migration and end-to-end tests must be run in your environment before considering Sprint 2 verified. Roadmap items beyond Sprint 2 remain planned.
 
 ## Why LifeOS?
 
@@ -14,19 +14,24 @@ The initial domain is **personal finance transactions**, using **synthetic data*
 
 ## Architecture
 
-### Sprint 1 — implemented foundation
+### Sprints 1–2 — foundation and ingestion implementation
 
 ```mermaid
 flowchart LR
-    Client[API Client] --> API[FastAPI Service]
-    API --> DB[(PostgreSQL 16)]
-    Generator[Synthetic CSV Generator] --> CSV[Local Sample CSV Files]
-    Schema[SQL Schema Initialization] --> DB
+    Generator[Synthetic CSV Generator] --> CSV[Local CSV Files]
+    CSV --> CLI[Ingestion CLI]
+    CLI --> Parser[Source Adapters and Validation]
+    Parser --> PG[(PostgreSQL 16)]
+    PG --> Raw[Raw Transactions]
+    PG --> Normalized[Normalized Transactions]
+    PG --> Audit[Ingestion Runs]
+    Client[API Client] --> API[FastAPI Health Endpoints]
+    API --> PG
     Tests[pytest / GitHub Actions] --> API
-    Tests --> DB
+    Tests --> PG
 ```
 
-The generator currently produces sample CSV files; loading those files into the database is a later ingestion milestone.
+Sprint 2 introduces a command-line importer with two CSV adapters, transaction validation, SHA-256 file hashing, PostgreSQL advisory locks, atomic writes, source-ID deduplication, and ingestion audit records. It is **not** yet a public file-upload API or scheduled pipeline.
 
 ### Target architecture — planned
 
@@ -55,7 +60,7 @@ The planned AI layer will distinguish **structured analytical queries** (answere
 | Local infrastructure | Docker, Docker Compose | Sprint 1 |
 | Testing | pytest | Sprint 1 |
 | Continuous integration | GitHub Actions | Sprint 1 |
-| Data ingestion | Python CSV ingestion with idempotency | Planned |
+| Data ingestion | Python CSV adapters, validation, idempotent CLI | Sprint 2 implementation |
 | Data transformations | dbt | Planned |
 | Orchestration | Dagster | Planned |
 | Semantic retrieval | Embeddings, pgvector / vector search | Planned |
@@ -67,19 +72,23 @@ The planned AI layer will distinguish **structured analytical queries** (answere
 ```text
 lifeos/
 ├── apps/
-│   └── api/                  # FastAPI application and API tests
+│   └── api/                  # FastAPI, ingestion CLI, and tests
 ├── database/
 │   └── init/
 │       └── 001_schema.sql   # Initial PostgreSQL schema
+│   └── migrations/
+│       └── 002_ingestion.sql # Sprint 2 schema additions
 ├── scripts/
 │   └── generate_sample_data.py
 ├── compose.yaml             # Local API and database services
+├── compose.sprint2.override.yaml # Additional development mounts
+├── README_SPRINT2.md        # Sprint 2 patch instructions
 ├── .github/
 │   └── workflows/           # CI configuration
 └── README.md
 ```
 
-Additional configuration and test files live within these directories. The structure will evolve as ingestion, transformations, orchestration, and AI capabilities are introduced.
+The Sprint 2 implementation lives in `apps/api/app/ingestion/{core.py,cli.py}` with tests in `apps/api/tests/test_ingestion.py`. Additional configuration and test files live within these directories. The structure will evolve as ingestion, transformations, orchestration, and AI capabilities are introduced.
 
 ## Getting Started
 
@@ -133,6 +142,64 @@ docker compose exec db psql -U <DB_USER> -d <DB_NAME> -c '\dt'
 
 > **Note:** PostgreSQL initialization scripts run when the database volume is first created. Changing `001_schema.sql` does not automatically migrate an existing database. Do not delete a volume containing data you need to keep.
 
+### 5. Configure Sprint 2 ingestion (macOS / zsh)
+
+The Sprint 2 patch adds `apps/api/app/ingestion/`, `apps/api/tests/test_ingestion.py`, `database/migrations/002_ingestion.sql`, and `compose.sprint2.override.yaml`. Apply the patch to your existing Sprint 1 repository first. If an override file already exists, merge the new mounts rather than replacing it.
+
+```bash
+cp compose.sprint2.override.yaml compose.override.yaml
+docker compose up -d --build
+```
+
+**Apply the migration to an existing database** (this is separate from first-time schema initialization):
+
+```bash
+docker compose exec -T db \
+  psql -v ON_ERROR_STOP=1 -U lifeos -d lifeos \
+  < database/migrations/002_ingestion.sql
+```
+
+The migration adds `account_id`, `records_rejected`, and `error_code` to `ingestion_runs`, a uniqueness index for completed imports by account/source/file hash, and an index on run start time. It is designed to be rerunnable. Adjust the `psql` user and database if your local `.env` differs.
+
+### 6. Import synthetic transactions
+
+Generate data using the Sprint 1 script:
+
+```bash
+python3 scripts/generate_sample_data.py --count 1000
+```
+
+Create a demo account and copy the returned UUID:
+
+```bash
+docker compose exec -T db psql -U lifeos -d lifeos -Atc \
+  "INSERT INTO accounts(account_name, account_type) VALUES ('Demo Checking','checking') RETURNING account_id;"
+```
+
+Import the CSV, replacing `YOUR_UUID` with that account ID:
+
+```bash
+docker compose exec api python -m app.ingestion.cli \
+  /data/synthetic/transactions.csv \
+  --account-id YOUR_UUID --source demo --adapter lifeos
+```
+
+The first successful import returns `status: completed` and counts for records read and loaded. Repeat the same command to verify `status: skipped` and `records_loaded: 0` for the same account, source, and file bytes.
+
+For a different source layout, the `simple_bank` adapter accepts the columns `Transaction ID,Date,Description,Amount`, ISO-formatted dates, and signed USD amounts.
+
+### 7. Inspect ingestion runs and execute tests
+
+```bash
+docker compose exec db psql -U lifeos -d lifeos -c \
+  "SELECT status, records_read, records_loaded, error_code FROM ingestion_runs ORDER BY started_at DESC LIMIT 10;"
+
+docker compose exec -e RUN_DB_TESTS=1 api \
+  pytest tests/test_ingestion.py -v
+```
+
+These tests must pass in your environment before marking the Sprint 2 implementation as verified. The existing Sprint 1 CI configuration may need to be extended to apply `002_ingestion.sql` and execute the ingestion tests; do not assume the new tests run automatically in GitHub Actions.
+
 ### 5. Stop the services
 
 ```bash
@@ -143,7 +210,7 @@ This preserves the named database volume.
 
 ## Database Design
 
-Sprint 1 introduces four core tables:
+Sprint 1 introduces four core tables, extended by the Sprint 2 migration:
 
 | Table | Purpose |
 | --- | --- |
@@ -160,7 +227,9 @@ Key design decisions:
 - **Ingestion lineage** helps trace normalized records back to their source data.
 - **Uniqueness constraints and indexes** establish the foundation for duplicate prevention and efficient queries.
 
-The presence of these schema elements does **not** imply that a complete ingestion pipeline is already operational.
+Sprint 2 adds account-scoped file identity and structured error codes to `ingestion_runs`. The importer writes raw and normalized records within a database transaction; a failure rolls back the financial records and retains a failed ingestion-run audit entry.
+
+The importer checks for matching stable source transaction IDs within an account. If an existing ID has changed core financial values, it rejects the import rather than silently modifying historical data. Full correction/versioning support is planned.
 
 ## Synthetic Data
 
@@ -172,7 +241,7 @@ From the repository root, inspect the generator's supported arguments before run
 python scripts/generate_sample_data.py --help
 ```
 
-If the script does not implement `--help`, run it using the invocation specified in its source. Sample-data generation and database ingestion are separate concerns in Sprint 1.
+Synthetic generation and database ingestion are separate concerns: Sprint 2 adds a CLI importer for the generated CSV. Keep real financial exports outside the repository.
 
 ## Testing and CI
 
@@ -183,6 +252,7 @@ Tests cover the initial foundation, including:
 - Deterministic sample-data generation
 - Transaction amount/sign conventions
 - Uniqueness of generated identifiers
+- Sprint 2 CSV validation, duplicate handling, idempotency, rollback, and PostgreSQL ingestion behavior (run `test_ingestion.py` after applying the migration)
 
 Run the Python tests from the API directory (with the dependencies and database test environment configured):
 
@@ -193,13 +263,13 @@ python -m pytest tests/ -v
 
 Database integration tests require a reachable PostgreSQL instance, the initialized schema, and appropriate environment variables such as `DATABASE_URL` and `RUN_DB_TESTS=1`.
 
-The GitHub Actions workflow runs automated tests with a PostgreSQL 16 service. CI helps catch regressions as the system evolves.
+The Sprint 1 GitHub Actions workflow uses a PostgreSQL 16 service. **Sprint 2 CI coverage is not confirmed** until the workflow also applies the migration and runs the new integration tests.
 
 ## Engineering Principles
 
 1. **Correctness before intelligence.** Reliable AI insights depend on validated underlying data.
 2. **Raw data preservation.** Keep source payloads for replay, auditing, and debugging.
-3. **Idempotent processing.** Design future ingestion so reruns do not create duplicate records.
+3. **Idempotent processing.** Exact-file reruns are skipped; overlapping files reuse stable source IDs without duplicating transactions.
 4. **Testable boundaries.** Keep API, storage, ingestion, analytics, and AI components independently testable.
 5. **Incremental delivery.** Build working vertical slices rather than adding complexity before it is needed.
 6. **Privacy by design.** Develop with synthetic records and keep secrets and personal exports out of Git.
@@ -209,18 +279,28 @@ The GitHub Actions workflow runs automated tests with a PostgreSQL 16 service. C
 | Phase | Scope | Status |
 | --- | --- | --- |
 | Sprint 1 | Repository foundation, Docker Compose, FastAPI, PostgreSQL schema, synthetic generator, tests, CI | Foundation implemented |
-| Sprint 2 | CSV ingestion, validation, raw-to-normalized mapping, idempotency, ingestion run tracking | Planned |
+| Sprint 2 | CSV ingestion, validation, raw-to-normalized mapping, idempotency, ingestion run tracking | Implemented in patch; local verification pending |
 | Sprint 3 | dbt models, data quality checks, finance analytics and reusable metrics | Planned |
 | Sprint 4 | Dagster orchestration, retries, scheduling, backfills and observability | Planned |
 | Sprint 5 | Document ingestion, embeddings, retrieval and evaluated RAG | Planned |
 | Sprint 6 | AI-assisted analytical questions, guarded query tools and personal briefings | Planned |
 | Sprint 7 | Authentication, user workspaces, dashboard and conversational UI | Planned |
 
+### Sprint 2 ingestion guarantees and limitations
+
+- **Atomic per-file loading:** Financial writes commit together; failures roll back financial records while retaining a failed run record.
+- **Exact-file idempotency:** SHA-256 identifies identical file bytes within the same account and source; completed imports are skipped.
+- **Overlapping imports:** Existing stable source transaction IDs are not inserted again if their core fields match.
+- **Validation:** Required headers, source IDs, ISO dates, nonzero decimal amounts, signs, transaction types, and USD currency are checked.
+- **Concurrency:** PostgreSQL advisory locks serialize imports for a given account and source.
+- **Current limits:** USD only; stable source IDs required; 10 MiB and 100,000 rows per file; local CLI only.
+- **Not yet supported:** Automatic correction/versioning, quarantine of individual invalid rows, large-file streaming, scheduling, and a public upload endpoint. Failed files are rejected as a whole.
+
 ### Near-term acceptance goals
 
-- Load a CSV more than once without duplicating normalized transactions.
+- Verify the same CSV can be loaded more than once without duplicating normalized transactions.
 - Retain raw input and link it to ingestion runs.
-- Reject or quarantine invalid records with useful error information.
+- Reject invalid files with useful error information and preserve a failed-run audit record.
 - Produce reproducible, tested analytical metrics.
 - Demonstrate traceable answers from both structured data and retrieved documents.
 
@@ -234,4 +314,4 @@ LifeOS is designed as a practical demonstration of end-to-end engineering: model
 
 ---
 
-**Current focus:** Complete the ingestion layer before adding orchestration, analytics, and AI features.
+**Current focus:** Verify Sprint 2 ingestion and tests on macOS, extend CI to cover the migration, then build dbt analytics models in Sprint 3.
