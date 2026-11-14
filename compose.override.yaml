@@ -4,3 +4,6 @@ services:
       - ./apps/api/app:/code/app
       - ./apps/api/tests:/code/tests:ro
       - ./data/synthetic:/data/synthetic:ro
+      - ./scripts:/code/scripts:ro
+    environment:
+      PYTHONPATH: /code
