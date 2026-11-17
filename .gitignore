@@ -1,11 +1,81 @@
+# ==========================================
+# Environment variables and secrets
+# ==========================================
 .env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# ==========================================
+# Python environments and caches
+# ==========================================
 .venv/
+venv/
+env/
 __pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
 .pytest_cache/
-*.pyc
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.tox/
+.nox/
+
+# ==========================================
+# Testing and coverage
+# ==========================================
 .coverage
+.coverage.*
 htmlcov/
+coverage.xml
+junit.xml
+
+# ==========================================
+# dbt generated artifacts
+# ==========================================
+**/target/
+**/dbt_packages/
+**/logs/
+
+# ==========================================
+# Dagster local runtime
+# ==========================================
+.dagster/
+dagster_home/
+dagster_storage/
+
+# ==========================================
+# Private and generated data
+# ==========================================
 data/private/
 data/synthetic/*.csv
 !data/synthetic/.gitkeep
 *.dump
+*.backup
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# IDE and operating system
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Temporary files
+# ==========================================
+*.tmp
+*.temp
+*.log
+.cache/

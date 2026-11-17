@@ -14,7 +14,7 @@ This patch builds on Sprints 1–3, **including the Sprint 2.1 migration**. Appl
 
 ## macOS setup
 
-1. From the LifeOS repo root, extract `lifeos_sprint4_patch.zip` using `unzip -o ~/Downloads/lifeos_sprint4_patch.zip -d .`.
+1. From the LifeOS repo root, extract `lifeos_sprint4_patch.zip` using ``.
 2. Ensure PostgreSQL is running and migrations 001–003 have been applied. Ensure `data/synthetic/transactions.csv` exists, or generate it with `python3 scripts/generate_sample_data.py --count 1000`.
 3. Create an account (or reuse an existing one):
 
@@ -26,7 +26,7 @@ This patch builds on Sprints 1–3, **including the Sprint 2.1 migration**. Appl
 4. Start Dagster and PostgreSQL:
 
    ```bash
-   docker compose -f compose.yaml -f compose.sprint4.yaml --profile orchestration up -d --build db dagster
+   docker compose --profile orchestration up -d --build db dagster
    ```
 
 5. Open **http://localhost:3000**. Select `lifeos_pipeline` and launch a run with this YAML (replace the account UUID):
@@ -43,7 +43,7 @@ This patch builds on Sprints 1–3, **including the Sprint 2.1 migration**. Appl
 
 6. Confirm all three steps succeed. Re-run with the same configuration: ingestion should skip the exact file, while dbt and reconciliation still run. Check `analytics.mart_monthly_cashflow` and `analytics.mart_ingestion_reconciliation` in PostgreSQL.
 
-7. Stop without removing volumes: `docker compose -f compose.yaml -f compose.sprint4.yaml --profile orchestration down`.
+7. Stop without removing volumes: `docker compose --profile orchestration down`.
 
 ## Optional daily schedule
 

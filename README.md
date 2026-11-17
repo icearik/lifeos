@@ -76,13 +76,12 @@ lifeos/
 ├── infra/dbt/Dockerfile
 ├── scripts/generate_sample_data.py
 ├── compose.yaml
-├── compose.sprint3.yaml
-├── compose.sprint4.yaml
 ├── .github/workflows/ci.yml
+├── docs/sprints/               # Historical sprint implementation guides
 └── README.md
 ```
 
-The Sprint 2 patch also supplies `compose.sprint2.override.yaml` for local bind mounts. If using it, copy or merge it into `compose.override.yaml` without dropping any existing overrides.
+The unified `compose.yaml` includes the API test, script, and synthetic CSV mounts. Separate sprint Compose overlays are no longer required.
 
 ## Getting started (macOS)
 
@@ -123,7 +122,7 @@ docker compose exec -T db psql -U lifeos -d lifeos -Atc \
   "INSERT INTO accounts(account_name,account_type) VALUES ('Demo Checking','checking') RETURNING account_id;"
 ```
 
-Copy the UUID printed above, then run (assuming the Sprint 2 bind mount exposes `data/synthetic` as `/data/synthetic` in the API container):
+Copy the UUID printed above, then run (the unified Compose file mounts `data/synthetic` at `/data/synthetic` in the API container):
 
 ```bash
 docker compose exec api python -m app.ingestion.cli \
@@ -136,15 +135,15 @@ Repeat the import to confirm it is **skipped** rather than duplicated. The `life
 ### 4. Build analytics with dbt
 
 ```bash
-docker compose -f compose.yaml -f compose.sprint3.yaml up -d db
+docker compose up -d db
 
-docker compose -f compose.yaml -f compose.sprint3.yaml \
+docker compose \
   --profile analytics build dbt
 
-docker compose -f compose.yaml -f compose.sprint3.yaml \
+docker compose \
   run --rm dbt debug
 
-docker compose -f compose.yaml -f compose.sprint3.yaml \
+docker compose \
   run --rm dbt build
 ```
 
@@ -174,7 +173,7 @@ docker compose down
 Build and start Dagster (local UI only, port 3000):
 
 ```bash
-docker compose -f compose.yaml -f compose.sprint4.yaml --profile orchestration up -d --build db dagster
+docker compose --profile orchestration up -d --build db dagster
 ```
 
 Open http://127.0.0.1:3000 and launch `lifeos_pipeline` using this run configuration (replace UUID):
@@ -194,12 +193,36 @@ The run executes ingestion, `dbt build` (including dbt tests), then checks that 
 For a direct local run without the UI:
 
 ```bash
-docker compose -f compose.yaml -f compose.sprint4.yaml --profile orchestration run --rm dagster \
+docker compose --profile orchestration run --rm dagster \
   dagster job execute -m lifeos_orchestration.definitions -j lifeos_pipeline \
   --config /workspace/orchestration/run_config.example.yaml
 ```
 
 Copy the example YAML and replace the placeholder UUID before executing. For local Python unit tests, set `PYTHONPATH=.:apps/api:orchestration` and run `python -m pytest orchestration/tests -v` after installing orchestration requirements.
+
+## Compose commands (unified configuration)
+
+All services are defined in `compose.yaml`. PostgreSQL and FastAPI start by default;
+analytics and orchestration use opt-in profiles.
+
+```bash
+# PostgreSQL + API
+docker compose up -d --build
+
+# One-off dbt command (the analytics profile is selected automatically)
+docker compose run --rm dbt build
+
+# Dagster UI + database (Dagster stays opt-in)
+docker compose --profile orchestration up -d --build db dagster
+
+# Validate merged configuration
+docker compose config --quiet
+```
+
+Sprint implementation guides: [Sprint 2](docs/sprints/sprint-02.md),
+[Sprint 2.1](docs/sprints/sprint-02-1.md),
+[Sprint 3](docs/sprints/sprint-03.md), and
+[Sprint 4](docs/sprints/sprint-04.md).
 
 ## Sprint history
 
@@ -284,7 +307,7 @@ Copy the example YAML and replace the placeholder UUID before executing. For loc
 docker compose exec -e RUN_DB_TESTS=1 api pytest tests/ -v
 ```
 
-If tests or scripts aren't mounted into the container, rebuild the API image and verify `scripts` is importable. For local non-container tests, configure `DATABASE_URL`, `RUN_DB_TESTS=1`, and `PYTHONPATH` appropriately.
+The unified Compose file mounts the API tests and scripts for local development. For local non-container tests, configure `DATABASE_URL`, `RUN_DB_TESTS=1`, and `PYTHONPATH` appropriately.
 
 ### GitHub Actions
 

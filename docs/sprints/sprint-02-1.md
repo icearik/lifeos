@@ -15,7 +15,6 @@ This is a **patch on top of Sprint 1 + Sprint 2**, not a complete repository. It
 From your LifeOS repository root, with the patch ZIP in `~/Downloads`:
 
 ```bash
-unzip -o ~/Downloads/lifeos_sprint2_1_patch.zip -d .
 docker compose up -d --build
 ```
 
@@ -51,7 +50,7 @@ If tests are copied into the image instead of bind-mounted, rebuild `api` after 
 Commit and push:
 
 ```bash
-git add apps/api/app/ingestion/core.py apps/api/tests/test_ingestion_hardening.py database/migrations/003_ingestion_hardening.sql .github/workflows/ci.yml README_SPRINT2_1.md
+git add apps/api/app/ingestion/core.py apps/api/tests/test_ingestion_hardening.py database/migrations/003_ingestion_hardening.sql .github/workflows/ci.yml docs/sprints/sprint-02-1.md
 git commit -m "fix: harden ingestion identity audit and CI"
 git push
 ```

@@ -18,11 +18,10 @@ The `generate_schema_name` macro places staging in PostgreSQL schema `staging` a
 From the LifeOS repository root:
 
 ```bash
-unzip -o ~/Downloads/lifeos_sprint3_patch.zip -d .
-docker compose -f compose.yaml -f compose.sprint3.yaml up -d db
-docker compose -f compose.yaml -f compose.sprint3.yaml --profile analytics build dbt
-docker compose -f compose.yaml -f compose.sprint3.yaml run --rm dbt debug
-docker compose -f compose.yaml -f compose.sprint3.yaml run --rm dbt build
+docker compose up -d db
+docker compose --profile analytics build dbt
+docker compose run --rm dbt debug
+docker compose run --rm dbt build
 ```
 
 **No database migration is required** for Sprint 3; dbt creates new schemas/views/tables. Confirm migration `003_ingestion_hardening.sql` was already applied before running dbt. The dbt container uses the existing `db` service network and credentials from `.env`. If you already have an `api` service running, you can leave it running.
@@ -47,7 +46,7 @@ docker compose exec db psql -U lifeos -d lifeos -c 'SELECT * FROM analytics.mart
 Re-run `dbt build` after ingestion: the marts are materialized as tables, so they do not automatically refresh when source records change. For docs:
 
 ```bash
-docker compose -f compose.yaml -f compose.sprint3.yaml run --rm --entrypoint sh dbt -c 'dbt docs generate --project-dir /workspace --profiles-dir /workspace'
+docker compose run --rm --entrypoint sh dbt -c 'dbt docs generate --project-dir /workspace --profiles-dir /workspace'
 ```
 
 ## GitHub Actions
