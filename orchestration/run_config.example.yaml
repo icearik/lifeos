@@ -1,0 +1,7 @@
+ops:
+  ingest_transactions:
+    config:
+      file_path: /data/synthetic/transactions.csv
+      account_id: REPLACE_WITH_EXISTING_ACCOUNT_UUID
+      source_name: demo
+      adapter_name: lifeos

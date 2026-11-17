@@ -4,13 +4,15 @@
 
 LifeOS is an incremental engineering project spanning **data engineering, backend development, and AI engineering**. Its first vertical slice is personal-finance CSV ingestion and analytics, developed with **synthetic data**. The longer-term vision includes document retrieval, grounded AI assistance, and a personal dashboard.
 
-> **Project status (Sprint 3):** Sprints 1, 2, and 2.1 have implementation patches; Sprint 3 adds dbt analytics models and CI integration. Features below describe code delivered in these sprints, **not a claim that your local deployment or GitHub Actions have passed verification**. Sprints 4–7 remain planned.
+> **Project status (Sprint 4):** Sprints 1, 2, and 2.1 have implementation patches; Sprint 3 adds dbt analytics models and CI integration; Sprint 4 adds Dagster orchestration, an opt-in daily schedule, and end-to-end CI. Features below describe code delivered in these sprints, **not a claim that your local deployment or GitHub Actions have passed verification**. Sprints 5–7 remain planned.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    CSV[Financial CSV files] --> Adapter[Python adapters & validation]
+    Dagster[Dagster: scheduled/manual pipeline] --> Adapter
+    Dagster -. triggers dbt build .-> Core
+    CSV[Financial CSV files] --> Adapter
     Adapter --> Raw[(PostgreSQL raw_transactions)]
     Adapter --> Tx[(PostgreSQL transactions)]
     Adapter --> Audit[(ingestion_runs)]
@@ -25,7 +27,7 @@ flowchart LR
     RAG -. future .-> Assistant
 ```
 
-The pipeline separates **ingestion** (validated and auditable source loading) from **transformation** (tested, reusable analytical models). Sprint 3 transformations are batch-based; rerun `dbt build` after new imports.
+The pipeline separates **ingestion** (validated and auditable source loading) from **transformation** (tested, reusable analytical models). Sprint 4 uses Dagster to coordinate CSV ingestion, dbt transformations/tests, and reconciliation. Standalone Sprint 3 dbt commands remain available.
 
 ## Tech stack
 
@@ -38,7 +40,7 @@ The pipeline separates **ingestion** (validated and auditable source loading) fr
 | CSV ingestion and validation | Python, `csv`, `Decimal`, SHA-256 | Sprint 2 |
 | Source-aware identity and audit hardening | PostgreSQL migrations, advisory locks | Sprint 2.1 |
 | Analytical transformations | dbt Core + dbt-postgres | Sprint 3 |
-| Orchestration | Dagster | Planned Sprint 4 |
+| Orchestration | Dagster (jobs, retries, opt-in daily schedule) | Sprint 4 |
 | Retrieval and AI | Embeddings, RAG, LLM tools | Planned Sprints 5–6 |
 | Web experience | Dashboard and conversational UI | Planned Sprint 7 |
 
@@ -69,10 +71,13 @@ lifeos/
 │   │   └── marts/
 │   ├── macros/
 │   └── tests/
+├── orchestration/                  # Dagster jobs, schedule, and tests
+├── infra/dagster/Dockerfile
 ├── infra/dbt/Dockerfile
 ├── scripts/generate_sample_data.py
 ├── compose.yaml
 ├── compose.sprint3.yaml
+├── compose.sprint4.yaml
 ├── .github/workflows/ci.yml
 └── README.md
 ```
@@ -164,6 +169,38 @@ Stop services without deleting database data:
 docker compose down
 ```
 
+### 6. Run Sprint 4 orchestration
+
+Build and start Dagster (local UI only, port 3000):
+
+```bash
+docker compose -f compose.yaml -f compose.sprint4.yaml --profile orchestration up -d --build db dagster
+```
+
+Open http://127.0.0.1:3000 and launch `lifeos_pipeline` using this run configuration (replace UUID):
+
+```yaml
+ops:
+  ingest_transactions:
+    config:
+      file_path: /data/synthetic/transactions.csv
+      account_id: REPLACE_WITH_EXISTING_ACCOUNT_UUID
+      source_name: demo
+      adapter_name: lifeos
+```
+
+The run executes ingestion, `dbt build` (including dbt tests), then checks that the ingestion run is reconciled. A repeat of the exact file skips duplicate inserts but still rebuilds analytics and verifies reconciliation. Dagster run/event history persists in the named `dagster_state` Docker volume. The schedule is **stopped by default**; set `LIFEOS_SCHEDULE_FILE`, `LIFEOS_SCHEDULE_ACCOUNT_ID`, `LIFEOS_SCHEDULE_SOURCE` (and optionally `LIFEOS_SCHEDULE_ADAPTER`) before enabling `daily_finance_import` in the UI. The daily schedule uses the container's configured timezone (UTC by default) and reprocesses a fixed file path, not a directory of new files.
+
+For a direct local run without the UI:
+
+```bash
+docker compose -f compose.yaml -f compose.sprint4.yaml --profile orchestration run --rm dagster \
+  dagster job execute -m lifeos_orchestration.definitions -j lifeos_pipeline \
+  --config /workspace/orchestration/run_config.example.yaml
+```
+
+Copy the example YAML and replace the placeholder UUID before executing. For local Python unit tests, set `PYTHONPATH=.:apps/api:orchestration` and run `python -m pytest orchestration/tests -v` after installing orchestration requirements.
+
 ## Sprint history
 
 ### Sprint 1 — Foundation
@@ -226,6 +263,19 @@ docker compose down
 
 **Limits:** Batch processing only; this is not a balance ledger or a complete savings-rate model. Reconciliation checks newly inserted records, not full source-file replay completeness.
 
+### Sprint 4 — Dagster batch orchestration
+
+**Goal:** Run the complete ingestion-to-analytics pipeline as a single observable, repeatable job.
+
+- `lifeos_pipeline` has three ordered operations: import a CSV with the Sprint 2.1 importer, run `dbt build` (models and data tests), then check the completed ingestion run in the reconciliation mart.
+- A failed import prevents downstream transformations; a dbt failure stops reconciliation. dbt receives one retry. Ingestion does **not** retry automatically because invalid files and business conflicts are not transient.
+- The exact-file idempotency rules from Sprint 2.1 remain in force; rerunning the job is safe for unchanged files.
+- Dagster UI provides per-run status, step logs, and execution history; a named Docker volume preserves local Dagster state across container restarts.
+- An opt-in daily schedule is defined but **disabled by default**; it requires an explicit account ID and a file path in environment variables.
+- CI executes orchestration unit tests and a real two-run PostgreSQL + dbt integration scenario with 100 synthetic transactions.
+
+**Limits:** This is local batch orchestration, not a production deployment. The schedule processes one configured file path; it does not discover files or backfill historical periods. There is no external alerting, secret vault, or multi-user authorization. Dagster is exposed only on localhost by default.
+
 ## Testing and continuous integration
 
 ### Local Python tests
@@ -238,15 +288,15 @@ If tests or scripts aren't mounted into the container, rebuild the API image and
 
 ### GitHub Actions
 
-**The workflow is updated in every sprint that changes the build or test requirements.** The Sprint 3 `.github/workflows/ci.yml` is the current replacement workflow; do not stack older workflow versions on top of it.
+**The workflow is updated in every sprint that changes build or test requirements.** The Sprint 4 `.github/workflows/ci.yml` replaces the previous workflow; do not stack old versions.
 
-The Sprint 3 CI pipeline:
+The Sprint 4 CI pipeline:
 
-1. Starts PostgreSQL 16.
-2. Applies initial schema `001_schema.sql`, then migrations `002_ingestion.sql` and `003_ingestion_hardening.sql`.
-3. Runs Python unit and database integration tests.
-4. Generates synthetic transactions and loads a fixture through the production ingestion code path.
-5. Runs `dbt build`, which builds analytics models and executes dbt tests.
+1. Starts PostgreSQL 16 and applies schema 001 and migrations 002–003.
+2. Runs API/ingestion unit and database integration tests.
+3. Runs Dagster unit tests for dependency order, skips, failures, and retry behavior.
+4. Generates 100 synthetic transactions and runs the **real Dagster job** to ingest, build dbt models/tests, and reconcile.
+5. Runs the same job again and checks that no additional transactions were inserted.
 
 **Verification:** A workflow definition is not proof of a passing build. Check the latest GitHub Actions run before treating a sprint as complete.
 
@@ -267,7 +317,7 @@ The Sprint 3 CI pipeline:
 | 2 | CSV ingestion, validation, atomicity, file idempotency | Implemented in project patches |
 | 2.1 | Source identity, adapter versioning, audit hardening, integration tests | Implemented in project patches |
 | 3 | dbt staging, dimensional models, finance marts, reconciliation, CI | Implementation provided; validate locally/CI |
-| 4 | Dagster orchestration, retries, scheduling, backfills, observability | Planned |
+| 4 | Dagster job, retry, opt-in daily schedule, run history, end-to-end CI | Implementation provided; validate locally/CI |
 | 5 | Document ingestion, embeddings, retrieval, evaluated RAG | Planned |
 | 6 | Guarded AI analytical tools, grounded Q&A, personal briefings | Planned |
 | 7 | Authentication, user workspaces, dashboard, conversational UI | Planned |
@@ -280,7 +330,7 @@ The Sprint 3 CI pipeline:
 - Invalid rows reject the file as a whole; there is no row-level quarantine.
 - Original files are not stored in immutable object storage; not every repeated observation has its own raw record.
 - Source corrections require an explicit versioning/reversal policy.
-- dbt models are batch-rebuilt and do not refresh automatically after ingestion.
+- Dagster refreshes dbt models after imports only when its job runs; direct ingestion outside Dagster still requires a separate dbt build.
 - The database does not yet implement tenant-scoped authorization; do not expose financial data through a public API.
 
 ## Security
@@ -289,4 +339,4 @@ LifeOS is a **local-development project**, not a production-ready financial appl
 
 ---
 
-**Current focus:** Validate Sprint 3 end-to-end (ingestion → dbt → analytics tests → GitHub Actions) before implementing Dagster orchestration in Sprint 4.
+**Current focus:** Validate Sprint 4 end-to-end (Dagster ingestion → dbt build/tests → reconciliation → GitHub Actions) before starting document ingestion and RAG in Sprint 5.

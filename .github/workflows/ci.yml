@@ -9,7 +9,7 @@ jobs:
     env:
       DATABASE_URL: postgresql://lifeos:test_password@localhost:5432/lifeos
       RUN_DB_TESTS: "1"
-      PYTHONPATH: .:apps/api
+      PYTHONPATH: .:apps/api:orchestration
     services:
       postgres:
         image: postgres:16-alpine
@@ -34,7 +34,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install -r apps/api/requirements.txt
-          python -m pip install "dbt-postgres>=1.9,<2"
+          python -m pip install -r orchestration/requirements.txt
       - name: Apply schema and migrations
         run: |
           python - <<'PY'
@@ -54,6 +54,8 @@ jobs:
           PY
       - name: Run all tests
         run: python -m pytest apps/api/tests -v
+      - name: Test Dagster orchestration logic
+        run: python -m pytest orchestration/tests -v
       - name: Verify sample generator
         run: |
           python scripts/generate_sample_data.py --count 1000 --output /tmp/lifeos-sample.csv
@@ -62,22 +64,7 @@ jobs:
           with open('/tmp/lifeos-sample.csv', newline='') as f:
               assert sum(1 for _ in csv.DictReader(f)) == 1000
           PY
-      - name: Load deterministic finance fixture for analytics tests
-        run: |
-          python scripts/generate_sample_data.py --count 100 --seed 123 --output /tmp/lifeos-dbt-fixture.csv
-          python - <<'PYFIXTURE'
-          import os
-          import subprocess
-          import sys
-          import psycopg
-          with psycopg.connect(os.environ['DATABASE_URL']) as conn:
-              account_id = conn.execute("""INSERT INTO accounts(account_name, account_type)
-                  VALUES ('CI Analytics Account', 'checking') RETURNING account_id""").fetchone()[0]
-          subprocess.run([sys.executable, '-m', 'app.ingestion.cli',
-              '/tmp/lifeos-dbt-fixture.csv', '--account-id', str(account_id),
-              '--source', 'ci-analytics', '--adapter', 'lifeos'], check=True)
-          PYFIXTURE
-      - name: Build and test dbt analytics
+      - name: Execute complete Dagster pipeline against PostgreSQL
         env:
           DBT_HOST: localhost
           DBT_PORT: "5432"
@@ -85,4 +72,31 @@ jobs:
           DBT_PASSWORD: test_password
           DBT_DBNAME: lifeos
           DBT_PROFILES_DIR: dbt
-        run: dbt build --project-dir dbt --profiles-dir dbt
+          LIFEOS_DBT_DIR: dbt
+        run: |
+          python scripts/generate_sample_data.py --count 100 --seed 123 --output /tmp/lifeos-orchestration-fixture.csv
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import psycopg
+          from lifeos_orchestration.definitions import lifeos_pipeline
+
+          with psycopg.connect(os.environ['DATABASE_URL']) as conn:
+              account_id = conn.execute("""INSERT INTO accounts(account_name, account_type)
+                  VALUES ('CI Orchestrated Account', 'checking') RETURNING account_id""").fetchone()[0]
+          cfg = {'ops': {'ingest_transactions': {'config': {
+              'file_path': '/tmp/lifeos-orchestration-fixture.csv',
+              'account_id': str(account_id), 'source_name': 'ci-orchestration',
+              'adapter_name': 'lifeos',
+          }}}}
+          first = lifeos_pipeline.execute_in_process(run_config=cfg)
+          assert first.success
+          with psycopg.connect(os.environ['DATABASE_URL']) as conn:
+              assert conn.execute('SELECT count(*) FROM transactions WHERE account_id=%s', (account_id,)).fetchone()[0] == 100
+              assert conn.execute('SELECT count(*) FROM analytics.fct_transactions WHERE account_id=%s', (account_id,)).fetchone()[0] == 100
+              assert conn.execute('SELECT bool_and(is_reconciled) FROM analytics.mart_ingestion_reconciliation').fetchone()[0] is True
+          second = lifeos_pipeline.execute_in_process(run_config=cfg)
+          assert second.success  # repeated file is skipped; dbt + reconciliation still run
+          with psycopg.connect(os.environ['DATABASE_URL']) as conn:
+              assert conn.execute('SELECT count(*) FROM transactions WHERE account_id=%s', (account_id,)).fetchone()[0] == 100
+          PY
