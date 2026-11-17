@@ -72,11 +72,33 @@ def test_reconciliation_failure_fails_job():
         assert not result.success
 
 
+
 def test_dbt_build_invokes_models_and_tests():
     from lifeos_orchestration.definitions import build_analytics
-    with patch('lifeos_orchestration.definitions.subprocess.run') as runner:
-        with patch.dict('os.environ', {'LIFEOS_DBT_DIR': '/workspace/dbt'}):
+
+    with patch(
+        "lifeos_orchestration.definitions.subprocess.run"
+    ) as runner:
+        with patch.dict(
+            "os.environ",
+            {"LIFEOS_DBT_DIR": "/workspace/dbt"},
+        ):
             build_analytics()
+
     args, kwargs = runner.call_args
-    assert args[0] == ['dbt', 'build', '--project-dir', '/workspace/dbt', '--profiles-dir', '/workspace/dbt']
-    assert kwargs['check'] is True
+
+    assert args[0] == [
+        "dbt",
+        "build",
+        "--project-dir",
+        "/workspace/dbt",
+        "--profiles-dir",
+        "/workspace/dbt",
+        "--log-path",
+        "/tmp/dbt-logs",
+        "--target-path",
+        "/tmp/dbt-target",
+    ]
+
+    assert kwargs["check"] is True
+
