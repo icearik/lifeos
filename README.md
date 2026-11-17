@@ -1,182 +1,124 @@
 # LifeOS — Personal Intelligence Platform
 
-**A personal data platform designed to turn fragmented everyday data into reliable analytics and, eventually, actionable AI-powered insights.**
+**A personal data platform that transforms fragmented personal information into reliable analytics and, eventually, AI-powered insights.**
 
-LifeOS is a portfolio and engineering project combining **data engineering**, **backend development**, and **AI engineering**. The long-term goal is to ingest personal data from multiple sources, build trustworthy analytical datasets, and provide a conversational assistant that can answer questions using both structured metrics and retrieved documents.
+LifeOS is an incremental engineering project spanning **data engineering, backend development, and AI engineering**. Its first vertical slice is personal-finance CSV ingestion and analytics, developed with **synthetic data**. The longer-term vision includes document retrieval, grounded AI assistance, and a personal dashboard.
 
-> **Project status:** Sprint 2 — CSV ingestion implementation added to the Sprint 1 foundation. Database migration and end-to-end tests must be run in your environment before considering Sprint 2 verified. Roadmap items beyond Sprint 2 remain planned.
-
-## Why LifeOS?
-
-Personal information is scattered across bank exports, spreadsheets, calendars, notes, and other services. LifeOS aims to provide one extensible system for collecting, validating, analyzing, and querying that information, while maintaining traceability back to the original data.
-
-The initial domain is **personal finance transactions**, using **synthetic data** for safe local development.
+> **Project status (Sprint 3):** Sprints 1, 2, and 2.1 have implementation patches; Sprint 3 adds dbt analytics models and CI integration. Features below describe code delivered in these sprints, **not a claim that your local deployment or GitHub Actions have passed verification**. Sprints 4–7 remain planned.
 
 ## Architecture
 
-### Sprints 1–2 — foundation and ingestion implementation
-
 ```mermaid
 flowchart LR
-    Generator[Synthetic CSV Generator] --> CSV[Local CSV Files]
-    CSV --> CLI[Ingestion CLI]
-    CLI --> Parser[Source Adapters and Validation]
-    Parser --> PG[(PostgreSQL 16)]
-    PG --> Raw[Raw Transactions]
-    PG --> Normalized[Normalized Transactions]
-    PG --> Audit[Ingestion Runs]
-    Client[API Client] --> API[FastAPI Health Endpoints]
-    API --> PG
-    Tests[pytest / GitHub Actions] --> API
-    Tests --> PG
+    CSV[Financial CSV files] --> Adapter[Python adapters & validation]
+    Adapter --> Raw[(PostgreSQL raw_transactions)]
+    Adapter --> Tx[(PostgreSQL transactions)]
+    Adapter --> Audit[(ingestion_runs)]
+    Tx --> Staging[dbt staging models]
+    Audit --> Staging
+    Accounts[(accounts)] --> Staging
+    Staging --> Core[dim_accounts / fct_transactions]
+    Core --> Marts[Monthly cashflow / Category spending]
+    Staging --> Recon[Ingestion reconciliation]
+    Marts -. future .-> Assistant[AI assistant / dashboard]
+    Docs[Documents] -. future .-> RAG[Document retrieval / RAG]
+    RAG -. future .-> Assistant
 ```
 
-Sprint 2 introduces a command-line importer with two CSV adapters, transaction validation, SHA-256 file hashing, PostgreSQL advisory locks, atomic writes, source-ID deduplication, and ingestion audit records. It is **not** yet a public file-upload API or scheduled pipeline.
+The pipeline separates **ingestion** (validated and auditable source loading) from **transformation** (tested, reusable analytical models). Sprint 3 transformations are batch-based; rerun `dbt build` after new imports.
 
-### Target architecture — planned
+## Tech stack
 
-```mermaid
-flowchart LR
-    Sources[CSV / APIs / Documents] --> Ingest[Ingestion & Validation]
-    Ingest --> Raw[(Raw Data Layer)]
-    Raw --> Transform[Transformations & Quality Checks]
-    Transform --> Analytics[(Analytics Models)]
-    Documents[Personal Documents] --> Retrieval[Embedding & Retrieval Pipeline]
-    Retrieval --> Vector[(Vector Index)]
-    Analytics --> Assistant[AI Assistant]
-    Vector --> Assistant
-    Assistant --> UI[Personal Dashboard / Chat]
-```
-
-The planned AI layer will distinguish **structured analytical queries** (answered using validated data models) from **document-based questions** (answered using retrieval-augmented generation, or RAG).
-
-## Tech Stack
-
-| Area | Technology | Status |
+| Component | Technology | Introduced |
 | --- | --- | --- |
-| Backend API | Python 3.12, FastAPI | Sprint 1 |
-| Database | PostgreSQL 16 | Sprint 1 |
-| Database access | psycopg | Sprint 1 |
-| Local infrastructure | Docker, Docker Compose | Sprint 1 |
-| Testing | pytest | Sprint 1 |
-| Continuous integration | GitHub Actions | Sprint 1 |
-| Data ingestion | Python CSV adapters, validation, idempotent CLI | Sprint 2 implementation |
-| Data transformations | dbt | Planned |
-| Orchestration | Dagster | Planned |
-| Semantic retrieval | Embeddings, pgvector / vector search | Planned |
-| AI capabilities | RAG, tool-assisted analytics, briefings | Planned |
-| Web interface | Next.js / TypeScript | Planned |
+| Backend and health endpoints | Python 3.12, FastAPI | Sprint 1 |
+| Database and access | PostgreSQL 16, psycopg | Sprint 1 |
+| Local development | Docker Compose | Sprint 1 |
+| Tests and CI | pytest, GitHub Actions | Sprint 1; expanded every sprint |
+| CSV ingestion and validation | Python, `csv`, `Decimal`, SHA-256 | Sprint 2 |
+| Source-aware identity and audit hardening | PostgreSQL migrations, advisory locks | Sprint 2.1 |
+| Analytical transformations | dbt Core + dbt-postgres | Sprint 3 |
+| Orchestration | Dagster | Planned Sprint 4 |
+| Retrieval and AI | Embeddings, RAG, LLM tools | Planned Sprints 5–6 |
+| Web experience | Dashboard and conversational UI | Planned Sprint 7 |
 
-## Repository Structure
+## Repository structure
 
 ```text
 lifeos/
-├── apps/
-│   └── api/                  # FastAPI, ingestion CLI, and tests
+├── apps/api/
+│   ├── app/
+│   │   ├── ingestion/
+│   │   │   ├── core.py           # Validation, audit, idempotency, atomic imports
+│   │   │   └── cli.py            # CSV import command
+│   │   ├── main.py
+│   │   ├── config.py
+│   │   └── database.py
+│   └── tests/                    # Unit and database integration tests
 ├── database/
-│   └── init/
-│       └── 001_schema.sql   # Initial PostgreSQL schema
+│   ├── init/001_schema.sql
 │   └── migrations/
-│       └── 002_ingestion.sql # Sprint 2 schema additions
-├── scripts/
-│   └── generate_sample_data.py
-├── compose.yaml             # Local API and database services
-├── compose.sprint2.override.yaml # Additional development mounts
-├── README_SPRINT2.md        # Sprint 2 patch instructions
-├── .github/
-│   └── workflows/           # CI configuration
+│       ├── 002_ingestion.sql
+│       └── 003_ingestion_hardening.sql
+├── dbt/
+│   ├── dbt_project.yml
+│   ├── profiles.yml
+│   ├── models/
+│   │   ├── staging/
+│   │   ├── core/
+│   │   └── marts/
+│   ├── macros/
+│   └── tests/
+├── infra/dbt/Dockerfile
+├── scripts/generate_sample_data.py
+├── compose.yaml
+├── compose.sprint3.yaml
+├── .github/workflows/ci.yml
 └── README.md
 ```
 
-The Sprint 2 implementation lives in `apps/api/app/ingestion/{core.py,cli.py}` with tests in `apps/api/tests/test_ingestion.py`. Additional configuration and test files live within these directories. The structure will evolve as ingestion, transformations, orchestration, and AI capabilities are introduced.
+The Sprint 2 patch also supplies `compose.sprint2.override.yaml` for local bind mounts. If using it, copy or merge it into `compose.override.yaml` without dropping any existing overrides.
 
-## Getting Started
+## Getting started (macOS)
 
-### Prerequisites
+**Prerequisites:** Git, Docker Desktop with Compose, and optionally Python 3.12 for local scripts. Configure the existing repository's `.env` as required by `compose.yaml`; never commit secrets.
 
-- Docker Engine or Docker Desktop with Docker Compose
-- Git
-- Python 3.12 (optional, for running scripts and tests outside containers)
-
-### 1. Clone the repository
+### 1. Start the API and PostgreSQL
 
 ```bash
-git clone https://github.com/<YOUR_USERNAME>/<YOUR_REPOSITORY>.git
-cd <YOUR_REPOSITORY>
-```
-
-Replace the placeholders with your actual GitHub username and repository name.
-
-### 2. Start the services
-
-```bash
-docker compose up --build -d
-```
-
-Docker Compose starts PostgreSQL and the FastAPI service. The API waits for the database health check to pass. The database uses a persistent Docker volume, and the initial SQL schema is mounted for first-time initialization.
-
-### 3. Check service health
-
-```bash
+docker compose up -d --build
 curl http://127.0.0.1:8000/health
 curl http://127.0.0.1:8000/health/db
 ```
 
-- `GET /health` checks the API service.
-- `GET /health/db` checks database connectivity.
+API docs: http://127.0.0.1:8000/docs
 
-API documentation is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) while the service is running.
+### 2. Apply database migrations
 
-### 4. Inspect the database
-
-```bash
-docker compose ps
-docker compose logs -f api
-```
-
-To inspect tables, open `psql` using the PostgreSQL service's configured database user and database name:
+**For an existing Sprint 1 database**, apply migrations in order. First back up any data you want to keep:
 
 ```bash
-docker compose exec db psql -U <DB_USER> -d <DB_NAME> -c '\dt'
-```
+docker compose exec -T db pg_dump -U lifeos -d lifeos -Fc > lifeos-backup.dump
 
-> **Note:** PostgreSQL initialization scripts run when the database volume is first created. Changing `001_schema.sql` does not automatically migrate an existing database. Do not delete a volume containing data you need to keep.
-
-### 5. Configure Sprint 2 ingestion (macOS / zsh)
-
-The Sprint 2 patch adds `apps/api/app/ingestion/`, `apps/api/tests/test_ingestion.py`, `database/migrations/002_ingestion.sql`, and `compose.sprint2.override.yaml`. Apply the patch to your existing Sprint 1 repository first. If an override file already exists, merge the new mounts rather than replacing it.
-
-```bash
-cp compose.sprint2.override.yaml compose.override.yaml
-docker compose up -d --build
-```
-
-**Apply the migration to an existing database** (this is separate from first-time schema initialization):
-
-```bash
-docker compose exec -T db \
-  psql -v ON_ERROR_STOP=1 -U lifeos -d lifeos \
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -1 -U lifeos -d lifeos \
   < database/migrations/002_ingestion.sql
+
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -1 -U lifeos -d lifeos \
+  < database/migrations/003_ingestion_hardening.sql
 ```
 
-The migration adds `account_id`, `records_rejected`, and `error_code` to `ingestion_runs`, a uniqueness index for completed imports by account/source/file hash, and an index on run start time. It is designed to be rerunnable. Adjust the `psql` user and database if your local `.env` differs.
+**Do not reapply a migration blindly** if it has already run. These are SQL scripts, not a version-tracked migration framework. Check the database schema and your migration history first. `001_schema.sql` initializes a **new** PostgreSQL volume; changing that file does not update existing volumes. Sprint 3 requires no additional SQL migration.
 
-### 6. Import synthetic transactions
-
-Generate data using the Sprint 1 script:
+### 3. Generate and ingest synthetic transactions
 
 ```bash
 python3 scripts/generate_sample_data.py --count 1000
-```
 
-Create a demo account and copy the returned UUID:
-
-```bash
 docker compose exec -T db psql -U lifeos -d lifeos -Atc \
-  "INSERT INTO accounts(account_name, account_type) VALUES ('Demo Checking','checking') RETURNING account_id;"
+  "INSERT INTO accounts(account_name,account_type) VALUES ('Demo Checking','checking') RETURNING account_id;"
 ```
 
-Import the CSV, replacing `YOUR_UUID` with that account ID:
+Copy the UUID printed above, then run (assuming the Sprint 2 bind mount exposes `data/synthetic` as `/data/synthetic` in the API container):
 
 ```bash
 docker compose exec api python -m app.ingestion.cli \
@@ -184,134 +126,167 @@ docker compose exec api python -m app.ingestion.cli \
   --account-id YOUR_UUID --source demo --adapter lifeos
 ```
 
-The first successful import returns `status: completed` and counts for records read and loaded. Repeat the same command to verify `status: skipped` and `records_loaded: 0` for the same account, source, and file bytes.
+Repeat the import to confirm it is **skipped** rather than duplicated. The `lifeos` adapter expects the generated CSV layout; `simple_bank` accepts `Transaction ID,Date,Description,Amount` with ISO dates and signed USD amounts.
 
-For a different source layout, the `simple_bank` adapter accepts the columns `Transaction ID,Date,Description,Amount`, ISO-formatted dates, and signed USD amounts.
+### 4. Build analytics with dbt
 
-### 7. Inspect ingestion runs and execute tests
+```bash
+docker compose -f compose.yaml -f compose.sprint3.yaml up -d db
+
+docker compose -f compose.yaml -f compose.sprint3.yaml \
+  --profile analytics build dbt
+
+docker compose -f compose.yaml -f compose.sprint3.yaml \
+  run --rm dbt debug
+
+docker compose -f compose.yaml -f compose.sprint3.yaml \
+  run --rm dbt build
+```
+
+The `dbt build` command builds models **and** runs their tests. Run it again after new imports because the analytics marts are materialized as tables.
+
+### 5. Inspect results
 
 ```bash
 docker compose exec db psql -U lifeos -d lifeos -c \
-  "SELECT status, records_read, records_loaded, error_code FROM ingestion_runs ORDER BY started_at DESC LIMIT 10;"
+  'SELECT * FROM analytics.mart_monthly_cashflow ORDER BY transaction_month DESC LIMIT 10;'
 
-docker compose exec -e RUN_DB_TESTS=1 api \
-  pytest tests/test_ingestion.py -v
+docker compose exec db psql -U lifeos -d lifeos -c \
+  'SELECT * FROM analytics.mart_spending_by_category ORDER BY transaction_month DESC, spending_total DESC LIMIT 10;'
+
+docker compose exec db psql -U lifeos -d lifeos -c \
+  'SELECT * FROM analytics.mart_ingestion_reconciliation ORDER BY started_at DESC LIMIT 10;'
 ```
 
-These tests must pass in your environment before marking the Sprint 2 implementation as verified. The existing Sprint 1 CI configuration may need to be extended to apply `002_ingestion.sql` and execute the ingestion tests; do not assume the new tests run automatically in GitHub Actions.
-
-### 5. Stop the services
+Stop services without deleting database data:
 
 ```bash
 docker compose down
 ```
 
-This preserves the named database volume.
+## Sprint history
 
-## Database Design
+### Sprint 1 — Foundation
 
-Sprint 1 introduces four core tables, extended by the Sprint 2 migration:
+**Goal:** Establish a reproducible development and testing environment.
 
-| Table | Purpose |
+- FastAPI API with `/health` and `/health/db` endpoints.
+- PostgreSQL schema with `accounts`, `ingestion_runs`, `raw_transactions`, and `transactions`.
+- Docker Compose services, deterministic synthetic CSV generator, pytest tests, and GitHub Actions CI.
+- UUID identifiers, `NUMERIC(18,2)` for money, and JSONB raw payloads for lineage.
+
+**Boundary:** Sample data generation did not yet load data into the database.
+
+### Sprint 2 — Atomic CSV ingestion
+
+**Goal:** Import source records safely, consistently, and without duplicate financial transactions.
+
+- Two adapters: `lifeos` and `simple_bank`.
+- Validation for required columns, stable IDs, ISO dates, currency, amount precision, transaction types, and signs.
+- SHA-256 file fingerprints; repeated-file skips and existing-ID conflict checks.
+- Raw JSONB and normalized inserts committed in one transaction; audit runs track completion or failure.
+- Session advisory locks serialize imports for the same account/source.
+- Unit and integration tests; CI adds ingestion coverage.
+
+**Limits:** USD only, files up to 10 MiB and 100,000 rows, no public upload endpoint, and no automatic corrections.
+
+### Sprint 2.1 — Ingestion hardening
+
+**Goal:** Correct identity assumptions and make failures observable.
+
+- Transaction identity changes from `(account_id, source_transaction_id)` to `(account_id, source_name, source_transaction_id)`.
+- Migration `003_ingestion_hardening.sql` backfills source names using raw-record and ingestion-run lineage; unknown lineage becomes `legacy` for review.
+- Completed-file idempotency additionally considers adapter name and version.
+- Failed audit coverage expands to missing accounts, missing files, invalid adapters, and validation failures when PostgreSQL is reachable.
+- More comprehensive source-conflict comparisons and concurrency/integration tests.
+- CI applies migrations 001–003 and runs the expanded Python suite.
+
+**Migration caution:** Historical imports did not store adapter identity. The migration labels historical runs `lifeos`; review and correct any known `simple_bank` runs before replay. Back up the database first.
+
+### Sprint 3 — dbt analytics engineering
+
+**Goal:** Convert normalized transactions into tested analytical datasets.
+
+| Model | Grain / purpose |
 | --- | --- |
-| `accounts` | Represents financial accounts associated with transactions |
-| `ingestion_runs` | Tracks data loading activity and supports ingestion observability |
-| `raw_transactions` | Preserves source records and original JSONB payloads |
-| `transactions` | Stores normalized, queryable transaction records |
+| `stg_accounts` | One row per account |
+| `stg_transactions` | One row per normalized transaction |
+| `stg_ingestion_runs` | One row per ingestion attempt |
+| `dim_accounts` | One row per account dimension |
+| `fct_transactions` | One row per transaction; stable `transaction_id` |
+| `mart_monthly_cashflow` | Account × currency × month; income, expense magnitude, signed net cash flow |
+| `mart_spending_by_category` | Account × currency × month × expense category |
+| `mart_ingestion_reconciliation` | One row per completed run; compares loaded counts to raw/normalized lineage |
 
-Key design decisions:
+- Staging models isolate raw schema details; facts and dimensions support reusable analytics.
+- Transfers are excluded from income/expense-based net cash flow.
+- dbt source/schema tests and custom SQL assertions check transaction signs and aggregate consistency.
+- Separate PostgreSQL schemas: `staging` and `analytics`.
+- GitHub Actions loads synthetic transactions through the **real importer**, then runs `dbt build`.
 
-- **UUID primary keys** support stable record identification.
-- **`NUMERIC(18,2)` monetary values** avoid floating-point rounding issues.
-- **JSONB raw payloads** preserve source-specific fields for auditing and reprocessing.
-- **Ingestion lineage** helps trace normalized records back to their source data.
-- **Uniqueness constraints and indexes** establish the foundation for duplicate prevention and efficient queries.
+**Limits:** Batch processing only; this is not a balance ledger or a complete savings-rate model. Reconciliation checks newly inserted records, not full source-file replay completeness.
 
-Sprint 2 adds account-scoped file identity and structured error codes to `ingestion_runs`. The importer writes raw and normalized records within a database transaction; a failure rolls back the financial records and retains a failed ingestion-run audit entry.
+## Testing and continuous integration
 
-The importer checks for matching stable source transaction IDs within an account. If an existing ID has changed core financial values, it rejects the import rather than silently modifying historical data. Full correction/versioning support is planned.
-
-## Synthetic Data
-
-The repository includes `scripts/generate_sample_data.py` for generating reproducible synthetic transaction CSVs. The generator is intended for development and tests without exposing real financial information.
-
-From the repository root, inspect the generator's supported arguments before running it:
+### Local Python tests
 
 ```bash
-python scripts/generate_sample_data.py --help
+docker compose exec -e RUN_DB_TESTS=1 api pytest tests/ -v
 ```
 
-Synthetic generation and database ingestion are separate concerns: Sprint 2 adds a CLI importer for the generated CSV. Keep real financial exports outside the repository.
+If tests or scripts aren't mounted into the container, rebuild the API image and verify `scripts` is importable. For local non-container tests, configure `DATABASE_URL`, `RUN_DB_TESTS=1`, and `PYTHONPATH` appropriately.
 
-## Testing and CI
+### GitHub Actions
 
-Tests cover the initial foundation, including:
+**The workflow is updated in every sprint that changes the build or test requirements.** The Sprint 3 `.github/workflows/ci.yml` is the current replacement workflow; do not stack older workflow versions on top of it.
 
-- API health endpoints
-- Database schema expectations
-- Deterministic sample-data generation
-- Transaction amount/sign conventions
-- Uniqueness of generated identifiers
-- Sprint 2 CSV validation, duplicate handling, idempotency, rollback, and PostgreSQL ingestion behavior (run `test_ingestion.py` after applying the migration)
+The Sprint 3 CI pipeline:
 
-Run the Python tests from the API directory (with the dependencies and database test environment configured):
+1. Starts PostgreSQL 16.
+2. Applies initial schema `001_schema.sql`, then migrations `002_ingestion.sql` and `003_ingestion_hardening.sql`.
+3. Runs Python unit and database integration tests.
+4. Generates synthetic transactions and loads a fixture through the production ingestion code path.
+5. Runs `dbt build`, which builds analytics models and executes dbt tests.
 
-```bash
-cd apps/api
-python -m pytest tests/ -v
-```
+**Verification:** A workflow definition is not proof of a passing build. Check the latest GitHub Actions run before treating a sprint as complete.
 
-Database integration tests require a reachable PostgreSQL instance, the initialized schema, and appropriate environment variables such as `DATABASE_URL` and `RUN_DB_TESTS=1`.
+## Design principles and engineering trade-offs
 
-The Sprint 1 GitHub Actions workflow uses a PostgreSQL 16 service. **Sprint 2 CI coverage is not confirmed** until the workflow also applies the migration and runs the new integration tests.
-
-## Engineering Principles
-
-1. **Correctness before intelligence.** Reliable AI insights depend on validated underlying data.
-2. **Raw data preservation.** Keep source payloads for replay, auditing, and debugging.
-3. **Idempotent processing.** Exact-file reruns are skipped; overlapping files reuse stable source IDs without duplicating transactions.
-4. **Testable boundaries.** Keep API, storage, ingestion, analytics, and AI components independently testable.
-5. **Incremental delivery.** Build working vertical slices rather than adding complexity before it is needed.
-6. **Privacy by design.** Develop with synthetic records and keep secrets and personal exports out of Git.
+- **Correctness before intelligence:** AI insights must be grounded in tested data.
+- **Atomic ingestion:** Failed imports cannot leave half-loaded financial records.
+- **Idempotency at two levels:** Exact files are deduplicated by fingerprint and adapter; source transaction IDs prevent duplicates across overlapping files.
+- **Traceability:** Raw JSONB payloads and run IDs link normalized records to their origin, though unchanged repeat observations are not all retained.
+- **Explicit business semantics:** Expense totals are positive magnitudes; cash flow is signed; transfers are excluded from income and expenses.
+- **Privacy by design:** Use synthetic data; keep `.env`, dumps, and personal exports out of Git.
 
 ## Roadmap
 
-| Phase | Scope | Status |
+| Sprint | Scope | Status |
 | --- | --- | --- |
-| Sprint 1 | Repository foundation, Docker Compose, FastAPI, PostgreSQL schema, synthetic generator, tests, CI | Foundation implemented |
-| Sprint 2 | CSV ingestion, validation, raw-to-normalized mapping, idempotency, ingestion run tracking | Implemented in patch; local verification pending |
-| Sprint 3 | dbt models, data quality checks, finance analytics and reusable metrics | Planned |
-| Sprint 4 | Dagster orchestration, retries, scheduling, backfills and observability | Planned |
-| Sprint 5 | Document ingestion, embeddings, retrieval and evaluated RAG | Planned |
-| Sprint 6 | AI-assisted analytical questions, guarded query tools and personal briefings | Planned |
-| Sprint 7 | Authentication, user workspaces, dashboard and conversational UI | Planned |
+| 1 | FastAPI, PostgreSQL, Docker, synthetic generator, tests, CI | Implemented in project patches |
+| 2 | CSV ingestion, validation, atomicity, file idempotency | Implemented in project patches |
+| 2.1 | Source identity, adapter versioning, audit hardening, integration tests | Implemented in project patches |
+| 3 | dbt staging, dimensional models, finance marts, reconciliation, CI | Implementation provided; validate locally/CI |
+| 4 | Dagster orchestration, retries, scheduling, backfills, observability | Planned |
+| 5 | Document ingestion, embeddings, retrieval, evaluated RAG | Planned |
+| 6 | Guarded AI analytical tools, grounded Q&A, personal briefings | Planned |
+| 7 | Authentication, user workspaces, dashboard, conversational UI | Planned |
 
-### Sprint 2 ingestion guarantees and limitations
+## Known limitations and future hardening
 
-- **Atomic per-file loading:** Financial writes commit together; failures roll back financial records while retaining a failed run record.
-- **Exact-file idempotency:** SHA-256 identifies identical file bytes within the same account and source; completed imports are skipped.
-- **Overlapping imports:** Existing stable source transaction IDs are not inserted again if their core fields match.
-- **Validation:** Required headers, source IDs, ISO dates, nonzero decimal amounts, signs, transaction types, and USD currency are checked.
-- **Concurrency:** PostgreSQL advisory locks serialize imports for a given account and source.
-- **Current limits:** USD only; stable source IDs required; 10 MiB and 100,000 rows per file; local CLI only.
-- **Not yet supported:** Automatic correction/versioning, quarantine of individual invalid rows, large-file streaming, scheduling, and a public upload endpoint. Failed files are rejected as a whole.
+- Ingestion assumes caller-supplied, trustworthy source names; production requires a controlled source registry.
+- CSV ingestion buffers files in memory; large files will need streaming or batching.
+- Database outages cannot be audited to the same unavailable database; use external monitoring for operational coverage.
+- Invalid rows reject the file as a whole; there is no row-level quarantine.
+- Original files are not stored in immutable object storage; not every repeated observation has its own raw record.
+- Source corrections require an explicit versioning/reversal policy.
+- dbt models are batch-rebuilt and do not refresh automatically after ingestion.
+- The database does not yet implement tenant-scoped authorization; do not expose financial data through a public API.
 
-### Near-term acceptance goals
+## Security
 
-- Verify the same CSV can be loaded more than once without duplicating normalized transactions.
-- Retain raw input and link it to ingestion runs.
-- Reject invalid files with useful error information and preserve a failed-run audit record.
-- Produce reproducible, tested analytical metrics.
-- Demonstrate traceable answers from both structured data and retrieved documents.
-
-## Security and Data Privacy
-
-LifeOS is currently a **local development project**, not a publicly hardened financial application. Do not expose its database or API to the public internet without adding appropriate authentication, authorization, secret management, transport security, and operational safeguards. Never commit `.env` files, credentials, or real personal financial exports.
-
-## Project Motivation
-
-LifeOS is designed as a practical demonstration of end-to-end engineering: modeling raw and curated data, building reliable pipelines, designing observable services, and grounding AI outputs in trustworthy information. Beyond portfolio value, the goal is to develop a tool that can eventually make personal planning and decision-making more useful.
+LifeOS is a **local-development project**, not a production-ready financial application. Do not expose the API, PostgreSQL, or analytics schemas to the public internet without authentication, authorization, secrets management, transport security, and operational safeguards. Do not commit real bank exports, `.env` files, or database backups.
 
 ---
 
-**Current focus:** Verify Sprint 2 ingestion and tests on macOS, extend CI to cover the migration, then build dbt analytics models in Sprint 3.
+**Current focus:** Validate Sprint 3 end-to-end (ingestion → dbt → analytics tests → GitHub Actions) before implementing Dagster orchestration in Sprint 4.
