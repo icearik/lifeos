@@ -1,6 +1,0 @@
-services:
-  api:
-    volumes:
-      - ./apps/api/app:/code/app
-      - ./apps/api/tests:/code/tests:ro
-      - ./data/synthetic:/data/synthetic:ro

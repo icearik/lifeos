@@ -32,7 +32,9 @@ jobs:
           cache: pip
           cache-dependency-path: apps/api/requirements.txt
       - name: Install dependencies
-        run: python -m pip install -r apps/api/requirements.txt
+        run: |
+          python -m pip install -r apps/api/requirements.txt
+          python -m pip install "dbt-postgres>=1.9,<2"
       - name: Apply schema and migrations
         run: |
           python - <<'PY'
@@ -60,3 +62,27 @@ jobs:
           with open('/tmp/lifeos-sample.csv', newline='') as f:
               assert sum(1 for _ in csv.DictReader(f)) == 1000
           PY
+      - name: Load deterministic finance fixture for analytics tests
+        run: |
+          python scripts/generate_sample_data.py --count 100 --seed 123 --output /tmp/lifeos-dbt-fixture.csv
+          python - <<'PYFIXTURE'
+          import os
+          import subprocess
+          import sys
+          import psycopg
+          with psycopg.connect(os.environ['DATABASE_URL']) as conn:
+              account_id = conn.execute("""INSERT INTO accounts(account_name, account_type)
+                  VALUES ('CI Analytics Account', 'checking') RETURNING account_id""").fetchone()[0]
+          subprocess.run([sys.executable, '-m', 'app.ingestion.cli',
+              '/tmp/lifeos-dbt-fixture.csv', '--account-id', str(account_id),
+              '--source', 'ci-analytics', '--adapter', 'lifeos'], check=True)
+          PYFIXTURE
+      - name: Build and test dbt analytics
+        env:
+          DBT_HOST: localhost
+          DBT_PORT: "5432"
+          DBT_USER: lifeos
+          DBT_PASSWORD: test_password
+          DBT_DBNAME: lifeos
+          DBT_PROFILES_DIR: dbt
+        run: dbt build --project-dir dbt --profiles-dir dbt

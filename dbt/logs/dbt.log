@@ -1,0 +1,2172 @@
+[0m02:10:19.095840 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff7e8fa4e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff7d74dac0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff80c71550>]}
+
+
+============================== 02:10:19.099744 | dd40de85-9558-4f77-acea-210125e1f667 ==============================
+[0m02:10:19.099744 [info ] [MainThread]: Running with dbt=1.13.0-b1
+[0m02:10:19.100046 [debug] [MainThread]: running dbt with arguments {'introspect': 'True', 'invocation_command': 'dbt debug', 'profiles_dir': '/workspace', 'printer_width': '80', 'no_print': 'None', 'cache_selected_only': 'False', 'static_parser': 'True', 'hints_enabled': 'True', 'empty': 'None', 'log_path': '/workspace/logs', 'use_colors': 'True', 'target_path': 'None', 'indirect_selection': 'eager', 'send_anonymous_usage_stats': 'True', 'warn_error': 'None', 'write_json': 'True', 'use_experimental_parser': 'False', 'quiet': 'False', 'partial_parse': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'debug': 'False', 'log_cache_events': 'False', 'fail_fast': 'False', 'log_format': 'default', 'maximum_seed_size_mib': '1'}
+[0m02:10:19.100290 [debug] [MainThread]: Tracking: tracking
+[0m02:10:19.104817 [info ] [MainThread]: dbt version: 1.13.0-b1
+[0m02:10:19.105129 [info ] [MainThread]: python version: 3.12.16
+[0m02:10:19.105438 [info ] [MainThread]: python path: /usr/local/bin/python3.12
+[0m02:10:19.105818 [info ] [MainThread]: os info: Linux-7.0.14-linuxkit-aarch64-with-glibc2.41
+[0m02:10:19.136382 [info ] [MainThread]: Using profiles dir at /workspace
+[0m02:10:19.136768 [info ] [MainThread]: Using profiles.yml file at /workspace/profiles.yml
+[0m02:10:19.136981 [info ] [MainThread]: Using dbt_project.yml file at /workspace/dbt_project.yml
+[0m02:10:19.137621 [info ] [MainThread]: adapter type: postgres
+[0m02:10:19.137877 [info ] [MainThread]: adapter version: 1.11.0
+[0m02:10:19.189559 [info ] [MainThread]: Configuration:
+[0m02:10:19.189975 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m02:10:19.190216 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m02:10:19.190437 [info ] [MainThread]: Required dependencies:
+[0m02:10:19.190759 [debug] [MainThread]: Executing "git --help"
+[0m02:10:19.191423 [info ] [MainThread]:  - git [[31mERROR[0m]
+
+[0m02:10:19.191637 [info ] [MainThread]: Connection:
+[0m02:10:19.191981 [info ] [MainThread]:   host: db
+[0m02:10:19.192222 [info ] [MainThread]:   port: 5432
+[0m02:10:19.192476 [info ] [MainThread]:   user: lifeos
+[0m02:10:19.192738 [info ] [MainThread]:   database: lifeos
+[0m02:10:19.193012 [info ] [MainThread]:   schema: dbt
+[0m02:10:19.193286 [info ] [MainThread]:   connect_timeout: 10
+[0m02:10:19.193570 [info ] [MainThread]:   role: None
+[0m02:10:19.193868 [info ] [MainThread]:   search_path: None
+[0m02:10:19.194182 [info ] [MainThread]:   keepalives_idle: 0
+[0m02:10:19.194396 [info ] [MainThread]:   sslmode: None
+[0m02:10:19.194797 [info ] [MainThread]:   sslcert: None
+[0m02:10:19.195004 [info ] [MainThread]:   sslkey: None
+[0m02:10:19.195255 [info ] [MainThread]:   sslrootcert: None
+[0m02:10:19.195511 [info ] [MainThread]:   application_name: dbt
+[0m02:10:19.195824 [info ] [MainThread]:   autocommit: False
+[0m02:10:19.196078 [info ] [MainThread]:   retries: 1
+[0m02:10:19.196422 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m02:10:19.225137 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m02:10:19.237281 [debug] [MainThread]: Using postgres connection "debug"
+[0m02:10:19.237556 [debug] [MainThread]: On debug: select 1 as id
+[0m02:10:19.237753 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m02:10:19.244338 [debug] [MainThread]: SQL status: SELECT 1 in 0.007 seconds
+[0m02:10:19.244874 [debug] [MainThread]: On debug: Close
+[0m02:10:19.245180 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m02:10:19.245408 [info ] [MainThread]: [31m1 check failed:[0m
+[0m02:10:19.245660 [info ] [MainThread]: Error from git --help: Could not find command, ensure it is in the user's PATH: "git"
+
+[0m02:10:19.247491 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": false, "command_wall_clock_time": 0.18766625, "process_in_blocks": "8176", "process_kernel_time": 0.105328, "process_mem_max_rss": "127636", "process_out_blocks": "2096", "process_user_time": 0.812816}
+[0m02:10:19.247805 [debug] [MainThread]: Command `dbt debug` failed at 02:10:19.247746 after 0.19 seconds
+[0m02:10:19.247995 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m02:10:19.248192 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff7e9d1d00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff7c30e2a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff7e3d6f90>]}
+[0m02:10:19.248418 [debug] [MainThread]: Flushing usage events
+[0m02:10:19.533453 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m02:14:39.540269 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffac538470>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffac9a33b0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffaa3ce9f0>]}
+
+
+============================== 02:14:39.544217 | 7ff23fc0-00ef-4359-a8ae-8a9d70848346 ==============================
+[0m02:14:39.544217 [info ] [MainThread]: Running with dbt=1.13.0-b1
+[0m02:14:39.544527 [debug] [MainThread]: running dbt with arguments {'cache_selected_only': 'False', 'quiet': 'False', 'partial_parse': 'True', 'profiles_dir': '/workspace', 'empty': 'None', 'indirect_selection': 'eager', 'debug': 'False', 'invocation_command': 'dbt deps', 'send_anonymous_usage_stats': 'True', 'use_colors': 'True', 'warn_error': 'None', 'introspect': 'True', 'log_cache_events': 'False', 'hints_enabled': 'True', 'write_json': 'True', 'static_parser': 'True', 'target_path': 'None', 'use_experimental_parser': 'False', 'log_format': 'default', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'log_path': '/workspace/logs', 'fail_fast': 'False', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'printer_width': '80'}
+[0m02:14:39.544772 [debug] [MainThread]: Tracking: tracking
+[0m02:14:39.603511 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '7ff23fc0-00ef-4359-a8ae-8a9d70848346', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffaa4df8f0>]}
+[0m02:14:39.611749 [info ] [MainThread]: Warning: No packages were found in packages.yml
+[0m02:14:39.612594 [info ] [MainThread]: Warning: No packages were found in packages.yml
+[0m02:14:39.613204 [debug] [MainThread]: Resource report: {"command_name": "deps", "command_success": true, "command_wall_clock_time": 0.10703521, "process_in_blocks": "96", "process_kernel_time": 0.118358, "process_mem_max_rss": "113112", "process_out_blocks": "2067", "process_user_time": 0.777353}
+[0m02:14:39.613552 [debug] [MainThread]: Command `dbt deps` succeeded at 02:14:39.613476 after 0.11 seconds
+[0m02:14:39.613751 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffaa214b60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffa94c8cb0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffa942d6a0>]}
+[0m02:14:39.613915 [debug] [MainThread]: Flushing usage events
+[0m02:14:40.005621 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m02:14:50.769287 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9f1384a0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffffa0093290>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9e1b0b30>]}
+
+
+============================== 02:14:50.773025 | 2fd62f3f-3aac-419c-a74c-08e0fda41b59 ==============================
+[0m02:14:50.773025 [info ] [MainThread]: Running with dbt=1.13.0-b1
+[0m02:14:50.773345 [debug] [MainThread]: running dbt with arguments {'write_json': 'True', 'partial_parse': 'True', 'cache_selected_only': 'False', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'log_format': 'default', 'quiet': 'False', 'target_path': 'None', 'indirect_selection': 'eager', 'debug': 'False', 'hints_enabled': 'True', 'warn_error': 'None', 'printer_width': '80', 'log_path': '/workspace/logs', 'profiles_dir': '/workspace', 'no_print': 'None', 'introspect': 'True', 'maximum_seed_size_mib': '1', 'fail_fast': 'False', 'use_experimental_parser': 'False', 'use_colors': 'True', 'empty': 'False', 'version_check': 'True', 'send_anonymous_usage_stats': 'True', 'log_cache_events': 'False', 'invocation_command': 'dbt build'}
+[0m02:14:50.773637 [debug] [MainThread]: Tracking: tracking
+[0m02:14:50.857448 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '2fd62f3f-3aac-419c-a74c-08e0fda41b59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9ff4dfa0>]}
+[0m02:14:50.885178 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '2fd62f3f-3aac-419c-a74c-08e0fda41b59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9dec5d00>]}
+[0m02:14:50.885716 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m02:14:50.918930 [debug] [MainThread]: checksum: e81dc6f5ad669ce657dfe0492ee2068a78217d0f9734a5cee1c33da222c52db7, vars: {}, profile: lifeos, target: dev, version: 1.13.0b1
+[0m02:14:50.919509 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m02:14:50.919732 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '2fd62f3f-3aac-419c-a74c-08e0fda41b59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9cd508f0>]}
+[0m02:14:51.634242 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '2fd62f3f-3aac-419c-a74c-08e0fda41b59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9985c050>]}
+[0m02:14:51.694333 [debug] [MainThread]: Wrote artifact WritableManifest to /workspace/target/manifest.json
+[0m02:14:51.696627 [debug] [MainThread]: Wrote artifact SemanticManifest to /workspace/target/semantic_manifest.json
+[0m02:14:51.703443 [debug] [MainThread]: Wrote artifact OsiDocument to /workspace/target/osi_document.json
+[0m02:14:51.721256 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '2fd62f3f-3aac-419c-a74c-08e0fda41b59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff99713440>]}
+[0m02:14:51.721498 [info ] [MainThread]: Found 8 models, 35 data tests, 4 sources, 478 macros
+[0m02:14:51.723761 [info ] [MainThread]: 
+[0m02:14:51.724040 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m02:14:51.724332 [info ] [MainThread]: 
+[0m02:14:51.724800 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m02:14:51.727018 [debug] [ThreadPool]: Acquiring new postgres connection 'list_lifeos'
+[0m02:14:51.731984 [debug] [ThreadPool]: Acquiring new postgres connection 'list_lifeos'
+[0m02:14:51.746740 [debug] [ThreadPool]: Using postgres connection "list_lifeos"
+[0m02:14:51.746970 [debug] [ThreadPool]: Using postgres connection "list_lifeos"
+[0m02:14:51.747166 [debug] [ThreadPool]: On list_lifeos: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "connection_name": "list_lifeos"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m02:14:51.747443 [debug] [ThreadPool]: On list_lifeos: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "connection_name": "list_lifeos"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m02:14:51.747635 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:14:51.747827 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m02:14:51.757183 [debug] [ThreadPool]: SQL status: SELECT 4 in 0.009 seconds
+[0m02:14:51.757386 [debug] [ThreadPool]: SQL status: SELECT 4 in 0.010 seconds
+[0m02:14:51.758015 [debug] [ThreadPool]: On list_lifeos: Close
+[0m02:14:51.758581 [debug] [ThreadPool]: On list_lifeos: Close
+[0m02:14:51.759177 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_lifeos, now create_lifeos_analytics)
+[0m02:14:51.759389 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_lifeos, now create_lifeos_staging)
+[0m02:14:51.759614 [debug] [ThreadPool]: Creating schema "database: "lifeos"
+schema: "analytics"
+"
+[0m02:14:51.759855 [debug] [ThreadPool]: Creating schema "database: "lifeos"
+schema: "staging"
+"
+[0m02:14:51.762101 [debug] [ThreadPool]: Using postgres connection "create_lifeos_analytics"
+[0m02:14:51.762770 [debug] [ThreadPool]: Using postgres connection "create_lifeos_staging"
+[0m02:14:51.762969 [debug] [ThreadPool]: On create_lifeos_analytics: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "connection_name": "create_lifeos_analytics"} */
+create schema if not exists "analytics"
+[0m02:14:51.763147 [debug] [ThreadPool]: On create_lifeos_staging: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "connection_name": "create_lifeos_staging"} */
+create schema if not exists "staging"
+[0m02:14:51.763333 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m02:14:51.763485 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m02:14:51.769059 [debug] [ThreadPool]: SQL status: CREATE SCHEMA in 0.006 seconds
+[0m02:14:51.769212 [debug] [ThreadPool]: SQL status: CREATE SCHEMA in 0.006 seconds
+[0m02:14:51.769625 [debug] [ThreadPool]: On create_lifeos_staging: COMMIT
+[0m02:14:51.770088 [debug] [ThreadPool]: On create_lifeos_analytics: COMMIT
+[0m02:14:51.770270 [debug] [ThreadPool]: Using postgres connection "create_lifeos_staging"
+[0m02:14:51.770454 [debug] [ThreadPool]: Using postgres connection "create_lifeos_analytics"
+[0m02:14:51.770610 [debug] [ThreadPool]: On create_lifeos_staging: COMMIT
+[0m02:14:51.770787 [debug] [ThreadPool]: On create_lifeos_analytics: COMMIT
+[0m02:14:51.771637 [debug] [ThreadPool]: SQL status: COMMIT in 0.001 seconds
+[0m02:14:51.771821 [debug] [ThreadPool]: SQL status: COMMIT in 0.001 seconds
+[0m02:14:51.771956 [debug] [ThreadPool]: On create_lifeos_staging: Close
+[0m02:14:51.772149 [debug] [ThreadPool]: On create_lifeos_analytics: Close
+[0m02:14:51.773213 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_lifeos_analytics, now list_lifeos_analytics)
+[0m02:14:51.775571 [debug] [ThreadPool]: Using postgres connection "list_lifeos_analytics"
+[0m02:14:51.775778 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_lifeos_staging, now list_lifeos_staging)
+[0m02:14:51.775934 [debug] [ThreadPool]: On list_lifeos_analytics: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "connection_name": "list_lifeos_analytics"} */
+select
+      'lifeos' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'analytics'
+    union all
+    select
+      'lifeos' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'analytics'
+    union all
+    select
+      'lifeos' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'analytics'
+    union all
+    select distinct
+     'lifeos' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'analytics'
+  
+[0m02:14:51.777177 [debug] [ThreadPool]: Using postgres connection "list_lifeos_staging"
+[0m02:14:51.777362 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m02:14:51.777532 [debug] [ThreadPool]: On list_lifeos_staging: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "connection_name": "list_lifeos_staging"} */
+select
+      'lifeos' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'staging'
+    union all
+    select
+      'lifeos' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'staging'
+    union all
+    select
+      'lifeos' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'staging'
+    union all
+    select distinct
+     'lifeos' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'staging'
+  
+[0m02:14:51.777802 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m02:14:51.787007 [debug] [ThreadPool]: SQL status: SELECT 0 in 0.010 seconds
+[0m02:14:51.787184 [debug] [ThreadPool]: SQL status: SELECT 0 in 0.009 seconds
+[0m02:14:51.787713 [debug] [ThreadPool]: On list_lifeos_analytics: ROLLBACK
+[0m02:14:51.788265 [debug] [ThreadPool]: On list_lifeos_staging: ROLLBACK
+[0m02:14:51.788490 [debug] [ThreadPool]: On list_lifeos_analytics: Close
+[0m02:14:51.788671 [debug] [ThreadPool]: On list_lifeos_staging: Close
+[0m02:14:51.790655 [debug] [MainThread]: Using postgres connection "master"
+[0m02:14:51.790956 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m02:14:51.791179 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m02:14:51.797518 [debug] [MainThread]: SQL status: SELECT 0 in 0.006 seconds
+[0m02:14:51.798065 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '2fd62f3f-3aac-419c-a74c-08e0fda41b59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff99756c60>]}
+[0m02:14:51.798297 [debug] [MainThread]: On master: ROLLBACK
+[0m02:14:51.798525 [debug] [MainThread]: On master: COMMIT
+[0m02:14:51.798683 [debug] [MainThread]: Using postgres connection "master"
+[0m02:14:51.798821 [debug] [MainThread]: On master: COMMIT
+[0m02:14:51.799058 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m02:14:51.799195 [debug] [MainThread]: On master: Close
+[0m02:14:51.802465 [debug] [Thread-1 (]: Began running node test.lifeos.source_not_null_lifeos_raw_accounts_account_id.030b7cc173
+[0m02:14:51.842363 [debug] [Thread-3 (]: Began running node test.lifeos.source_not_null_lifeos_raw_raw_transactions_raw_id.76ecb05a15
+[0m02:14:51.843390 [info ] [Thread-3 (]: 3 of 43 START test source_not_null_lifeos_raw_raw_transactions_raw_id .......... [RUN]
+[0m02:14:51.842884 [debug] [Thread-4 (]: Began running node test.lifeos.source_not_null_lifeos_raw_transactions_account_id.6112c0b7e7
+[0m02:14:51.843168 [debug] [Thread-2 (]: Began running node test.lifeos.source_not_null_lifeos_raw_ingestion_runs_run_id.9cfdf71a6a
+[0m02:14:51.842600 [info ] [Thread-1 (]: 1 of 43 START test source_not_null_lifeos_raw_accounts_account_id .............. [RUN]
+[0m02:14:51.843837 [debug] [Thread-3 (]: Acquiring new postgres connection 'test.lifeos.source_not_null_lifeos_raw_raw_transactions_raw_id.76ecb05a15'
+[0m02:14:51.844163 [info ] [Thread-4 (]: 4 of 43 START test source_not_null_lifeos_raw_transactions_account_id .......... [RUN]
+[0m02:14:51.844492 [info ] [Thread-2 (]: 2 of 43 START test source_not_null_lifeos_raw_ingestion_runs_run_id ............ [RUN]
+[0m02:14:51.844856 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_lifeos_staging, now test.lifeos.source_not_null_lifeos_raw_accounts_account_id.030b7cc173)
+[0m02:14:51.845134 [debug] [Thread-3 (]: Began compiling node test.lifeos.source_not_null_lifeos_raw_raw_transactions_raw_id.76ecb05a15
+[0m02:14:51.845455 [debug] [Thread-4 (]: Acquiring new postgres connection 'test.lifeos.source_not_null_lifeos_raw_transactions_account_id.6112c0b7e7'
+[0m02:14:51.845713 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_lifeos_analytics, now test.lifeos.source_not_null_lifeos_raw_ingestion_runs_run_id.9cfdf71a6a)
+[0m02:14:51.845925 [debug] [Thread-1 (]: Began compiling node test.lifeos.source_not_null_lifeos_raw_accounts_account_id.030b7cc173
+[0m02:14:51.853574 [debug] [Thread-3 (]: Writing injected SQL for node "test.lifeos.source_not_null_lifeos_raw_raw_transactions_raw_id.76ecb05a15"
+[0m02:14:51.853739 [debug] [Thread-4 (]: Began compiling node test.lifeos.source_not_null_lifeos_raw_transactions_account_id.6112c0b7e7
+[0m02:14:51.853954 [debug] [Thread-2 (]: Began compiling node test.lifeos.source_not_null_lifeos_raw_ingestion_runs_run_id.9cfdf71a6a
+[0m02:14:51.856969 [debug] [Thread-1 (]: Writing injected SQL for node "test.lifeos.source_not_null_lifeos_raw_accounts_account_id.030b7cc173"
+[0m02:14:51.860486 [debug] [Thread-4 (]: Writing injected SQL for node "test.lifeos.source_not_null_lifeos_raw_transactions_account_id.6112c0b7e7"
+[0m02:14:51.863784 [debug] [Thread-2 (]: Writing injected SQL for node "test.lifeos.source_not_null_lifeos_raw_ingestion_runs_run_id.9cfdf71a6a"
+[0m02:14:51.866481 [debug] [Thread-3 (]: Began executing node test.lifeos.source_not_null_lifeos_raw_raw_transactions_raw_id.76ecb05a15
+[0m02:14:51.875905 [debug] [Thread-3 (]: Writing runtime sql for node "test.lifeos.source_not_null_lifeos_raw_raw_transactions_raw_id.76ecb05a15"
+[0m02:14:51.876213 [debug] [Thread-1 (]: Began executing node test.lifeos.source_not_null_lifeos_raw_accounts_account_id.030b7cc173
+[0m02:14:51.876541 [debug] [Thread-4 (]: Began executing node test.lifeos.source_not_null_lifeos_raw_transactions_account_id.6112c0b7e7
+[0m02:14:51.876759 [debug] [Thread-2 (]: Began executing node test.lifeos.source_not_null_lifeos_raw_ingestion_runs_run_id.9cfdf71a6a
+[0m02:14:51.877637 [debug] [Thread-1 (]: Writing runtime sql for node "test.lifeos.source_not_null_lifeos_raw_accounts_account_id.030b7cc173"
+[0m02:14:51.878762 [debug] [Thread-4 (]: Writing runtime sql for node "test.lifeos.source_not_null_lifeos_raw_transactions_account_id.6112c0b7e7"
+[0m02:14:51.879623 [debug] [Thread-2 (]: Writing runtime sql for node "test.lifeos.source_not_null_lifeos_raw_ingestion_runs_run_id.9cfdf71a6a"
+[0m02:14:51.881351 [debug] [Thread-3 (]: Using postgres connection "test.lifeos.source_not_null_lifeos_raw_raw_transactions_raw_id.76ecb05a15"
+[0m02:14:51.881682 [debug] [Thread-3 (]: On test.lifeos.source_not_null_lifeos_raw_raw_transactions_raw_id.76ecb05a15: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.source_not_null_lifeos_raw_raw_transactions_raw_id.76ecb05a15"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select raw_id
+from "lifeos"."public"."raw_transactions"
+where raw_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:51.882040 [debug] [Thread-4 (]: Using postgres connection "test.lifeos.source_not_null_lifeos_raw_transactions_account_id.6112c0b7e7"
+[0m02:14:51.882677 [debug] [Thread-4 (]: On test.lifeos.source_not_null_lifeos_raw_transactions_account_id.6112c0b7e7: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.source_not_null_lifeos_raw_transactions_account_id.6112c0b7e7"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select account_id
+from "lifeos"."public"."transactions"
+where account_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:51.882482 [debug] [Thread-2 (]: Using postgres connection "test.lifeos.source_not_null_lifeos_raw_ingestion_runs_run_id.9cfdf71a6a"
+[0m02:14:51.882266 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m02:14:51.882885 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m02:14:51.883062 [debug] [Thread-1 (]: Using postgres connection "test.lifeos.source_not_null_lifeos_raw_accounts_account_id.030b7cc173"
+[0m02:14:51.883269 [debug] [Thread-2 (]: On test.lifeos.source_not_null_lifeos_raw_ingestion_runs_run_id.9cfdf71a6a: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.source_not_null_lifeos_raw_ingestion_runs_run_id.9cfdf71a6a"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select run_id
+from "lifeos"."public"."ingestion_runs"
+where run_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:51.883735 [debug] [Thread-1 (]: On test.lifeos.source_not_null_lifeos_raw_accounts_account_id.030b7cc173: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.source_not_null_lifeos_raw_accounts_account_id.030b7cc173"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select account_id
+from "lifeos"."public"."accounts"
+where account_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:51.884262 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m02:14:51.884063 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m02:14:51.889594 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.007 seconds
+[0m02:14:51.889763 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.007 seconds
+[0m02:14:51.892092 [debug] [Thread-3 (]: On test.lifeos.source_not_null_lifeos_raw_raw_transactions_raw_id.76ecb05a15: ROLLBACK
+[0m02:14:51.892274 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.008 seconds
+[0m02:14:51.892992 [debug] [Thread-4 (]: On test.lifeos.source_not_null_lifeos_raw_transactions_account_id.6112c0b7e7: ROLLBACK
+[0m02:14:51.893278 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.009 seconds
+[0m02:14:51.894821 [debug] [Thread-1 (]: On test.lifeos.source_not_null_lifeos_raw_accounts_account_id.030b7cc173: ROLLBACK
+[0m02:14:51.894159 [debug] [Thread-3 (]: On test.lifeos.source_not_null_lifeos_raw_raw_transactions_raw_id.76ecb05a15: Close
+[0m02:14:51.893952 [debug] [Thread-2 (]: On test.lifeos.source_not_null_lifeos_raw_ingestion_runs_run_id.9cfdf71a6a: ROLLBACK
+[0m02:14:51.894982 [debug] [Thread-4 (]: On test.lifeos.source_not_null_lifeos_raw_transactions_account_id.6112c0b7e7: Close
+[0m02:14:51.895195 [debug] [Thread-1 (]: On test.lifeos.source_not_null_lifeos_raw_accounts_account_id.030b7cc173: Close
+[0m02:14:51.895489 [info ] [Thread-3 (]: 3 of 43 PASS source_not_null_lifeos_raw_raw_transactions_raw_id ................ [[32mPASS[0m in 0.05s]
+[0m02:14:51.895769 [debug] [Thread-2 (]: On test.lifeos.source_not_null_lifeos_raw_ingestion_runs_run_id.9cfdf71a6a: Close
+[0m02:14:51.896150 [info ] [Thread-4 (]: 4 of 43 PASS source_not_null_lifeos_raw_transactions_account_id ................ [[32mPASS[0m in 0.05s]
+[0m02:14:51.896671 [info ] [Thread-1 (]: 1 of 43 PASS source_not_null_lifeos_raw_accounts_account_id .................... [[32mPASS[0m in 0.05s]
+[0m02:14:51.896996 [debug] [Thread-3 (]: Finished running node test.lifeos.source_not_null_lifeos_raw_raw_transactions_raw_id.76ecb05a15
+[0m02:14:51.897350 [info ] [Thread-2 (]: 2 of 43 PASS source_not_null_lifeos_raw_ingestion_runs_run_id .................. [[32mPASS[0m in 0.05s]
+[0m02:14:51.897670 [debug] [Thread-4 (]: Finished running node test.lifeos.source_not_null_lifeos_raw_transactions_account_id.6112c0b7e7
+[0m02:14:51.898016 [debug] [Thread-1 (]: Finished running node test.lifeos.source_not_null_lifeos_raw_accounts_account_id.030b7cc173
+[0m02:14:51.898268 [debug] [Thread-3 (]: Began running node test.lifeos.source_not_null_lifeos_raw_transactions_source_name.bc4fd5c6d6
+[0m02:14:51.898601 [debug] [Thread-2 (]: Finished running node test.lifeos.source_not_null_lifeos_raw_ingestion_runs_run_id.9cfdf71a6a
+[0m02:14:51.898843 [debug] [Thread-4 (]: Began running node test.lifeos.source_not_null_lifeos_raw_transactions_transaction_id.4ff83bc913
+[0m02:14:51.899083 [debug] [Thread-1 (]: Began running node test.lifeos.source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_.210e0839b3
+[0m02:14:51.899313 [info ] [Thread-3 (]: 5 of 43 START test source_not_null_lifeos_raw_transactions_source_name ......... [RUN]
+[0m02:14:51.899642 [debug] [Thread-2 (]: Began running node test.lifeos.source_unique_lifeos_raw_accounts_account_id.069f20a93b
+[0m02:14:51.899920 [info ] [Thread-4 (]: 6 of 43 START test source_not_null_lifeos_raw_transactions_transaction_id ...... [RUN]
+[0m02:14:51.900260 [info ] [Thread-1 (]: 7 of 43 START test source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_  [RUN]
+[0m02:14:51.900591 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.lifeos.source_not_null_lifeos_raw_raw_transactions_raw_id.76ecb05a15, now test.lifeos.source_not_null_lifeos_raw_transactions_source_name.bc4fd5c6d6)
+[0m02:14:51.900824 [info ] [Thread-2 (]: 8 of 43 START test source_unique_lifeos_raw_accounts_account_id ................ [RUN]
+[0m02:14:51.901115 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.lifeos.source_not_null_lifeos_raw_transactions_account_id.6112c0b7e7, now test.lifeos.source_not_null_lifeos_raw_transactions_transaction_id.4ff83bc913)
+[0m02:14:51.901357 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.lifeos.source_not_null_lifeos_raw_accounts_account_id.030b7cc173, now test.lifeos.source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_.210e0839b3)
+[0m02:14:51.901583 [debug] [Thread-3 (]: Began compiling node test.lifeos.source_not_null_lifeos_raw_transactions_source_name.bc4fd5c6d6
+[0m02:14:51.901796 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.lifeos.source_not_null_lifeos_raw_ingestion_runs_run_id.9cfdf71a6a, now test.lifeos.source_unique_lifeos_raw_accounts_account_id.069f20a93b)
+[0m02:14:51.902006 [debug] [Thread-4 (]: Began compiling node test.lifeos.source_not_null_lifeos_raw_transactions_transaction_id.4ff83bc913
+[0m02:14:51.902198 [debug] [Thread-1 (]: Began compiling node test.lifeos.source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_.210e0839b3
+[0m02:14:51.905618 [debug] [Thread-3 (]: Writing injected SQL for node "test.lifeos.source_not_null_lifeos_raw_transactions_source_name.bc4fd5c6d6"
+[0m02:14:51.905844 [debug] [Thread-2 (]: Began compiling node test.lifeos.source_unique_lifeos_raw_accounts_account_id.069f20a93b
+[0m02:14:51.909240 [debug] [Thread-4 (]: Writing injected SQL for node "test.lifeos.source_not_null_lifeos_raw_transactions_transaction_id.4ff83bc913"
+[0m02:14:51.915739 [debug] [Thread-1 (]: Writing injected SQL for node "test.lifeos.source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_.210e0839b3"
+[0m02:14:51.919988 [debug] [Thread-2 (]: Writing injected SQL for node "test.lifeos.source_unique_lifeos_raw_accounts_account_id.069f20a93b"
+[0m02:14:51.920901 [debug] [Thread-3 (]: Began executing node test.lifeos.source_not_null_lifeos_raw_transactions_source_name.bc4fd5c6d6
+[0m02:14:51.921782 [debug] [Thread-3 (]: Writing runtime sql for node "test.lifeos.source_not_null_lifeos_raw_transactions_source_name.bc4fd5c6d6"
+[0m02:14:51.922040 [debug] [Thread-4 (]: Began executing node test.lifeos.source_not_null_lifeos_raw_transactions_transaction_id.4ff83bc913
+[0m02:14:51.922355 [debug] [Thread-1 (]: Began executing node test.lifeos.source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_.210e0839b3
+[0m02:14:51.922515 [debug] [Thread-2 (]: Began executing node test.lifeos.source_unique_lifeos_raw_accounts_account_id.069f20a93b
+[0m02:14:51.923397 [debug] [Thread-4 (]: Writing runtime sql for node "test.lifeos.source_not_null_lifeos_raw_transactions_transaction_id.4ff83bc913"
+[0m02:14:51.924190 [debug] [Thread-1 (]: Writing runtime sql for node "test.lifeos.source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_.210e0839b3"
+[0m02:14:51.924954 [debug] [Thread-2 (]: Writing runtime sql for node "test.lifeos.source_unique_lifeos_raw_accounts_account_id.069f20a93b"
+[0m02:14:51.925199 [debug] [Thread-3 (]: Using postgres connection "test.lifeos.source_not_null_lifeos_raw_transactions_source_name.bc4fd5c6d6"
+[0m02:14:51.925732 [debug] [Thread-3 (]: On test.lifeos.source_not_null_lifeos_raw_transactions_source_name.bc4fd5c6d6: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.source_not_null_lifeos_raw_transactions_source_name.bc4fd5c6d6"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select source_name
+from "lifeos"."public"."transactions"
+where source_name is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:51.926040 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m02:14:51.926356 [debug] [Thread-4 (]: Using postgres connection "test.lifeos.source_not_null_lifeos_raw_transactions_transaction_id.4ff83bc913"
+[0m02:14:51.926693 [debug] [Thread-4 (]: On test.lifeos.source_not_null_lifeos_raw_transactions_transaction_id.4ff83bc913: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.source_not_null_lifeos_raw_transactions_transaction_id.4ff83bc913"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select transaction_id
+from "lifeos"."public"."transactions"
+where transaction_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:51.927277 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m02:14:51.927153 [debug] [Thread-2 (]: Using postgres connection "test.lifeos.source_unique_lifeos_raw_accounts_account_id.069f20a93b"
+[0m02:14:51.926933 [debug] [Thread-1 (]: Using postgres connection "test.lifeos.source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_.210e0839b3"
+[0m02:14:51.927595 [debug] [Thread-2 (]: On test.lifeos.source_unique_lifeos_raw_accounts_account_id.069f20a93b: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.source_unique_lifeos_raw_accounts_account_id.069f20a93b"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    account_id as unique_field,
+    count(*) as n_records
+
+from "lifeos"."public"."accounts"
+where account_id is not null
+group by account_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:51.928046 [debug] [Thread-1 (]: On test.lifeos.source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_.210e0839b3: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_.210e0839b3"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with child as (
+    select account_id as from_field
+    from "lifeos"."public"."transactions"
+    where account_id is not null
+),
+
+parent as (
+    select account_id as to_field
+    from "lifeos"."public"."accounts"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:51.928268 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m02:14:51.928489 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m02:14:51.932048 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.006 seconds
+[0m02:14:51.933086 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.006 seconds
+[0m02:14:51.934931 [debug] [Thread-3 (]: On test.lifeos.source_not_null_lifeos_raw_transactions_source_name.bc4fd5c6d6: ROLLBACK
+[0m02:14:51.935818 [debug] [Thread-4 (]: On test.lifeos.source_not_null_lifeos_raw_transactions_transaction_id.4ff83bc913: ROLLBACK
+[0m02:14:51.936165 [debug] [Thread-3 (]: On test.lifeos.source_not_null_lifeos_raw_transactions_source_name.bc4fd5c6d6: Close
+[0m02:14:51.936368 [debug] [Thread-4 (]: On test.lifeos.source_not_null_lifeos_raw_transactions_transaction_id.4ff83bc913: Close
+[0m02:14:51.936540 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.008 seconds
+[0m02:14:51.937056 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.009 seconds
+[0m02:14:51.938051 [debug] [Thread-2 (]: On test.lifeos.source_unique_lifeos_raw_accounts_account_id.069f20a93b: ROLLBACK
+[0m02:14:51.936853 [info ] [Thread-3 (]: 5 of 43 PASS source_not_null_lifeos_raw_transactions_source_name ............... [[32mPASS[0m in 0.04s]
+[0m02:14:51.937376 [info ] [Thread-4 (]: 6 of 43 PASS source_not_null_lifeos_raw_transactions_transaction_id ............ [[32mPASS[0m in 0.04s]
+[0m02:14:51.938867 [debug] [Thread-1 (]: On test.lifeos.source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_.210e0839b3: ROLLBACK
+[0m02:14:51.939203 [debug] [Thread-2 (]: On test.lifeos.source_unique_lifeos_raw_accounts_account_id.069f20a93b: Close
+[0m02:14:51.939461 [debug] [Thread-3 (]: Finished running node test.lifeos.source_not_null_lifeos_raw_transactions_source_name.bc4fd5c6d6
+[0m02:14:51.939727 [debug] [Thread-4 (]: Finished running node test.lifeos.source_not_null_lifeos_raw_transactions_transaction_id.4ff83bc913
+[0m02:14:51.940755 [debug] [Thread-4 (]: Began running node test.lifeos.source_unique_lifeos_raw_raw_transactions_raw_id.539cf0d7de
+[0m02:14:51.940356 [debug] [Thread-3 (]: Began running node test.lifeos.source_unique_lifeos_raw_ingestion_runs_run_id.7b42841b90
+[0m02:14:51.940509 [debug] [Thread-1 (]: On test.lifeos.source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_.210e0839b3: Close
+[0m02:14:51.940135 [info ] [Thread-2 (]: 8 of 43 PASS source_unique_lifeos_raw_accounts_account_id ...................... [[32mPASS[0m in 0.04s]
+[0m02:14:51.940948 [info ] [Thread-4 (]: 10 of 43 START test source_unique_lifeos_raw_raw_transactions_raw_id ........... [RUN]
+[0m02:14:51.941240 [info ] [Thread-3 (]: 9 of 43 START test source_unique_lifeos_raw_ingestion_runs_run_id .............. [RUN]
+[0m02:14:51.941628 [info ] [Thread-1 (]: 7 of 43 PASS source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_  [[32mPASS[0m in 0.04s]
+[0m02:14:51.941917 [debug] [Thread-2 (]: Finished running node test.lifeos.source_unique_lifeos_raw_accounts_account_id.069f20a93b
+[0m02:14:51.942855 [debug] [Thread-2 (]: Began running node test.lifeos.source_unique_lifeos_raw_transactions_transaction_id.8a8d31ef00
+[0m02:14:51.942374 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.lifeos.source_not_null_lifeos_raw_transactions_source_name.bc4fd5c6d6, now test.lifeos.source_unique_lifeos_raw_ingestion_runs_run_id.7b42841b90)
+[0m02:14:51.942649 [debug] [Thread-1 (]: Finished running node test.lifeos.source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_.210e0839b3
+[0m02:14:51.942159 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.lifeos.source_not_null_lifeos_raw_transactions_transaction_id.4ff83bc913, now test.lifeos.source_unique_lifeos_raw_raw_transactions_raw_id.539cf0d7de)
+[0m02:14:51.943748 [debug] [Thread-4 (]: Began compiling node test.lifeos.source_unique_lifeos_raw_raw_transactions_raw_id.539cf0d7de
+[0m02:14:51.943343 [debug] [Thread-3 (]: Began compiling node test.lifeos.source_unique_lifeos_raw_ingestion_runs_run_id.7b42841b90
+[0m02:14:51.943576 [debug] [Thread-1 (]: Began running node model.lifeos.stg_accounts
+[0m02:14:51.943089 [info ] [Thread-2 (]: 11 of 43 START test source_unique_lifeos_raw_transactions_transaction_id ....... [RUN]
+[0m02:14:51.947214 [debug] [Thread-4 (]: Writing injected SQL for node "test.lifeos.source_unique_lifeos_raw_raw_transactions_raw_id.539cf0d7de"
+[0m02:14:51.950614 [debug] [Thread-3 (]: Writing injected SQL for node "test.lifeos.source_unique_lifeos_raw_ingestion_runs_run_id.7b42841b90"
+[0m02:14:51.950942 [info ] [Thread-1 (]: 12 of 43 START sql view model staging.stg_accounts ............................. [RUN]
+[0m02:14:51.951273 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.lifeos.source_unique_lifeos_raw_accounts_account_id.069f20a93b, now test.lifeos.source_unique_lifeos_raw_transactions_transaction_id.8a8d31ef00)
+[0m02:14:51.951878 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.lifeos.source_relationships_lifeos_raw_transactions_account_id__account_id__source_lifeos_raw_accounts_.210e0839b3, now model.lifeos.stg_accounts)
+[0m02:14:51.952247 [debug] [Thread-2 (]: Began compiling node test.lifeos.source_unique_lifeos_raw_transactions_transaction_id.8a8d31ef00
+[0m02:14:51.952496 [debug] [Thread-4 (]: Began executing node test.lifeos.source_unique_lifeos_raw_raw_transactions_raw_id.539cf0d7de
+[0m02:14:51.952646 [debug] [Thread-1 (]: Began compiling node model.lifeos.stg_accounts
+[0m02:14:51.952849 [debug] [Thread-3 (]: Began executing node test.lifeos.source_unique_lifeos_raw_ingestion_runs_run_id.7b42841b90
+[0m02:14:51.955976 [debug] [Thread-2 (]: Writing injected SQL for node "test.lifeos.source_unique_lifeos_raw_transactions_transaction_id.8a8d31ef00"
+[0m02:14:51.956741 [debug] [Thread-4 (]: Writing runtime sql for node "test.lifeos.source_unique_lifeos_raw_raw_transactions_raw_id.539cf0d7de"
+[0m02:14:51.957654 [debug] [Thread-1 (]: Writing injected SQL for node "model.lifeos.stg_accounts"
+[0m02:14:51.958538 [debug] [Thread-3 (]: Writing runtime sql for node "test.lifeos.source_unique_lifeos_raw_ingestion_runs_run_id.7b42841b90"
+[0m02:14:51.959541 [debug] [Thread-2 (]: Began executing node test.lifeos.source_unique_lifeos_raw_transactions_transaction_id.8a8d31ef00
+[0m02:14:51.960421 [debug] [Thread-2 (]: Writing runtime sql for node "test.lifeos.source_unique_lifeos_raw_transactions_transaction_id.8a8d31ef00"
+[0m02:14:51.959778 [debug] [Thread-4 (]: Using postgres connection "test.lifeos.source_unique_lifeos_raw_raw_transactions_raw_id.539cf0d7de"
+[0m02:14:51.960781 [debug] [Thread-4 (]: On test.lifeos.source_unique_lifeos_raw_raw_transactions_raw_id.539cf0d7de: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.source_unique_lifeos_raw_raw_transactions_raw_id.539cf0d7de"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    raw_id as unique_field,
+    count(*) as n_records
+
+from "lifeos"."public"."raw_transactions"
+where raw_id is not null
+group by raw_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:51.961102 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m02:14:51.961316 [debug] [Thread-3 (]: Using postgres connection "test.lifeos.source_unique_lifeos_raw_ingestion_runs_run_id.7b42841b90"
+[0m02:14:51.961631 [debug] [Thread-1 (]: Began executing node model.lifeos.stg_accounts
+[0m02:14:51.962036 [debug] [Thread-3 (]: On test.lifeos.source_unique_lifeos_raw_ingestion_runs_run_id.7b42841b90: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.source_unique_lifeos_raw_ingestion_runs_run_id.7b42841b90"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    run_id as unique_field,
+    count(*) as n_records
+
+from "lifeos"."public"."ingestion_runs"
+where run_id is not null
+group by run_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:51.967865 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m02:14:51.962319 [debug] [Thread-2 (]: Using postgres connection "test.lifeos.source_unique_lifeos_raw_transactions_transaction_id.8a8d31ef00"
+[0m02:14:51.973916 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.013 seconds
+[0m02:14:51.979420 [debug] [Thread-1 (]: Writing runtime sql for node "model.lifeos.stg_accounts"
+[0m02:14:51.979768 [debug] [Thread-2 (]: On test.lifeos.source_unique_lifeos_raw_transactions_transaction_id.8a8d31ef00: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.source_unique_lifeos_raw_transactions_transaction_id.8a8d31ef00"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    transaction_id as unique_field,
+    count(*) as n_records
+
+from "lifeos"."public"."transactions"
+where transaction_id is not null
+group by transaction_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:51.980630 [debug] [Thread-4 (]: On test.lifeos.source_unique_lifeos_raw_raw_transactions_raw_id.539cf0d7de: ROLLBACK
+[0m02:14:51.981029 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m02:14:51.983343 [debug] [Thread-4 (]: On test.lifeos.source_unique_lifeos_raw_raw_transactions_raw_id.539cf0d7de: Close
+[0m02:14:51.983529 [debug] [Thread-1 (]: Using postgres connection "model.lifeos.stg_accounts"
+[0m02:14:51.984103 [debug] [Thread-1 (]: On model.lifeos.stg_accounts: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.stg_accounts"} */
+
+  create view "lifeos"."staging"."stg_accounts__dbt_tmp"
+    
+    
+  as (
+    select
+    account_id,
+    trim(account_name) as account_name,
+    account_type,
+    upper(trim(currency)) as currency,
+    created_at
+from "lifeos"."public"."accounts"
+  );
+[0m02:14:51.983913 [info ] [Thread-4 (]: 10 of 43 PASS source_unique_lifeos_raw_raw_transactions_raw_id ................. [[32mPASS[0m in 0.04s]
+[0m02:14:51.984694 [debug] [Thread-4 (]: Finished running node test.lifeos.source_unique_lifeos_raw_raw_transactions_raw_id.539cf0d7de
+[0m02:14:51.984358 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m02:14:51.985188 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.017 seconds
+[0m02:14:51.985891 [debug] [Thread-3 (]: On test.lifeos.source_unique_lifeos_raw_ingestion_runs_run_id.7b42841b90: ROLLBACK
+[0m02:14:51.988455 [debug] [Thread-3 (]: On test.lifeos.source_unique_lifeos_raw_ingestion_runs_run_id.7b42841b90: Close
+[0m02:14:51.988784 [info ] [Thread-3 (]: 9 of 43 PASS source_unique_lifeos_raw_ingestion_runs_run_id .................... [[32mPASS[0m in 0.05s]
+[0m02:14:51.989163 [debug] [Thread-3 (]: Finished running node test.lifeos.source_unique_lifeos_raw_ingestion_runs_run_id.7b42841b90
+[0m02:14:51.989335 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.008 seconds
+[0m02:14:51.989721 [debug] [Thread-4 (]: Began running node model.lifeos.stg_ingestion_runs
+[0m02:14:51.990472 [debug] [Thread-2 (]: On test.lifeos.source_unique_lifeos_raw_transactions_transaction_id.8a8d31ef00: ROLLBACK
+[0m02:14:51.990809 [info ] [Thread-4 (]: 13 of 43 START sql view model staging.stg_ingestion_runs ....................... [RUN]
+[0m02:14:51.991269 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.lifeos.source_unique_lifeos_raw_raw_transactions_raw_id.539cf0d7de, now model.lifeos.stg_ingestion_runs)
+[0m02:14:51.991447 [debug] [Thread-2 (]: On test.lifeos.source_unique_lifeos_raw_transactions_transaction_id.8a8d31ef00: Close
+[0m02:14:51.991624 [debug] [Thread-4 (]: Began compiling node model.lifeos.stg_ingestion_runs
+[0m02:14:51.992027 [info ] [Thread-2 (]: 11 of 43 PASS source_unique_lifeos_raw_transactions_transaction_id ............. [[32mPASS[0m in 0.04s]
+[0m02:14:51.993050 [debug] [Thread-4 (]: Writing injected SQL for node "model.lifeos.stg_ingestion_runs"
+[0m02:14:51.993233 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.009 seconds
+[0m02:14:51.993604 [debug] [Thread-2 (]: Finished running node test.lifeos.source_unique_lifeos_raw_transactions_transaction_id.8a8d31ef00
+[0m02:14:51.996356 [debug] [Thread-1 (]: Using postgres connection "model.lifeos.stg_accounts"
+[0m02:14:51.996765 [debug] [Thread-3 (]: Began running node model.lifeos.stg_transactions
+[0m02:14:51.996943 [debug] [Thread-1 (]: On model.lifeos.stg_accounts: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.stg_accounts"} */
+alter table "lifeos"."staging"."stg_accounts__dbt_tmp" rename to "stg_accounts"
+[0m02:14:51.997095 [debug] [Thread-4 (]: Began executing node model.lifeos.stg_ingestion_runs
+[0m02:14:51.997315 [info ] [Thread-3 (]: 14 of 43 START sql view model staging.stg_transactions ......................... [RUN]
+[0m02:14:51.999459 [debug] [Thread-4 (]: Writing runtime sql for node "model.lifeos.stg_ingestion_runs"
+[0m02:14:51.999651 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m02:14:51.999825 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.lifeos.source_unique_lifeos_raw_ingestion_runs_run_id.7b42841b90, now model.lifeos.stg_transactions)
+[0m02:14:52.007416 [debug] [Thread-3 (]: Began compiling node model.lifeos.stg_transactions
+[0m02:14:52.008547 [debug] [Thread-3 (]: Writing injected SQL for node "model.lifeos.stg_transactions"
+[0m02:14:52.008792 [debug] [Thread-1 (]: On model.lifeos.stg_accounts: COMMIT
+[0m02:14:52.009057 [debug] [Thread-4 (]: Using postgres connection "model.lifeos.stg_ingestion_runs"
+[0m02:14:52.009263 [debug] [Thread-1 (]: Using postgres connection "model.lifeos.stg_accounts"
+[0m02:14:52.009762 [debug] [Thread-1 (]: On model.lifeos.stg_accounts: COMMIT
+[0m02:14:52.009534 [debug] [Thread-4 (]: On model.lifeos.stg_ingestion_runs: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.stg_ingestion_runs"} */
+
+  create view "lifeos"."staging"."stg_ingestion_runs__dbt_tmp"
+    
+    
+  as (
+    select
+    run_id, account_id, source_name, adapter_name, adapter_version,
+    file_hash, status, records_read, records_loaded, records_rejected,
+    started_at, completed_at, error_code
+from "lifeos"."public"."ingestion_runs"
+  );
+[0m02:14:52.009988 [debug] [Thread-3 (]: Began executing node model.lifeos.stg_transactions
+[0m02:14:52.010158 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m02:14:52.011507 [debug] [Thread-3 (]: Writing runtime sql for node "model.lifeos.stg_transactions"
+[0m02:14:52.011661 [debug] [Thread-1 (]: SQL status: COMMIT in 0.002 seconds
+[0m02:14:52.014590 [debug] [Thread-1 (]: Applying DROP to: "lifeos"."staging"."stg_accounts__dbt_backup"
+[0m02:14:52.017187 [debug] [Thread-1 (]: Using postgres connection "model.lifeos.stg_accounts"
+[0m02:14:52.017436 [debug] [Thread-1 (]: On model.lifeos.stg_accounts: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.stg_accounts"} */
+drop view if exists "lifeos"."staging"."stg_accounts__dbt_backup" cascade
+[0m02:14:52.017743 [debug] [Thread-3 (]: Using postgres connection "model.lifeos.stg_transactions"
+[0m02:14:52.017895 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.000 seconds
+[0m02:14:52.018743 [debug] [Thread-1 (]: On model.lifeos.stg_accounts: Close
+[0m02:14:52.018055 [debug] [Thread-3 (]: On model.lifeos.stg_transactions: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.stg_transactions"} */
+
+  create view "lifeos"."staging"."stg_transactions__dbt_tmp"
+    
+    
+  as (
+    select
+    transaction_id,
+    account_id,
+    source_name,
+    source_transaction_id,
+    raw_id,
+    transaction_date,
+    trim(description) as description,
+    nullif(trim(merchant), '') as merchant,
+    amount::numeric(18,2) as amount,
+    upper(trim(currency)) as currency,
+    coalesce(nullif(trim(category), ''), 'Uncategorized') as category,
+    transaction_type,
+    created_at
+from "lifeos"."public"."transactions"
+  );
+[0m02:14:52.018898 [debug] [Thread-4 (]: SQL status: CREATE VIEW in 0.009 seconds
+[0m02:14:52.019847 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '2fd62f3f-3aac-419c-a74c-08e0fda41b59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff99a1f680>]}
+[0m02:14:52.020020 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m02:14:52.021040 [debug] [Thread-4 (]: Using postgres connection "model.lifeos.stg_ingestion_runs"
+[0m02:14:52.021344 [info ] [Thread-1 (]: 12 of 43 OK created sql view model staging.stg_accounts ........................ [[32mCREATE VIEW[0m in 0.07s]
+[0m02:14:52.021734 [debug] [Thread-4 (]: On model.lifeos.stg_ingestion_runs: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.stg_ingestion_runs"} */
+alter table "lifeos"."staging"."stg_ingestion_runs__dbt_tmp" rename to "stg_ingestion_runs"
+[0m02:14:52.022143 [debug] [Thread-1 (]: Finished running node model.lifeos.stg_accounts
+[0m02:14:52.022627 [debug] [Thread-2 (]: Began running node test.lifeos.not_null_stg_accounts_account_id.182dfbc108
+[0m02:14:52.022800 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m02:14:52.024062 [debug] [Thread-1 (]: Began running node test.lifeos.unique_stg_accounts_account_id.cdf6252c79
+[0m02:14:52.024830 [info ] [Thread-2 (]: 15 of 43 START test not_null_stg_accounts_account_id ........................... [RUN]
+[0m02:14:52.025658 [debug] [Thread-4 (]: On model.lifeos.stg_ingestion_runs: COMMIT
+[0m02:14:52.025893 [info ] [Thread-1 (]: 16 of 43 START test unique_stg_accounts_account_id ............................. [RUN]
+[0m02:14:52.026186 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.lifeos.source_unique_lifeos_raw_transactions_transaction_id.8a8d31ef00, now test.lifeos.not_null_stg_accounts_account_id.182dfbc108)
+[0m02:14:52.026402 [debug] [Thread-4 (]: Using postgres connection "model.lifeos.stg_ingestion_runs"
+[0m02:14:52.026613 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.lifeos.stg_accounts, now test.lifeos.unique_stg_accounts_account_id.cdf6252c79)
+[0m02:14:52.026803 [debug] [Thread-2 (]: Began compiling node test.lifeos.not_null_stg_accounts_account_id.182dfbc108
+[0m02:14:52.027011 [debug] [Thread-4 (]: On model.lifeos.stg_ingestion_runs: COMMIT
+[0m02:14:52.027179 [debug] [Thread-1 (]: Began compiling node test.lifeos.unique_stg_accounts_account_id.cdf6252c79
+[0m02:14:52.030596 [debug] [Thread-2 (]: Writing injected SQL for node "test.lifeos.not_null_stg_accounts_account_id.182dfbc108"
+[0m02:14:52.030788 [debug] [Thread-3 (]: SQL status: CREATE VIEW in 0.011 seconds
+[0m02:14:52.035080 [debug] [Thread-3 (]: Using postgres connection "model.lifeos.stg_transactions"
+[0m02:14:52.034065 [debug] [Thread-4 (]: SQL status: COMMIT in 0.003 seconds
+[0m02:14:52.033861 [debug] [Thread-1 (]: Writing injected SQL for node "test.lifeos.unique_stg_accounts_account_id.cdf6252c79"
+[0m02:14:52.035252 [debug] [Thread-3 (]: On model.lifeos.stg_transactions: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.stg_transactions"} */
+alter table "lifeos"."staging"."stg_transactions__dbt_tmp" rename to "stg_transactions"
+[0m02:14:52.036105 [debug] [Thread-4 (]: Applying DROP to: "lifeos"."staging"."stg_ingestion_runs__dbt_backup"
+[0m02:14:52.036846 [debug] [Thread-4 (]: Using postgres connection "model.lifeos.stg_ingestion_runs"
+[0m02:14:52.037106 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m02:14:52.037318 [debug] [Thread-4 (]: On model.lifeos.stg_ingestion_runs: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.stg_ingestion_runs"} */
+drop view if exists "lifeos"."staging"."stg_ingestion_runs__dbt_backup" cascade
+[0m02:14:52.038048 [debug] [Thread-3 (]: On model.lifeos.stg_transactions: COMMIT
+[0m02:14:52.038245 [debug] [Thread-1 (]: Began executing node test.lifeos.unique_stg_accounts_account_id.cdf6252c79
+[0m02:14:52.038405 [debug] [Thread-2 (]: Began executing node test.lifeos.not_null_stg_accounts_account_id.182dfbc108
+[0m02:14:52.038576 [debug] [Thread-4 (]: SQL status: DROP VIEW in 0.000 seconds
+[0m02:14:52.038709 [debug] [Thread-3 (]: Using postgres connection "model.lifeos.stg_transactions"
+[0m02:14:52.039498 [debug] [Thread-1 (]: Writing runtime sql for node "test.lifeos.unique_stg_accounts_account_id.cdf6252c79"
+[0m02:14:52.040267 [debug] [Thread-2 (]: Writing runtime sql for node "test.lifeos.not_null_stg_accounts_account_id.182dfbc108"
+[0m02:14:52.040870 [debug] [Thread-4 (]: On model.lifeos.stg_ingestion_runs: Close
+[0m02:14:52.041050 [debug] [Thread-3 (]: On model.lifeos.stg_transactions: COMMIT
+[0m02:14:52.041930 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '2fd62f3f-3aac-419c-a74c-08e0fda41b59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9f164fb0>]}
+[0m02:14:52.042196 [debug] [Thread-3 (]: SQL status: COMMIT in 0.001 seconds
+[0m02:14:52.042628 [info ] [Thread-4 (]: 13 of 43 OK created sql view model staging.stg_ingestion_runs .................. [[32mCREATE VIEW[0m in 0.05s]
+[0m02:14:52.044069 [debug] [Thread-4 (]: Finished running node model.lifeos.stg_ingestion_runs
+[0m02:14:52.043802 [debug] [Thread-1 (]: Using postgres connection "test.lifeos.unique_stg_accounts_account_id.cdf6252c79"
+[0m02:14:52.043584 [debug] [Thread-3 (]: Applying DROP to: "lifeos"."staging"."stg_transactions__dbt_backup"
+[0m02:14:52.044240 [debug] [Thread-2 (]: Using postgres connection "test.lifeos.not_null_stg_accounts_account_id.182dfbc108"
+[0m02:14:52.044571 [debug] [Thread-4 (]: Began running node model.lifeos.mart_ingestion_reconciliation
+[0m02:14:52.045463 [info ] [Thread-4 (]: 17 of 43 START sql table model analytics.mart_ingestion_reconciliation ......... [RUN]
+[0m02:14:52.045049 [debug] [Thread-3 (]: Using postgres connection "model.lifeos.stg_transactions"
+[0m02:14:52.045248 [debug] [Thread-2 (]: On test.lifeos.not_null_stg_accounts_account_id.182dfbc108: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.not_null_stg_accounts_account_id.182dfbc108"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select account_id
+from "lifeos"."staging"."stg_accounts"
+where account_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.044712 [debug] [Thread-1 (]: On test.lifeos.unique_stg_accounts_account_id.cdf6252c79: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.unique_stg_accounts_account_id.cdf6252c79"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    account_id as unique_field,
+    count(*) as n_records
+
+from "lifeos"."staging"."stg_accounts"
+where account_id is not null
+group by account_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.045676 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.lifeos.stg_ingestion_runs, now model.lifeos.mart_ingestion_reconciliation)
+[0m02:14:52.045889 [debug] [Thread-3 (]: On model.lifeos.stg_transactions: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.stg_transactions"} */
+drop view if exists "lifeos"."staging"."stg_transactions__dbt_backup" cascade
+[0m02:14:52.046121 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m02:14:52.046356 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m02:14:52.046562 [debug] [Thread-4 (]: Began compiling node model.lifeos.mart_ingestion_reconciliation
+[0m02:14:52.046927 [debug] [Thread-3 (]: SQL status: DROP VIEW in 0.000 seconds
+[0m02:14:52.049274 [debug] [Thread-3 (]: On model.lifeos.stg_transactions: Close
+[0m02:14:52.048489 [debug] [Thread-4 (]: Writing injected SQL for node "model.lifeos.mart_ingestion_reconciliation"
+[0m02:14:52.049630 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '2fd62f3f-3aac-419c-a74c-08e0fda41b59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff98257da0>]}
+[0m02:14:52.049953 [info ] [Thread-3 (]: 14 of 43 OK created sql view model staging.stg_transactions .................... [[32mCREATE VIEW[0m in 0.05s]
+[0m02:14:52.050276 [debug] [Thread-3 (]: Finished running node model.lifeos.stg_transactions
+[0m02:14:52.050721 [debug] [Thread-3 (]: Began running node test.lifeos.accepted_values_stg_transactions_currency__USD.9660f92006
+[0m02:14:52.050933 [info ] [Thread-3 (]: 18 of 43 START test accepted_values_stg_transactions_currency__USD ............. [RUN]
+[0m02:14:52.051253 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.lifeos.stg_transactions, now test.lifeos.accepted_values_stg_transactions_currency__USD.9660f92006)
+[0m02:14:52.051458 [debug] [Thread-3 (]: Began compiling node test.lifeos.accepted_values_stg_transactions_currency__USD.9660f92006
+[0m02:14:52.051611 [debug] [Thread-4 (]: Began executing node model.lifeos.mart_ingestion_reconciliation
+[0m02:14:52.054930 [debug] [Thread-3 (]: Writing injected SQL for node "test.lifeos.accepted_values_stg_transactions_currency__USD.9660f92006"
+[0m02:14:52.055183 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.009 seconds
+[0m02:14:52.055388 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.009 seconds
+[0m02:14:52.065917 [debug] [Thread-4 (]: Writing runtime sql for node "model.lifeos.mart_ingestion_reconciliation"
+[0m02:14:52.066903 [debug] [Thread-2 (]: On test.lifeos.not_null_stg_accounts_account_id.182dfbc108: ROLLBACK
+[0m02:14:52.067731 [debug] [Thread-1 (]: On test.lifeos.unique_stg_accounts_account_id.cdf6252c79: ROLLBACK
+[0m02:14:52.068123 [debug] [Thread-3 (]: Began executing node test.lifeos.accepted_values_stg_transactions_currency__USD.9660f92006
+[0m02:14:52.068422 [debug] [Thread-2 (]: On test.lifeos.not_null_stg_accounts_account_id.182dfbc108: Close
+[0m02:14:52.068569 [debug] [Thread-1 (]: On test.lifeos.unique_stg_accounts_account_id.cdf6252c79: Close
+[0m02:14:52.069382 [debug] [Thread-3 (]: Writing runtime sql for node "test.lifeos.accepted_values_stg_transactions_currency__USD.9660f92006"
+[0m02:14:52.069799 [info ] [Thread-2 (]: 15 of 43 PASS not_null_stg_accounts_account_id ................................. [[32mPASS[0m in 0.04s]
+[0m02:14:52.070445 [info ] [Thread-1 (]: 16 of 43 PASS unique_stg_accounts_account_id ................................... [[32mPASS[0m in 0.04s]
+[0m02:14:52.070896 [debug] [Thread-4 (]: Using postgres connection "model.lifeos.mart_ingestion_reconciliation"
+[0m02:14:52.071220 [debug] [Thread-2 (]: Finished running node test.lifeos.not_null_stg_accounts_account_id.182dfbc108
+[0m02:14:52.071568 [debug] [Thread-1 (]: Finished running node test.lifeos.unique_stg_accounts_account_id.cdf6252c79
+[0m02:14:52.071841 [debug] [Thread-4 (]: On model.lifeos.mart_ingestion_reconciliation: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.mart_ingestion_reconciliation"} */
+
+  
+    
+
+  create  table "lifeos"."analytics"."mart_ingestion_reconciliation__dbt_tmp"
+  
+  
+    as
+  
+  (
+    with raw_counts as (
+    select run_id, count(*) as raw_record_count
+    from "lifeos"."public"."raw_transactions"
+    group by run_id
+), normalized_counts as (
+    select r.run_id, count(t.transaction_id) as normalized_record_count
+    from "lifeos"."public"."raw_transactions" r
+    left join "lifeos"."public"."transactions" t on t.raw_id = r.raw_id
+    group by r.run_id
+)
+select
+    ir.run_id, ir.account_id, ir.source_name, ir.started_at,
+    ir.records_read, ir.records_loaded,
+    coalesce(rc.raw_record_count, 0) as raw_record_count,
+    coalesce(nc.normalized_record_count, 0) as normalized_record_count,
+    (ir.records_loaded = coalesce(rc.raw_record_count, 0)
+       and ir.records_loaded = coalesce(nc.normalized_record_count, 0)) as is_reconciled
+from "lifeos"."staging"."stg_ingestion_runs" ir
+left join raw_counts rc on rc.run_id = ir.run_id
+left join normalized_counts nc on nc.run_id = ir.run_id
+where ir.status = 'completed'
+  );
+  
+[0m02:14:52.072179 [debug] [Thread-2 (]: Began running node test.lifeos.accepted_values_stg_transactions_transaction_type__income__expense__transfer.47b9af8a82
+[0m02:14:52.072475 [debug] [Thread-3 (]: Using postgres connection "test.lifeos.accepted_values_stg_transactions_currency__USD.9660f92006"
+[0m02:14:52.072660 [debug] [Thread-1 (]: Began running node test.lifeos.not_null_stg_transactions_account_id.a7d212da1d
+[0m02:14:52.072935 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m02:14:52.073160 [info ] [Thread-2 (]: 19 of 43 START test accepted_values_stg_transactions_transaction_type__income__expense__transfer  [RUN]
+[0m02:14:52.073455 [debug] [Thread-3 (]: On test.lifeos.accepted_values_stg_transactions_currency__USD.9660f92006: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.accepted_values_stg_transactions_currency__USD.9660f92006"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        currency as value_field,
+        count(*) as n_records
+
+    from "lifeos"."staging"."stg_transactions"
+    group by currency
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'USD'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.073706 [info ] [Thread-1 (]: 20 of 43 START test not_null_stg_transactions_account_id ....................... [RUN]
+[0m02:14:52.074863 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.lifeos.unique_stg_accounts_account_id.cdf6252c79, now test.lifeos.not_null_stg_transactions_account_id.a7d212da1d)
+[0m02:14:52.074630 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m02:14:52.074235 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.lifeos.not_null_stg_accounts_account_id.182dfbc108, now test.lifeos.accepted_values_stg_transactions_transaction_type__income__expense__transfer.47b9af8a82)
+[0m02:14:52.075409 [debug] [Thread-2 (]: Began compiling node test.lifeos.accepted_values_stg_transactions_transaction_type__income__expense__transfer.47b9af8a82
+[0m02:14:52.075088 [debug] [Thread-1 (]: Began compiling node test.lifeos.not_null_stg_transactions_account_id.a7d212da1d
+[0m02:14:52.079909 [debug] [Thread-2 (]: Writing injected SQL for node "test.lifeos.accepted_values_stg_transactions_transaction_type__income__expense__transfer.47b9af8a82"
+[0m02:14:52.090091 [debug] [Thread-1 (]: Writing injected SQL for node "test.lifeos.not_null_stg_transactions_account_id.a7d212da1d"
+[0m02:14:52.096567 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.022 seconds
+[0m02:14:52.104536 [debug] [Thread-3 (]: On test.lifeos.accepted_values_stg_transactions_currency__USD.9660f92006: ROLLBACK
+[0m02:14:52.103563 [debug] [Thread-2 (]: Began executing node test.lifeos.accepted_values_stg_transactions_transaction_type__income__expense__transfer.47b9af8a82
+[0m02:14:52.105209 [debug] [Thread-1 (]: Began executing node test.lifeos.not_null_stg_transactions_account_id.a7d212da1d
+[0m02:14:52.111190 [debug] [Thread-1 (]: Writing runtime sql for node "test.lifeos.not_null_stg_transactions_account_id.a7d212da1d"
+[0m02:14:52.109983 [debug] [Thread-2 (]: Writing runtime sql for node "test.lifeos.accepted_values_stg_transactions_transaction_type__income__expense__transfer.47b9af8a82"
+[0m02:14:52.110276 [debug] [Thread-4 (]: SQL status: SELECT 12 in 0.037 seconds
+[0m02:14:52.105351 [debug] [Thread-3 (]: On test.lifeos.accepted_values_stg_transactions_currency__USD.9660f92006: Close
+[0m02:14:52.118154 [info ] [Thread-3 (]: 18 of 43 PASS accepted_values_stg_transactions_currency__USD ................... [[32mPASS[0m in 0.07s]
+[0m02:14:52.118796 [debug] [Thread-3 (]: Finished running node test.lifeos.accepted_values_stg_transactions_currency__USD.9660f92006
+[0m02:14:52.114671 [debug] [Thread-4 (]: Using postgres connection "model.lifeos.mart_ingestion_reconciliation"
+[0m02:14:52.120088 [debug] [Thread-4 (]: On model.lifeos.mart_ingestion_reconciliation: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.mart_ingestion_reconciliation"} */
+alter table "lifeos"."analytics"."mart_ingestion_reconciliation__dbt_tmp" rename to "mart_ingestion_reconciliation"
+[0m02:14:52.119749 [debug] [Thread-3 (]: Began running node test.lifeos.not_null_stg_transactions_transaction_id.1d00a8e2e4
+[0m02:14:52.119442 [debug] [Thread-1 (]: Using postgres connection "test.lifeos.not_null_stg_transactions_account_id.a7d212da1d"
+[0m02:14:52.120607 [debug] [Thread-2 (]: Using postgres connection "test.lifeos.accepted_values_stg_transactions_transaction_type__income__expense__transfer.47b9af8a82"
+[0m02:14:52.120773 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m02:14:52.120927 [info ] [Thread-3 (]: 21 of 43 START test not_null_stg_transactions_transaction_id ................... [RUN]
+[0m02:14:52.121263 [debug] [Thread-1 (]: On test.lifeos.not_null_stg_transactions_account_id.a7d212da1d: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.not_null_stg_transactions_account_id.a7d212da1d"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select account_id
+from "lifeos"."staging"."stg_transactions"
+where account_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.121606 [debug] [Thread-2 (]: On test.lifeos.accepted_values_stg_transactions_transaction_type__income__expense__transfer.47b9af8a82: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.accepted_values_stg_transactions_transaction_type__income__expense__transfer.47b9af8a82"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        transaction_type as value_field,
+        count(*) as n_records
+
+    from "lifeos"."staging"."stg_transactions"
+    group by transaction_type
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'income','expense','transfer'
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.122478 [debug] [Thread-4 (]: On model.lifeos.mart_ingestion_reconciliation: COMMIT
+[0m02:14:52.122747 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.lifeos.accepted_values_stg_transactions_currency__USD.9660f92006, now test.lifeos.not_null_stg_transactions_transaction_id.1d00a8e2e4)
+[0m02:14:52.123083 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m02:14:52.123340 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m02:14:52.123569 [debug] [Thread-4 (]: Using postgres connection "model.lifeos.mart_ingestion_reconciliation"
+[0m02:14:52.123753 [debug] [Thread-3 (]: Began compiling node test.lifeos.not_null_stg_transactions_transaction_id.1d00a8e2e4
+[0m02:14:52.124251 [debug] [Thread-4 (]: On model.lifeos.mart_ingestion_reconciliation: COMMIT
+[0m02:14:52.128264 [debug] [Thread-3 (]: Writing injected SQL for node "test.lifeos.not_null_stg_transactions_transaction_id.1d00a8e2e4"
+[0m02:14:52.129102 [debug] [Thread-4 (]: SQL status: COMMIT in 0.001 seconds
+[0m02:14:52.130005 [debug] [Thread-4 (]: Applying DROP to: "lifeos"."analytics"."mart_ingestion_reconciliation__dbt_backup"
+[0m02:14:52.131860 [debug] [Thread-4 (]: Using postgres connection "model.lifeos.mart_ingestion_reconciliation"
+[0m02:14:52.132161 [debug] [Thread-3 (]: Began executing node test.lifeos.not_null_stg_transactions_transaction_id.1d00a8e2e4
+[0m02:14:52.133621 [debug] [Thread-3 (]: Writing runtime sql for node "test.lifeos.not_null_stg_transactions_transaction_id.1d00a8e2e4"
+[0m02:14:52.132563 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.010 seconds
+[0m02:14:52.132392 [debug] [Thread-4 (]: On model.lifeos.mart_ingestion_reconciliation: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.mart_ingestion_reconciliation"} */
+drop table if exists "lifeos"."analytics"."mart_ingestion_reconciliation__dbt_backup" cascade
+[0m02:14:52.134509 [debug] [Thread-1 (]: On test.lifeos.not_null_stg_transactions_account_id.a7d212da1d: ROLLBACK
+[0m02:14:52.134720 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.011 seconds
+[0m02:14:52.135061 [debug] [Thread-1 (]: On test.lifeos.not_null_stg_transactions_account_id.a7d212da1d: Close
+[0m02:14:52.135243 [debug] [Thread-3 (]: Using postgres connection "test.lifeos.not_null_stg_transactions_transaction_id.1d00a8e2e4"
+[0m02:14:52.135893 [debug] [Thread-2 (]: On test.lifeos.accepted_values_stg_transactions_transaction_type__income__expense__transfer.47b9af8a82: ROLLBACK
+[0m02:14:52.136070 [debug] [Thread-4 (]: SQL status: DROP TABLE in 0.001 seconds
+[0m02:14:52.137529 [debug] [Thread-4 (]: On model.lifeos.mart_ingestion_reconciliation: Close
+[0m02:14:52.136689 [debug] [Thread-3 (]: On test.lifeos.not_null_stg_transactions_transaction_id.1d00a8e2e4: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.not_null_stg_transactions_transaction_id.1d00a8e2e4"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select transaction_id
+from "lifeos"."staging"."stg_transactions"
+where transaction_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.136472 [info ] [Thread-1 (]: 20 of 43 PASS not_null_stg_transactions_account_id ............................. [[32mPASS[0m in 0.06s]
+[0m02:14:52.137669 [debug] [Thread-2 (]: On test.lifeos.accepted_values_stg_transactions_transaction_type__income__expense__transfer.47b9af8a82: Close
+[0m02:14:52.137977 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '2fd62f3f-3aac-419c-a74c-08e0fda41b59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9b3fdc10>]}
+[0m02:14:52.139088 [info ] [Thread-4 (]: 17 of 43 OK created sql table model analytics.mart_ingestion_reconciliation .... [[32mSELECT 12[0m in 0.09s]
+[0m02:14:52.138385 [debug] [Thread-1 (]: Finished running node test.lifeos.not_null_stg_transactions_account_id.a7d212da1d
+[0m02:14:52.138681 [info ] [Thread-2 (]: 19 of 43 PASS accepted_values_stg_transactions_transaction_type__income__expense__transfer  [[32mPASS[0m in 0.06s]
+[0m02:14:52.138121 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m02:14:52.139476 [debug] [Thread-4 (]: Finished running node model.lifeos.mart_ingestion_reconciliation
+[0m02:14:52.139709 [debug] [Thread-1 (]: Began running node test.lifeos.relationships_stg_transactions_account_id__account_id__ref_stg_accounts_.c0d3771e54
+[0m02:14:52.140006 [debug] [Thread-2 (]: Finished running node test.lifeos.accepted_values_stg_transactions_transaction_type__income__expense__transfer.47b9af8a82
+[0m02:14:52.140474 [debug] [Thread-4 (]: Began running node test.lifeos.unique_stg_transactions_transaction_id.ee9a78a396
+[0m02:14:52.141105 [info ] [Thread-1 (]: 22 of 43 START test relationships_stg_transactions_account_id__account_id__ref_stg_accounts_  [RUN]
+[0m02:14:52.141426 [debug] [Thread-2 (]: Began running node model.lifeos.dim_accounts
+[0m02:14:52.143588 [info ] [Thread-4 (]: 23 of 43 START test unique_stg_transactions_transaction_id ..................... [RUN]
+[0m02:14:52.143940 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.lifeos.not_null_stg_transactions_account_id.a7d212da1d, now test.lifeos.relationships_stg_transactions_account_id__account_id__ref_stg_accounts_.c0d3771e54)
+[0m02:14:52.144382 [info ] [Thread-2 (]: 24 of 43 START sql table model analytics.dim_accounts .......................... [RUN]
+[0m02:14:52.144872 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.lifeos.mart_ingestion_reconciliation, now test.lifeos.unique_stg_transactions_transaction_id.ee9a78a396)
+[0m02:14:52.145223 [debug] [Thread-1 (]: Began compiling node test.lifeos.relationships_stg_transactions_account_id__account_id__ref_stg_accounts_.c0d3771e54
+[0m02:14:52.145536 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.lifeos.accepted_values_stg_transactions_transaction_type__income__expense__transfer.47b9af8a82, now model.lifeos.dim_accounts)
+[0m02:14:52.145819 [debug] [Thread-4 (]: Began compiling node test.lifeos.unique_stg_transactions_transaction_id.ee9a78a396
+[0m02:14:52.151331 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.013 seconds
+[0m02:14:52.152373 [debug] [Thread-1 (]: Writing injected SQL for node "test.lifeos.relationships_stg_transactions_account_id__account_id__ref_stg_accounts_.c0d3771e54"
+[0m02:14:52.152660 [debug] [Thread-2 (]: Began compiling node model.lifeos.dim_accounts
+[0m02:14:52.155691 [debug] [Thread-4 (]: Writing injected SQL for node "test.lifeos.unique_stg_transactions_transaction_id.ee9a78a396"
+[0m02:14:52.156480 [debug] [Thread-3 (]: On test.lifeos.not_null_stg_transactions_transaction_id.1d00a8e2e4: ROLLBACK
+[0m02:14:52.157621 [debug] [Thread-2 (]: Writing injected SQL for node "model.lifeos.dim_accounts"
+[0m02:14:52.158269 [debug] [Thread-3 (]: On test.lifeos.not_null_stg_transactions_transaction_id.1d00a8e2e4: Close
+[0m02:14:52.158464 [debug] [Thread-1 (]: Began executing node test.lifeos.relationships_stg_transactions_account_id__account_id__ref_stg_accounts_.c0d3771e54
+[0m02:14:52.158812 [info ] [Thread-3 (]: 21 of 43 PASS not_null_stg_transactions_transaction_id ......................... [[32mPASS[0m in 0.04s]
+[0m02:14:52.159788 [debug] [Thread-1 (]: Writing runtime sql for node "test.lifeos.relationships_stg_transactions_account_id__account_id__ref_stg_accounts_.c0d3771e54"
+[0m02:14:52.160275 [debug] [Thread-3 (]: Finished running node test.lifeos.not_null_stg_transactions_transaction_id.1d00a8e2e4
+[0m02:14:52.160475 [debug] [Thread-4 (]: Began executing node test.lifeos.unique_stg_transactions_transaction_id.ee9a78a396
+[0m02:14:52.160826 [debug] [Thread-3 (]: Began running node test.lifeos.accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True.79cd149e20
+[0m02:14:52.161978 [debug] [Thread-4 (]: Writing runtime sql for node "test.lifeos.unique_stg_transactions_transaction_id.ee9a78a396"
+[0m02:14:52.162198 [debug] [Thread-2 (]: Began executing node model.lifeos.dim_accounts
+[0m02:14:52.162369 [info ] [Thread-3 (]: 25 of 43 START test accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True  [RUN]
+[0m02:14:52.162580 [debug] [Thread-1 (]: Using postgres connection "test.lifeos.relationships_stg_transactions_account_id__account_id__ref_stg_accounts_.c0d3771e54"
+[0m02:14:52.164888 [debug] [Thread-1 (]: On test.lifeos.relationships_stg_transactions_account_id__account_id__ref_stg_accounts_.c0d3771e54: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.relationships_stg_transactions_account_id__account_id__ref_stg_accounts_.c0d3771e54"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with child as (
+    select account_id as from_field
+    from "lifeos"."staging"."stg_transactions"
+    where account_id is not null
+),
+
+parent as (
+    select account_id as to_field
+    from "lifeos"."staging"."stg_accounts"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.164588 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.lifeos.not_null_stg_transactions_transaction_id.1d00a8e2e4, now test.lifeos.accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True.79cd149e20)
+[0m02:14:52.164239 [debug] [Thread-2 (]: Writing runtime sql for node "model.lifeos.dim_accounts"
+[0m02:14:52.165147 [debug] [Thread-4 (]: Using postgres connection "test.lifeos.unique_stg_transactions_transaction_id.ee9a78a396"
+[0m02:14:52.165276 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m02:14:52.165466 [debug] [Thread-3 (]: Began compiling node test.lifeos.accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True.79cd149e20
+[0m02:14:52.165844 [debug] [Thread-4 (]: On test.lifeos.unique_stg_transactions_transaction_id.ee9a78a396: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.unique_stg_transactions_transaction_id.ee9a78a396"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    transaction_id as unique_field,
+    count(*) as n_records
+
+from "lifeos"."staging"."stg_transactions"
+where transaction_id is not null
+group by transaction_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.170950 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m02:14:52.170656 [debug] [Thread-3 (]: Writing injected SQL for node "test.lifeos.accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True.79cd149e20"
+[0m02:14:52.171402 [debug] [Thread-2 (]: Using postgres connection "model.lifeos.dim_accounts"
+[0m02:14:52.171732 [debug] [Thread-2 (]: On model.lifeos.dim_accounts: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.dim_accounts"} */
+
+  
+    
+
+  create  table "lifeos"."analytics"."dim_accounts__dbt_tmp"
+  
+  
+    as
+  
+  (
+    select account_id, account_name, account_type, currency, created_at
+from "lifeos"."staging"."stg_accounts"
+  );
+  
+[0m02:14:52.171973 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m02:14:52.172232 [debug] [Thread-3 (]: Began executing node test.lifeos.accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True.79cd149e20
+[0m02:14:52.173113 [debug] [Thread-3 (]: Writing runtime sql for node "test.lifeos.accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True.79cd149e20"
+[0m02:14:52.173301 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.008 seconds
+[0m02:14:52.177828 [debug] [Thread-1 (]: On test.lifeos.relationships_stg_transactions_account_id__account_id__ref_stg_accounts_.c0d3771e54: ROLLBACK
+[0m02:14:52.178237 [debug] [Thread-1 (]: On test.lifeos.relationships_stg_transactions_account_id__account_id__ref_stg_accounts_.c0d3771e54: Close
+[0m02:14:52.178435 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.007 seconds
+[0m02:14:52.178665 [debug] [Thread-3 (]: Using postgres connection "test.lifeos.accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True.79cd149e20"
+[0m02:14:52.179000 [info ] [Thread-1 (]: 22 of 43 PASS relationships_stg_transactions_account_id__account_id__ref_stg_accounts_  [[32mPASS[0m in 0.04s]
+[0m02:14:52.179844 [debug] [Thread-4 (]: On test.lifeos.unique_stg_transactions_transaction_id.ee9a78a396: ROLLBACK
+[0m02:14:52.180193 [debug] [Thread-3 (]: On test.lifeos.accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True.79cd149e20: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True.79cd149e20"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        is_reconciled as value_field,
+        count(*) as n_records
+
+    from "lifeos"."analytics"."mart_ingestion_reconciliation"
+    group by is_reconciled
+
+)
+
+select *
+from all_values
+where value_field not in (
+    True
+)
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.180574 [debug] [Thread-1 (]: Finished running node test.lifeos.relationships_stg_transactions_account_id__account_id__ref_stg_accounts_.c0d3771e54
+[0m02:14:52.180785 [debug] [Thread-2 (]: SQL status: SELECT 10 in 0.009 seconds
+[0m02:14:52.181048 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m02:14:52.181200 [debug] [Thread-4 (]: On test.lifeos.unique_stg_transactions_transaction_id.ee9a78a396: Close
+[0m02:14:52.181464 [debug] [Thread-1 (]: Began running node test.lifeos.not_null_mart_ingestion_reconciliation_run_id.8a89af8565
+[0m02:14:52.182731 [debug] [Thread-2 (]: Using postgres connection "model.lifeos.dim_accounts"
+[0m02:14:52.183474 [info ] [Thread-4 (]: 23 of 43 PASS unique_stg_transactions_transaction_id ........................... [[32mPASS[0m in 0.04s]
+[0m02:14:52.183713 [info ] [Thread-1 (]: 26 of 43 START test not_null_mart_ingestion_reconciliation_run_id .............. [RUN]
+[0m02:14:52.184104 [debug] [Thread-2 (]: On model.lifeos.dim_accounts: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.dim_accounts"} */
+alter table "lifeos"."analytics"."dim_accounts__dbt_tmp" rename to "dim_accounts"
+[0m02:14:52.184470 [debug] [Thread-4 (]: Finished running node test.lifeos.unique_stg_transactions_transaction_id.ee9a78a396
+[0m02:14:52.186653 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.lifeos.relationships_stg_transactions_account_id__account_id__ref_stg_accounts_.c0d3771e54, now test.lifeos.not_null_mart_ingestion_reconciliation_run_id.8a89af8565)
+[0m02:14:52.186981 [debug] [Thread-4 (]: Began running node test.lifeos.unique_mart_ingestion_reconciliation_run_id.dca3c8ce40
+[0m02:14:52.187191 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m02:14:52.187400 [debug] [Thread-1 (]: Began compiling node test.lifeos.not_null_mart_ingestion_reconciliation_run_id.8a89af8565
+[0m02:14:52.187728 [info ] [Thread-4 (]: 27 of 43 START test unique_mart_ingestion_reconciliation_run_id ................ [RUN]
+[0m02:14:52.188825 [debug] [Thread-2 (]: On model.lifeos.dim_accounts: COMMIT
+[0m02:14:52.189078 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.008 seconds
+[0m02:14:52.192781 [debug] [Thread-1 (]: Writing injected SQL for node "test.lifeos.not_null_mart_ingestion_reconciliation_run_id.8a89af8565"
+[0m02:14:52.193136 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.lifeos.unique_stg_transactions_transaction_id.ee9a78a396, now test.lifeos.unique_mart_ingestion_reconciliation_run_id.dca3c8ce40)
+[0m02:14:52.193425 [debug] [Thread-2 (]: Using postgres connection "model.lifeos.dim_accounts"
+[0m02:14:52.194294 [debug] [Thread-3 (]: On test.lifeos.accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True.79cd149e20: ROLLBACK
+[0m02:14:52.194636 [debug] [Thread-4 (]: Began compiling node test.lifeos.unique_mart_ingestion_reconciliation_run_id.dca3c8ce40
+[0m02:14:52.194910 [debug] [Thread-2 (]: On model.lifeos.dim_accounts: COMMIT
+[0m02:14:52.198299 [debug] [Thread-4 (]: Writing injected SQL for node "test.lifeos.unique_mart_ingestion_reconciliation_run_id.dca3c8ce40"
+[0m02:14:52.198551 [debug] [Thread-3 (]: On test.lifeos.accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True.79cd149e20: Close
+[0m02:14:52.198845 [debug] [Thread-1 (]: Began executing node test.lifeos.not_null_mart_ingestion_reconciliation_run_id.8a89af8565
+[0m02:14:52.199206 [debug] [Thread-2 (]: SQL status: COMMIT in 0.000 seconds
+[0m02:14:52.200058 [debug] [Thread-1 (]: Writing runtime sql for node "test.lifeos.not_null_mart_ingestion_reconciliation_run_id.8a89af8565"
+[0m02:14:52.200355 [info ] [Thread-3 (]: 25 of 43 PASS accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True  [[32mPASS[0m in 0.04s]
+[0m02:14:52.201410 [debug] [Thread-2 (]: Applying DROP to: "lifeos"."analytics"."dim_accounts__dbt_backup"
+[0m02:14:52.201617 [debug] [Thread-4 (]: Began executing node test.lifeos.unique_mart_ingestion_reconciliation_run_id.dca3c8ce40
+[0m02:14:52.201975 [debug] [Thread-3 (]: Finished running node test.lifeos.accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True.79cd149e20
+[0m02:14:52.203369 [debug] [Thread-3 (]: Began running node model.lifeos.fct_transactions
+[0m02:14:52.203150 [debug] [Thread-4 (]: Writing runtime sql for node "test.lifeos.unique_mart_ingestion_reconciliation_run_id.dca3c8ce40"
+[0m02:14:52.202379 [debug] [Thread-2 (]: Using postgres connection "model.lifeos.dim_accounts"
+[0m02:14:52.203536 [debug] [Thread-1 (]: Using postgres connection "test.lifeos.not_null_mart_ingestion_reconciliation_run_id.8a89af8565"
+[0m02:14:52.204401 [debug] [Thread-1 (]: On test.lifeos.not_null_mart_ingestion_reconciliation_run_id.8a89af8565: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.not_null_mart_ingestion_reconciliation_run_id.8a89af8565"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select run_id
+from "lifeos"."analytics"."mart_ingestion_reconciliation"
+where run_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.204147 [debug] [Thread-2 (]: On model.lifeos.dim_accounts: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.dim_accounts"} */
+drop table if exists "lifeos"."analytics"."dim_accounts__dbt_backup" cascade
+[0m02:14:52.203774 [info ] [Thread-3 (]: 28 of 43 START sql table model analytics.fct_transactions ...................... [RUN]
+[0m02:14:52.204572 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m02:14:52.204729 [debug] [Thread-4 (]: Using postgres connection "test.lifeos.unique_mart_ingestion_reconciliation_run_id.dca3c8ce40"
+[0m02:14:52.204952 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.lifeos.accepted_values_mart_ingestion_reconciliation_is_reconciled__False__True.79cd149e20, now model.lifeos.fct_transactions)
+[0m02:14:52.205735 [debug] [Thread-3 (]: Began compiling node model.lifeos.fct_transactions
+[0m02:14:52.205514 [debug] [Thread-4 (]: On test.lifeos.unique_mart_ingestion_reconciliation_run_id.dca3c8ce40: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.unique_mart_ingestion_reconciliation_run_id.dca3c8ce40"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    run_id as unique_field,
+    count(*) as n_records
+
+from "lifeos"."analytics"."mart_ingestion_reconciliation"
+where run_id is not null
+group by run_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.205193 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.000 seconds
+[0m02:14:52.206951 [debug] [Thread-3 (]: Writing injected SQL for node "model.lifeos.fct_transactions"
+[0m02:14:52.207233 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m02:14:52.208020 [debug] [Thread-2 (]: On model.lifeos.dim_accounts: Close
+[0m02:14:52.208678 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '2fd62f3f-3aac-419c-a74c-08e0fda41b59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9973ea80>]}
+[0m02:14:52.209049 [info ] [Thread-2 (]: 24 of 43 OK created sql table model analytics.dim_accounts ..................... [[32mSELECT 10[0m in 0.06s]
+[0m02:14:52.209506 [debug] [Thread-2 (]: Finished running node model.lifeos.dim_accounts
+[0m02:14:52.209695 [debug] [Thread-3 (]: Began executing node model.lifeos.fct_transactions
+[0m02:14:52.211288 [debug] [Thread-3 (]: Writing runtime sql for node "model.lifeos.fct_transactions"
+[0m02:14:52.211475 [debug] [Thread-2 (]: Began running node test.lifeos.not_null_dim_accounts_account_id.cc26245841
+[0m02:14:52.211702 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.007 seconds
+[0m02:14:52.211873 [info ] [Thread-2 (]: 29 of 43 START test not_null_dim_accounts_account_id ........................... [RUN]
+[0m02:14:52.212749 [debug] [Thread-1 (]: On test.lifeos.not_null_mart_ingestion_reconciliation_run_id.8a89af8565: ROLLBACK
+[0m02:14:52.213124 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.lifeos.dim_accounts, now test.lifeos.not_null_dim_accounts_account_id.cc26245841)
+[0m02:14:52.213318 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.006 seconds
+[0m02:14:52.213512 [debug] [Thread-3 (]: Using postgres connection "model.lifeos.fct_transactions"
+[0m02:14:52.213758 [debug] [Thread-2 (]: Began compiling node test.lifeos.not_null_dim_accounts_account_id.cc26245841
+[0m02:14:52.213907 [debug] [Thread-1 (]: On test.lifeos.not_null_mart_ingestion_reconciliation_run_id.8a89af8565: Close
+[0m02:14:52.214628 [debug] [Thread-4 (]: On test.lifeos.unique_mart_ingestion_reconciliation_run_id.dca3c8ce40: ROLLBACK
+[0m02:14:52.214874 [debug] [Thread-3 (]: On model.lifeos.fct_transactions: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.fct_transactions"} */
+
+  
+    
+
+  create  table "lifeos"."analytics"."fct_transactions__dbt_tmp"
+  
+  
+    as
+  
+  (
+    select
+    t.transaction_id, t.account_id, t.source_name, t.source_transaction_id,
+    t.raw_id, t.transaction_date, date_trunc('month', t.transaction_date)::date as transaction_month,
+    t.description, t.merchant, t.category, t.transaction_type, t.currency,
+    t.amount,
+    case when t.transaction_type = 'income' then t.amount else 0::numeric end as income_amount,
+    case when t.transaction_type = 'expense' then -t.amount else 0::numeric end as expense_amount,
+    case when t.transaction_type = 'transfer' then t.amount else 0::numeric end as transfer_amount,
+    case when t.transaction_type in ('income', 'expense') then t.amount else 0::numeric end as net_cashflow_amount,
+    t.created_at
+from "lifeos"."staging"."stg_transactions" t
+  );
+  
+[0m02:14:52.218513 [debug] [Thread-2 (]: Writing injected SQL for node "test.lifeos.not_null_dim_accounts_account_id.cc26245841"
+[0m02:14:52.218972 [info ] [Thread-1 (]: 26 of 43 PASS not_null_mart_ingestion_reconciliation_run_id .................... [[32mPASS[0m in 0.03s]
+[0m02:14:52.219276 [debug] [Thread-4 (]: On test.lifeos.unique_mart_ingestion_reconciliation_run_id.dca3c8ce40: Close
+[0m02:14:52.219519 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m02:14:52.219906 [debug] [Thread-1 (]: Finished running node test.lifeos.not_null_mart_ingestion_reconciliation_run_id.8a89af8565
+[0m02:14:52.220511 [info ] [Thread-4 (]: 27 of 43 PASS unique_mart_ingestion_reconciliation_run_id ...................... [[32mPASS[0m in 0.03s]
+[0m02:14:52.220850 [debug] [Thread-2 (]: Began executing node test.lifeos.not_null_dim_accounts_account_id.cc26245841
+[0m02:14:52.221181 [debug] [Thread-1 (]: Began running node test.lifeos.unique_dim_accounts_account_id.bfd6344edc
+[0m02:14:52.223325 [info ] [Thread-1 (]: 30 of 43 START test unique_dim_accounts_account_id ............................. [RUN]
+[0m02:14:52.222434 [debug] [Thread-2 (]: Writing runtime sql for node "test.lifeos.not_null_dim_accounts_account_id.cc26245841"
+[0m02:14:52.221490 [debug] [Thread-4 (]: Finished running node test.lifeos.unique_mart_ingestion_reconciliation_run_id.dca3c8ce40
+[0m02:14:52.223697 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.lifeos.not_null_mart_ingestion_reconciliation_run_id.8a89af8565, now test.lifeos.unique_dim_accounts_account_id.bfd6344edc)
+[0m02:14:52.224541 [debug] [Thread-1 (]: Began compiling node test.lifeos.unique_dim_accounts_account_id.bfd6344edc
+[0m02:14:52.227751 [debug] [Thread-1 (]: Writing injected SQL for node "test.lifeos.unique_dim_accounts_account_id.bfd6344edc"
+[0m02:14:52.228339 [debug] [Thread-2 (]: Using postgres connection "test.lifeos.not_null_dim_accounts_account_id.cc26245841"
+[0m02:14:52.228618 [debug] [Thread-2 (]: On test.lifeos.not_null_dim_accounts_account_id.cc26245841: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.not_null_dim_accounts_account_id.cc26245841"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select account_id
+from "lifeos"."analytics"."dim_accounts"
+where account_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.228886 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m02:14:52.229088 [debug] [Thread-1 (]: Began executing node test.lifeos.unique_dim_accounts_account_id.bfd6344edc
+[0m02:14:52.230323 [debug] [Thread-1 (]: Writing runtime sql for node "test.lifeos.unique_dim_accounts_account_id.bfd6344edc"
+[0m02:14:52.233343 [debug] [Thread-1 (]: Using postgres connection "test.lifeos.unique_dim_accounts_account_id.bfd6344edc"
+[0m02:14:52.233574 [debug] [Thread-3 (]: SQL status: SELECT 1014 in 0.014 seconds
+[0m02:14:52.233786 [debug] [Thread-1 (]: On test.lifeos.unique_dim_accounts_account_id.bfd6344edc: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.unique_dim_accounts_account_id.bfd6344edc"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    account_id as unique_field,
+    count(*) as n_records
+
+from "lifeos"."analytics"."dim_accounts"
+where account_id is not null
+group by account_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.235551 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m02:14:52.235274 [debug] [Thread-3 (]: Using postgres connection "model.lifeos.fct_transactions"
+[0m02:14:52.235917 [debug] [Thread-3 (]: On model.lifeos.fct_transactions: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.fct_transactions"} */
+alter table "lifeos"."analytics"."fct_transactions__dbt_tmp" rename to "fct_transactions"
+[0m02:14:52.236172 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.007 seconds
+[0m02:14:52.237090 [debug] [Thread-2 (]: On test.lifeos.not_null_dim_accounts_account_id.cc26245841: ROLLBACK
+[0m02:14:52.238080 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m02:14:52.239548 [debug] [Thread-3 (]: On model.lifeos.fct_transactions: COMMIT
+[0m02:14:52.239730 [debug] [Thread-2 (]: On test.lifeos.not_null_dim_accounts_account_id.cc26245841: Close
+[0m02:14:52.239978 [debug] [Thread-3 (]: Using postgres connection "model.lifeos.fct_transactions"
+[0m02:14:52.240496 [debug] [Thread-3 (]: On model.lifeos.fct_transactions: COMMIT
+[0m02:14:52.240342 [info ] [Thread-2 (]: 29 of 43 PASS not_null_dim_accounts_account_id ................................. [[32mPASS[0m in 0.03s]
+[0m02:14:52.240987 [debug] [Thread-2 (]: Finished running node test.lifeos.not_null_dim_accounts_account_id.cc26245841
+[0m02:14:52.241160 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.006 seconds
+[0m02:14:52.241985 [debug] [Thread-1 (]: On test.lifeos.unique_dim_accounts_account_id.bfd6344edc: ROLLBACK
+[0m02:14:52.242180 [debug] [Thread-3 (]: SQL status: COMMIT in 0.001 seconds
+[0m02:14:52.242508 [debug] [Thread-1 (]: On test.lifeos.unique_dim_accounts_account_id.bfd6344edc: Close
+[0m02:14:52.243598 [info ] [Thread-1 (]: 30 of 43 PASS unique_dim_accounts_account_id ................................... [[32mPASS[0m in 0.02s]
+[0m02:14:52.243245 [debug] [Thread-3 (]: Applying DROP to: "lifeos"."analytics"."fct_transactions__dbt_backup"
+[0m02:14:52.244258 [debug] [Thread-3 (]: Using postgres connection "model.lifeos.fct_transactions"
+[0m02:14:52.243871 [debug] [Thread-1 (]: Finished running node test.lifeos.unique_dim_accounts_account_id.bfd6344edc
+[0m02:14:52.244480 [debug] [Thread-3 (]: On model.lifeos.fct_transactions: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.fct_transactions"} */
+drop table if exists "lifeos"."analytics"."fct_transactions__dbt_backup" cascade
+[0m02:14:52.244906 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.000 seconds
+[0m02:14:52.245665 [debug] [Thread-3 (]: On model.lifeos.fct_transactions: Close
+[0m02:14:52.246002 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '2fd62f3f-3aac-419c-a74c-08e0fda41b59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff99988b90>]}
+[0m02:14:52.246317 [info ] [Thread-3 (]: 28 of 43 OK created sql table model analytics.fct_transactions ................. [[32mSELECT 1014[0m in 0.04s]
+[0m02:14:52.246688 [debug] [Thread-3 (]: Finished running node model.lifeos.fct_transactions
+[0m02:14:52.247244 [debug] [Thread-4 (]: Began running node test.lifeos.assert_transaction_signs
+[0m02:14:52.247434 [debug] [Thread-2 (]: Began running node test.lifeos.not_null_fct_transactions_account_id.0e3be7b37b
+[0m02:14:52.247615 [debug] [Thread-1 (]: Began running node test.lifeos.not_null_fct_transactions_transaction_id.2c6b5372aa
+[0m02:14:52.247823 [debug] [Thread-3 (]: Began running node test.lifeos.relationships_fct_transactions_account_id__account_id__ref_dim_accounts_.1f1a6d0292
+[0m02:14:52.248011 [info ] [Thread-4 (]: 31 of 43 START test assert_transaction_signs ................................... [RUN]
+[0m02:14:52.248277 [info ] [Thread-2 (]: 32 of 43 START test not_null_fct_transactions_account_id ....................... [RUN]
+[0m02:14:52.248514 [info ] [Thread-1 (]: 33 of 43 START test not_null_fct_transactions_transaction_id ................... [RUN]
+[0m02:14:52.249617 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.lifeos.unique_dim_accounts_account_id.bfd6344edc, now test.lifeos.not_null_fct_transactions_transaction_id.2c6b5372aa)
+[0m02:14:52.249088 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.lifeos.unique_mart_ingestion_reconciliation_run_id.dca3c8ce40, now test.lifeos.assert_transaction_signs)
+[0m02:14:52.249348 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.lifeos.not_null_dim_accounts_account_id.cc26245841, now test.lifeos.not_null_fct_transactions_account_id.0e3be7b37b)
+[0m02:14:52.248723 [info ] [Thread-3 (]: 34 of 43 START test relationships_fct_transactions_account_id__account_id__ref_dim_accounts_  [RUN]
+[0m02:14:52.250685 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.lifeos.fct_transactions, now test.lifeos.relationships_fct_transactions_account_id__account_id__ref_dim_accounts_.1f1a6d0292)
+[0m02:14:52.250124 [debug] [Thread-4 (]: Began compiling node test.lifeos.assert_transaction_signs
+[0m02:14:52.250387 [debug] [Thread-2 (]: Began compiling node test.lifeos.not_null_fct_transactions_account_id.0e3be7b37b
+[0m02:14:52.249854 [debug] [Thread-1 (]: Began compiling node test.lifeos.not_null_fct_transactions_transaction_id.2c6b5372aa
+[0m02:14:52.250897 [debug] [Thread-3 (]: Began compiling node test.lifeos.relationships_fct_transactions_account_id__account_id__ref_dim_accounts_.1f1a6d0292
+[0m02:14:52.252412 [debug] [Thread-4 (]: Writing injected SQL for node "test.lifeos.assert_transaction_signs"
+[0m02:14:52.256502 [debug] [Thread-2 (]: Writing injected SQL for node "test.lifeos.not_null_fct_transactions_account_id.0e3be7b37b"
+[0m02:14:52.260131 [debug] [Thread-1 (]: Writing injected SQL for node "test.lifeos.not_null_fct_transactions_transaction_id.2c6b5372aa"
+[0m02:14:52.265563 [debug] [Thread-3 (]: Writing injected SQL for node "test.lifeos.relationships_fct_transactions_account_id__account_id__ref_dim_accounts_.1f1a6d0292"
+[0m02:14:52.267155 [debug] [Thread-2 (]: Began executing node test.lifeos.not_null_fct_transactions_account_id.0e3be7b37b
+[0m02:14:52.268173 [debug] [Thread-2 (]: Writing runtime sql for node "test.lifeos.not_null_fct_transactions_account_id.0e3be7b37b"
+[0m02:14:52.268457 [debug] [Thread-4 (]: Began executing node test.lifeos.assert_transaction_signs
+[0m02:14:52.269455 [debug] [Thread-4 (]: Writing runtime sql for node "test.lifeos.assert_transaction_signs"
+[0m02:14:52.268690 [debug] [Thread-3 (]: Began executing node test.lifeos.relationships_fct_transactions_account_id__account_id__ref_dim_accounts_.1f1a6d0292
+[0m02:14:52.269644 [debug] [Thread-1 (]: Began executing node test.lifeos.not_null_fct_transactions_transaction_id.2c6b5372aa
+[0m02:14:52.270656 [debug] [Thread-3 (]: Writing runtime sql for node "test.lifeos.relationships_fct_transactions_account_id__account_id__ref_dim_accounts_.1f1a6d0292"
+[0m02:14:52.271480 [debug] [Thread-1 (]: Writing runtime sql for node "test.lifeos.not_null_fct_transactions_transaction_id.2c6b5372aa"
+[0m02:14:52.271711 [debug] [Thread-2 (]: Using postgres connection "test.lifeos.not_null_fct_transactions_account_id.0e3be7b37b"
+[0m02:14:52.272418 [debug] [Thread-2 (]: On test.lifeos.not_null_fct_transactions_account_id.0e3be7b37b: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.not_null_fct_transactions_account_id.0e3be7b37b"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select account_id
+from "lifeos"."analytics"."fct_transactions"
+where account_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.272757 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m02:14:52.273059 [debug] [Thread-4 (]: Using postgres connection "test.lifeos.assert_transaction_signs"
+[0m02:14:52.273378 [debug] [Thread-1 (]: Using postgres connection "test.lifeos.not_null_fct_transactions_transaction_id.2c6b5372aa"
+[0m02:14:52.273841 [debug] [Thread-3 (]: Using postgres connection "test.lifeos.relationships_fct_transactions_account_id__account_id__ref_dim_accounts_.1f1a6d0292"
+[0m02:14:52.274010 [debug] [Thread-4 (]: On test.lifeos.assert_transaction_signs: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.assert_transaction_signs"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  select transaction_id
+from "lifeos"."analytics"."fct_transactions"
+where (transaction_type = 'income' and amount <= 0)
+   or (transaction_type = 'expense' and amount >= 0)
+   or amount = 0
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.274550 [debug] [Thread-1 (]: On test.lifeos.not_null_fct_transactions_transaction_id.2c6b5372aa: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.not_null_fct_transactions_transaction_id.2c6b5372aa"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select transaction_id
+from "lifeos"."analytics"."fct_transactions"
+where transaction_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.275628 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m02:14:52.275394 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m02:14:52.274876 [debug] [Thread-3 (]: On test.lifeos.relationships_fct_transactions_account_id__account_id__ref_dim_accounts_.1f1a6d0292: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.relationships_fct_transactions_account_id__account_id__ref_dim_accounts_.1f1a6d0292"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with child as (
+    select account_id as from_field
+    from "lifeos"."analytics"."fct_transactions"
+    where account_id is not null
+),
+
+parent as (
+    select account_id as to_field
+    from "lifeos"."analytics"."dim_accounts"
+)
+
+select
+    from_field
+
+from child
+left join parent
+    on child.from_field = parent.to_field
+
+where parent.to_field is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.276282 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m02:14:52.279383 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.007 seconds
+[0m02:14:52.281824 [debug] [Thread-2 (]: On test.lifeos.not_null_fct_transactions_account_id.0e3be7b37b: ROLLBACK
+[0m02:14:52.282153 [debug] [Thread-2 (]: On test.lifeos.not_null_fct_transactions_account_id.0e3be7b37b: Close
+[0m02:14:52.282660 [info ] [Thread-2 (]: 32 of 43 PASS not_null_fct_transactions_account_id ............................. [[32mPASS[0m in 0.03s]
+[0m02:14:52.283141 [debug] [Thread-2 (]: Finished running node test.lifeos.not_null_fct_transactions_account_id.0e3be7b37b
+[0m02:14:52.283433 [debug] [Thread-2 (]: Began running node test.lifeos.unique_fct_transactions_transaction_id.c963611c53
+[0m02:14:52.283727 [info ] [Thread-2 (]: 35 of 43 START test unique_fct_transactions_transaction_id ..................... [RUN]
+[0m02:14:52.284081 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.lifeos.not_null_fct_transactions_account_id.0e3be7b37b, now test.lifeos.unique_fct_transactions_transaction_id.c963611c53)
+[0m02:14:52.284377 [debug] [Thread-2 (]: Began compiling node test.lifeos.unique_fct_transactions_transaction_id.c963611c53
+[0m02:14:52.288136 [debug] [Thread-2 (]: Writing injected SQL for node "test.lifeos.unique_fct_transactions_transaction_id.c963611c53"
+[0m02:14:52.288374 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.013 seconds
+[0m02:14:52.288556 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.013 seconds
+[0m02:14:52.288725 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.012 seconds
+[0m02:14:52.291256 [debug] [Thread-3 (]: On test.lifeos.relationships_fct_transactions_account_id__account_id__ref_dim_accounts_.1f1a6d0292: ROLLBACK
+[0m02:14:52.290482 [debug] [Thread-4 (]: On test.lifeos.assert_transaction_signs: ROLLBACK
+[0m02:14:52.289641 [debug] [Thread-1 (]: On test.lifeos.not_null_fct_transactions_transaction_id.2c6b5372aa: ROLLBACK
+[0m02:14:52.291625 [debug] [Thread-3 (]: On test.lifeos.relationships_fct_transactions_account_id__account_id__ref_dim_accounts_.1f1a6d0292: Close
+[0m02:14:52.291925 [debug] [Thread-2 (]: Began executing node test.lifeos.unique_fct_transactions_transaction_id.c963611c53
+[0m02:14:52.292145 [debug] [Thread-4 (]: On test.lifeos.assert_transaction_signs: Close
+[0m02:14:52.292757 [debug] [Thread-1 (]: On test.lifeos.not_null_fct_transactions_transaction_id.2c6b5372aa: Close
+[0m02:14:52.292618 [info ] [Thread-3 (]: 34 of 43 PASS relationships_fct_transactions_account_id__account_id__ref_dim_accounts_  [[32mPASS[0m in 0.04s]
+[0m02:14:52.293622 [debug] [Thread-2 (]: Writing runtime sql for node "test.lifeos.unique_fct_transactions_transaction_id.c963611c53"
+[0m02:14:52.294006 [info ] [Thread-4 (]: 31 of 43 PASS assert_transaction_signs ......................................... [[32mPASS[0m in 0.04s]
+[0m02:14:52.294453 [info ] [Thread-1 (]: 33 of 43 PASS not_null_fct_transactions_transaction_id ......................... [[32mPASS[0m in 0.04s]
+[0m02:14:52.295617 [debug] [Thread-1 (]: Finished running node test.lifeos.not_null_fct_transactions_transaction_id.2c6b5372aa
+[0m02:14:52.295262 [debug] [Thread-4 (]: Finished running node test.lifeos.assert_transaction_signs
+[0m02:14:52.294710 [debug] [Thread-3 (]: Finished running node test.lifeos.relationships_fct_transactions_account_id__account_id__ref_dim_accounts_.1f1a6d0292
+[0m02:14:52.296155 [debug] [Thread-2 (]: Using postgres connection "test.lifeos.unique_fct_transactions_transaction_id.c963611c53"
+[0m02:14:52.296492 [debug] [Thread-2 (]: On test.lifeos.unique_fct_transactions_transaction_id.c963611c53: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.unique_fct_transactions_transaction_id.c963611c53"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+select
+    transaction_id as unique_field,
+    count(*) as n_records
+
+from "lifeos"."analytics"."fct_transactions"
+where transaction_id is not null
+group by transaction_id
+having count(*) > 1
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.296667 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m02:14:52.302349 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.006 seconds
+[0m02:14:52.303237 [debug] [Thread-2 (]: On test.lifeos.unique_fct_transactions_transaction_id.c963611c53: ROLLBACK
+[0m02:14:52.303509 [debug] [Thread-2 (]: On test.lifeos.unique_fct_transactions_transaction_id.c963611c53: Close
+[0m02:14:52.303862 [info ] [Thread-2 (]: 35 of 43 PASS unique_fct_transactions_transaction_id ........................... [[32mPASS[0m in 0.02s]
+[0m02:14:52.304309 [debug] [Thread-2 (]: Finished running node test.lifeos.unique_fct_transactions_transaction_id.c963611c53
+[0m02:14:52.304884 [debug] [Thread-1 (]: Began running node model.lifeos.mart_monthly_cashflow
+[0m02:14:52.305157 [debug] [Thread-4 (]: Began running node model.lifeos.mart_spending_by_category
+[0m02:14:52.305464 [info ] [Thread-1 (]: 36 of 43 START sql table model analytics.mart_monthly_cashflow ................. [RUN]
+[0m02:14:52.305785 [info ] [Thread-4 (]: 37 of 43 START sql table model analytics.mart_spending_by_category ............. [RUN]
+[0m02:14:52.306128 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.lifeos.not_null_fct_transactions_transaction_id.2c6b5372aa, now model.lifeos.mart_monthly_cashflow)
+[0m02:14:52.306387 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly test.lifeos.assert_transaction_signs, now model.lifeos.mart_spending_by_category)
+[0m02:14:52.306621 [debug] [Thread-1 (]: Began compiling node model.lifeos.mart_monthly_cashflow
+[0m02:14:52.306830 [debug] [Thread-4 (]: Began compiling node model.lifeos.mart_spending_by_category
+[0m02:14:52.308032 [debug] [Thread-1 (]: Writing injected SQL for node "model.lifeos.mart_monthly_cashflow"
+[0m02:14:52.309390 [debug] [Thread-4 (]: Writing injected SQL for node "model.lifeos.mart_spending_by_category"
+[0m02:14:52.310345 [debug] [Thread-1 (]: Began executing node model.lifeos.mart_monthly_cashflow
+[0m02:14:52.311817 [debug] [Thread-1 (]: Writing runtime sql for node "model.lifeos.mart_monthly_cashflow"
+[0m02:14:52.312144 [debug] [Thread-4 (]: Began executing node model.lifeos.mart_spending_by_category
+[0m02:14:52.313481 [debug] [Thread-4 (]: Writing runtime sql for node "model.lifeos.mart_spending_by_category"
+[0m02:14:52.314107 [debug] [Thread-1 (]: Using postgres connection "model.lifeos.mart_monthly_cashflow"
+[0m02:14:52.314322 [debug] [Thread-1 (]: On model.lifeos.mart_monthly_cashflow: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.mart_monthly_cashflow"} */
+
+  
+    
+
+  create  table "lifeos"."analytics"."mart_monthly_cashflow__dbt_tmp"
+  
+  
+    as
+  
+  (
+    select
+    account_id, currency, transaction_month,
+    count(*) as transaction_count,
+    sum(income_amount)::numeric(18,2) as income_total,
+    sum(expense_amount)::numeric(18,2) as expense_total,
+    sum(transfer_amount)::numeric(18,2) as transfer_net,
+    sum(net_cashflow_amount)::numeric(18,2) as net_cashflow
+from "lifeos"."analytics"."fct_transactions"
+group by account_id, currency, transaction_month
+  );
+  
+[0m02:14:52.314641 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m02:14:52.314517 [debug] [Thread-4 (]: Using postgres connection "model.lifeos.mart_spending_by_category"
+[0m02:14:52.315001 [debug] [Thread-4 (]: On model.lifeos.mart_spending_by_category: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.mart_spending_by_category"} */
+
+  
+    
+
+  create  table "lifeos"."analytics"."mart_spending_by_category__dbt_tmp"
+  
+  
+    as
+  
+  (
+    select
+    account_id, currency, transaction_month, category,
+    count(*) as expense_transaction_count,
+    sum(expense_amount)::numeric(18,2) as spending_total
+from "lifeos"."analytics"."fct_transactions"
+where transaction_type = 'expense'
+group by account_id, currency, transaction_month, category
+  );
+  
+[0m02:14:52.315386 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m02:14:52.324650 [debug] [Thread-1 (]: SQL status: SELECT 17 in 0.010 seconds
+[0m02:14:52.326276 [debug] [Thread-1 (]: Using postgres connection "model.lifeos.mart_monthly_cashflow"
+[0m02:14:52.326594 [debug] [Thread-1 (]: On model.lifeos.mart_monthly_cashflow: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.mart_monthly_cashflow"} */
+alter table "lifeos"."analytics"."mart_monthly_cashflow__dbt_tmp" rename to "mart_monthly_cashflow"
+[0m02:14:52.326468 [debug] [Thread-4 (]: SQL status: SELECT 57 in 0.011 seconds
+[0m02:14:52.327718 [debug] [Thread-4 (]: Using postgres connection "model.lifeos.mart_spending_by_category"
+[0m02:14:52.327886 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m02:14:52.328702 [debug] [Thread-1 (]: On model.lifeos.mart_monthly_cashflow: COMMIT
+[0m02:14:52.328016 [debug] [Thread-4 (]: On model.lifeos.mart_spending_by_category: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.mart_spending_by_category"} */
+alter table "lifeos"."analytics"."mart_spending_by_category__dbt_tmp" rename to "mart_spending_by_category"
+[0m02:14:52.328865 [debug] [Thread-1 (]: Using postgres connection "model.lifeos.mart_monthly_cashflow"
+[0m02:14:52.329105 [debug] [Thread-1 (]: On model.lifeos.mart_monthly_cashflow: COMMIT
+[0m02:14:52.329288 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m02:14:52.330052 [debug] [Thread-4 (]: On model.lifeos.mart_spending_by_category: COMMIT
+[0m02:14:52.330212 [debug] [Thread-1 (]: SQL status: COMMIT in 0.001 seconds
+[0m02:14:52.331073 [debug] [Thread-1 (]: Applying DROP to: "lifeos"."analytics"."mart_monthly_cashflow__dbt_backup"
+[0m02:14:52.330335 [debug] [Thread-4 (]: Using postgres connection "model.lifeos.mart_spending_by_category"
+[0m02:14:52.331529 [debug] [Thread-4 (]: On model.lifeos.mart_spending_by_category: COMMIT
+[0m02:14:52.331365 [debug] [Thread-1 (]: Using postgres connection "model.lifeos.mart_monthly_cashflow"
+[0m02:14:52.331740 [debug] [Thread-1 (]: On model.lifeos.mart_monthly_cashflow: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.mart_monthly_cashflow"} */
+drop table if exists "lifeos"."analytics"."mart_monthly_cashflow__dbt_backup" cascade
+[0m02:14:52.332083 [debug] [Thread-1 (]: SQL status: DROP TABLE in 0.000 seconds
+[0m02:14:52.332889 [debug] [Thread-1 (]: On model.lifeos.mart_monthly_cashflow: Close
+[0m02:14:52.332252 [debug] [Thread-4 (]: SQL status: COMMIT in 0.001 seconds
+[0m02:14:52.333956 [debug] [Thread-4 (]: Applying DROP to: "lifeos"."analytics"."mart_spending_by_category__dbt_backup"
+[0m02:14:52.333265 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '2fd62f3f-3aac-419c-a74c-08e0fda41b59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9cd53ad0>]}
+[0m02:14:52.334587 [info ] [Thread-1 (]: 36 of 43 OK created sql table model analytics.mart_monthly_cashflow ............ [[32mSELECT 17[0m in 0.03s]
+[0m02:14:52.334264 [debug] [Thread-4 (]: Using postgres connection "model.lifeos.mart_spending_by_category"
+[0m02:14:52.335104 [debug] [Thread-4 (]: On model.lifeos.mart_spending_by_category: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "model.lifeos.mart_spending_by_category"} */
+drop table if exists "lifeos"."analytics"."mart_spending_by_category__dbt_backup" cascade
+[0m02:14:52.334880 [debug] [Thread-1 (]: Finished running node model.lifeos.mart_monthly_cashflow
+[0m02:14:52.335408 [debug] [Thread-4 (]: SQL status: DROP TABLE in 0.000 seconds
+[0m02:14:52.336092 [debug] [Thread-4 (]: On model.lifeos.mart_spending_by_category: Close
+[0m02:14:52.336274 [debug] [Thread-2 (]: Began running node test.lifeos.assert_monthly_cashflow
+[0m02:14:52.336427 [debug] [Thread-3 (]: Began running node test.lifeos.not_null_mart_monthly_cashflow_account_id.ace26f1367
+[0m02:14:52.336548 [debug] [Thread-1 (]: Began running node test.lifeos.not_null_mart_monthly_cashflow_transaction_month.787f5999bd
+[0m02:14:52.337452 [info ] [Thread-1 (]: 40 of 43 START test not_null_mart_monthly_cashflow_transaction_month ........... [RUN]
+[0m02:14:52.336946 [info ] [Thread-2 (]: 38 of 43 START test assert_monthly_cashflow .................................... [RUN]
+[0m02:14:52.337162 [info ] [Thread-3 (]: 39 of 43 START test not_null_mart_monthly_cashflow_account_id .................. [RUN]
+[0m02:14:52.336790 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '2fd62f3f-3aac-419c-a74c-08e0fda41b59', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff99756d80>]}
+[0m02:14:52.338575 [info ] [Thread-4 (]: 37 of 43 OK created sql table model analytics.mart_spending_by_category ........ [[32mSELECT 57[0m in 0.03s]
+[0m02:14:52.338077 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly test.lifeos.unique_fct_transactions_transaction_id.c963611c53, now test.lifeos.assert_monthly_cashflow)
+[0m02:14:52.338293 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.lifeos.relationships_fct_transactions_account_id__account_id__ref_dim_accounts_.1f1a6d0292, now test.lifeos.not_null_mart_monthly_cashflow_account_id.ace26f1367)
+[0m02:14:52.337805 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.lifeos.mart_monthly_cashflow, now test.lifeos.not_null_mart_monthly_cashflow_transaction_month.787f5999bd)
+[0m02:14:52.339368 [debug] [Thread-1 (]: Began compiling node test.lifeos.not_null_mart_monthly_cashflow_transaction_month.787f5999bd
+[0m02:14:52.339057 [debug] [Thread-2 (]: Began compiling node test.lifeos.assert_monthly_cashflow
+[0m02:14:52.339218 [debug] [Thread-3 (]: Began compiling node test.lifeos.not_null_mart_monthly_cashflow_account_id.ace26f1367
+[0m02:14:52.338838 [debug] [Thread-4 (]: Finished running node model.lifeos.mart_spending_by_category
+[0m02:14:52.343495 [debug] [Thread-1 (]: Writing injected SQL for node "test.lifeos.not_null_mart_monthly_cashflow_transaction_month.787f5999bd"
+[0m02:14:52.344837 [debug] [Thread-2 (]: Writing injected SQL for node "test.lifeos.assert_monthly_cashflow"
+[0m02:14:52.348462 [debug] [Thread-3 (]: Writing injected SQL for node "test.lifeos.not_null_mart_monthly_cashflow_account_id.ace26f1367"
+[0m02:14:52.348931 [debug] [Thread-4 (]: Began running node test.lifeos.assert_category_totals
+[0m02:14:52.349547 [info ] [Thread-4 (]: 41 of 43 START test assert_category_totals ..................................... [RUN]
+[0m02:14:52.350061 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.lifeos.mart_spending_by_category, now test.lifeos.assert_category_totals)
+[0m02:14:52.350536 [debug] [Thread-4 (]: Began compiling node test.lifeos.assert_category_totals
+[0m02:14:52.351558 [debug] [Thread-4 (]: Writing injected SQL for node "test.lifeos.assert_category_totals"
+[0m02:14:52.350370 [debug] [Thread-1 (]: Began executing node test.lifeos.not_null_mart_monthly_cashflow_transaction_month.787f5999bd
+[0m02:14:52.351866 [debug] [Thread-3 (]: Began executing node test.lifeos.not_null_mart_monthly_cashflow_account_id.ace26f1367
+[0m02:14:52.352098 [debug] [Thread-2 (]: Began executing node test.lifeos.assert_monthly_cashflow
+[0m02:14:52.352820 [debug] [Thread-1 (]: Writing runtime sql for node "test.lifeos.not_null_mart_monthly_cashflow_transaction_month.787f5999bd"
+[0m02:14:52.354040 [debug] [Thread-3 (]: Writing runtime sql for node "test.lifeos.not_null_mart_monthly_cashflow_account_id.ace26f1367"
+[0m02:14:52.354326 [debug] [Thread-4 (]: Began executing node test.lifeos.assert_category_totals
+[0m02:14:52.355141 [debug] [Thread-2 (]: Writing runtime sql for node "test.lifeos.assert_monthly_cashflow"
+[0m02:14:52.356250 [debug] [Thread-4 (]: Writing runtime sql for node "test.lifeos.assert_category_totals"
+[0m02:14:52.356826 [debug] [Thread-3 (]: Using postgres connection "test.lifeos.not_null_mart_monthly_cashflow_account_id.ace26f1367"
+[0m02:14:52.357068 [debug] [Thread-1 (]: Using postgres connection "test.lifeos.not_null_mart_monthly_cashflow_transaction_month.787f5999bd"
+[0m02:14:52.357592 [debug] [Thread-1 (]: On test.lifeos.not_null_mart_monthly_cashflow_transaction_month.787f5999bd: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.not_null_mart_monthly_cashflow_transaction_month.787f5999bd"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select transaction_month
+from "lifeos"."analytics"."mart_monthly_cashflow"
+where transaction_month is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.357291 [debug] [Thread-3 (]: On test.lifeos.not_null_mart_monthly_cashflow_account_id.ace26f1367: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.not_null_mart_monthly_cashflow_account_id.ace26f1367"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select account_id
+from "lifeos"."analytics"."mart_monthly_cashflow"
+where account_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.358353 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m02:14:52.358078 [debug] [Thread-2 (]: Using postgres connection "test.lifeos.assert_monthly_cashflow"
+[0m02:14:52.357852 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m02:14:52.358577 [debug] [Thread-4 (]: Using postgres connection "test.lifeos.assert_category_totals"
+[0m02:14:52.359026 [debug] [Thread-2 (]: On test.lifeos.assert_monthly_cashflow: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.assert_monthly_cashflow"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  with expected as (
+    select account_id, currency, transaction_month,
+           sum(net_cashflow_amount)::numeric(18,2) as expected_net,
+           sum(expense_amount)::numeric(18,2) as expected_expense,
+           count(*) as expected_count
+    from "lifeos"."analytics"."fct_transactions"
+    group by 1,2,3
+)
+select m.account_id, m.transaction_month
+from "lifeos"."analytics"."mart_monthly_cashflow" m
+full outer join expected e
+  on m.account_id = e.account_id and m.currency = e.currency
+ and m.transaction_month = e.transaction_month
+where m.account_id is null or e.account_id is null
+   or m.net_cashflow is distinct from e.expected_net
+   or m.expense_total is distinct from e.expected_expense
+   or m.transaction_count is distinct from e.expected_count
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.359499 [debug] [Thread-4 (]: On test.lifeos.assert_category_totals: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.assert_category_totals"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  with categories as (
+    select account_id, currency, transaction_month,
+           sum(spending_total)::numeric(18,2) as category_spend
+    from "lifeos"."analytics"."mart_spending_by_category"
+    group by 1,2,3
+)
+select c.account_id, c.transaction_month
+from categories c
+join "lifeos"."analytics"."mart_monthly_cashflow" m
+  on c.account_id = m.account_id and c.currency = m.currency
+ and c.transaction_month = m.transaction_month
+where c.category_spend is distinct from m.expense_total
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.359773 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m02:14:52.360038 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m02:14:52.367493 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.009 seconds
+[0m02:14:52.367710 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.010 seconds
+[0m02:14:52.368609 [debug] [Thread-3 (]: On test.lifeos.not_null_mart_monthly_cashflow_account_id.ace26f1367: ROLLBACK
+[0m02:14:52.369428 [debug] [Thread-1 (]: On test.lifeos.not_null_mart_monthly_cashflow_transaction_month.787f5999bd: ROLLBACK
+[0m02:14:52.369767 [debug] [Thread-3 (]: On test.lifeos.not_null_mart_monthly_cashflow_account_id.ace26f1367: Close
+[0m02:14:52.369930 [debug] [Thread-1 (]: On test.lifeos.not_null_mart_monthly_cashflow_transaction_month.787f5999bd: Close
+[0m02:14:52.370125 [debug] [Thread-4 (]: SQL status: SELECT 1 in 0.010 seconds
+[0m02:14:52.370464 [info ] [Thread-3 (]: 39 of 43 PASS not_null_mart_monthly_cashflow_account_id ........................ [[32mPASS[0m in 0.03s]
+[0m02:14:52.370866 [info ] [Thread-1 (]: 40 of 43 PASS not_null_mart_monthly_cashflow_transaction_month ................. [[32mPASS[0m in 0.03s]
+[0m02:14:52.371827 [debug] [Thread-4 (]: On test.lifeos.assert_category_totals: ROLLBACK
+[0m02:14:52.372060 [debug] [Thread-2 (]: SQL status: SELECT 1 in 0.012 seconds
+[0m02:14:52.372328 [debug] [Thread-3 (]: Finished running node test.lifeos.not_null_mart_monthly_cashflow_account_id.ace26f1367
+[0m02:14:52.372621 [debug] [Thread-1 (]: Finished running node test.lifeos.not_null_mart_monthly_cashflow_transaction_month.787f5999bd
+[0m02:14:52.373540 [debug] [Thread-2 (]: On test.lifeos.assert_monthly_cashflow: ROLLBACK
+[0m02:14:52.373723 [debug] [Thread-4 (]: On test.lifeos.assert_category_totals: Close
+[0m02:14:52.373931 [debug] [Thread-3 (]: Began running node test.lifeos.not_null_mart_spending_by_category_account_id.2595a2c8d3
+[0m02:14:52.374197 [debug] [Thread-1 (]: Began running node test.lifeos.not_null_mart_spending_by_category_spending_total.173698099e
+[0m02:14:52.374766 [debug] [Thread-2 (]: On test.lifeos.assert_monthly_cashflow: Close
+[0m02:14:52.374625 [info ] [Thread-4 (]: 41 of 43 PASS assert_category_totals ........................................... [[32mPASS[0m in 0.02s]
+[0m02:14:52.375002 [info ] [Thread-3 (]: 42 of 43 START test not_null_mart_spending_by_category_account_id .............. [RUN]
+[0m02:14:52.375342 [info ] [Thread-1 (]: 43 of 43 START test not_null_mart_spending_by_category_spending_total .......... [RUN]
+[0m02:14:52.375789 [info ] [Thread-2 (]: 38 of 43 PASS assert_monthly_cashflow .......................................... [[32mPASS[0m in 0.04s]
+[0m02:14:52.376032 [debug] [Thread-4 (]: Finished running node test.lifeos.assert_category_totals
+[0m02:14:52.376334 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly test.lifeos.not_null_mart_monthly_cashflow_account_id.ace26f1367, now test.lifeos.not_null_mart_spending_by_category_account_id.2595a2c8d3)
+[0m02:14:52.376601 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.lifeos.not_null_mart_monthly_cashflow_transaction_month.787f5999bd, now test.lifeos.not_null_mart_spending_by_category_spending_total.173698099e)
+[0m02:14:52.376864 [debug] [Thread-2 (]: Finished running node test.lifeos.assert_monthly_cashflow
+[0m02:14:52.377161 [debug] [Thread-3 (]: Began compiling node test.lifeos.not_null_mart_spending_by_category_account_id.2595a2c8d3
+[0m02:14:52.377455 [debug] [Thread-1 (]: Began compiling node test.lifeos.not_null_mart_spending_by_category_spending_total.173698099e
+[0m02:14:52.381368 [debug] [Thread-3 (]: Writing injected SQL for node "test.lifeos.not_null_mart_spending_by_category_account_id.2595a2c8d3"
+[0m02:14:52.384822 [debug] [Thread-1 (]: Writing injected SQL for node "test.lifeos.not_null_mart_spending_by_category_spending_total.173698099e"
+[0m02:14:52.386029 [debug] [Thread-3 (]: Began executing node test.lifeos.not_null_mart_spending_by_category_account_id.2595a2c8d3
+[0m02:14:52.386869 [debug] [Thread-3 (]: Writing runtime sql for node "test.lifeos.not_null_mart_spending_by_category_account_id.2595a2c8d3"
+[0m02:14:52.387304 [debug] [Thread-1 (]: Began executing node test.lifeos.not_null_mart_spending_by_category_spending_total.173698099e
+[0m02:14:52.388183 [debug] [Thread-1 (]: Writing runtime sql for node "test.lifeos.not_null_mart_spending_by_category_spending_total.173698099e"
+[0m02:14:52.388629 [debug] [Thread-3 (]: Using postgres connection "test.lifeos.not_null_mart_spending_by_category_account_id.2595a2c8d3"
+[0m02:14:52.389020 [debug] [Thread-3 (]: On test.lifeos.not_null_mart_spending_by_category_account_id.2595a2c8d3: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.not_null_mart_spending_by_category_account_id.2595a2c8d3"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select account_id
+from "lifeos"."analytics"."mart_spending_by_category"
+where account_id is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.389262 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m02:14:52.389579 [debug] [Thread-1 (]: Using postgres connection "test.lifeos.not_null_mart_spending_by_category_spending_total.173698099e"
+[0m02:14:52.389846 [debug] [Thread-1 (]: On test.lifeos.not_null_mart_spending_by_category_spending_total.173698099e: /* {"app": "dbt", "dbt_version": "1.13.0b1", "profile_name": "lifeos", "target_name": "dev", "node_id": "test.lifeos.not_null_mart_spending_by_category_spending_total.173698099e"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select spending_total
+from "lifeos"."analytics"."mart_spending_by_category"
+where spending_total is null
+
+
+
+  
+  
+      
+    ) dbt_internal_test
+[0m02:14:52.390218 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m02:14:52.395567 [debug] [Thread-3 (]: SQL status: SELECT 1 in 0.006 seconds
+[0m02:14:52.396470 [debug] [Thread-3 (]: On test.lifeos.not_null_mart_spending_by_category_account_id.2595a2c8d3: ROLLBACK
+[0m02:14:52.396743 [debug] [Thread-3 (]: On test.lifeos.not_null_mart_spending_by_category_account_id.2595a2c8d3: Close
+[0m02:14:52.397116 [info ] [Thread-3 (]: 42 of 43 PASS not_null_mart_spending_by_category_account_id .................... [[32mPASS[0m in 0.02s]
+[0m02:14:52.397343 [debug] [Thread-1 (]: SQL status: SELECT 1 in 0.007 seconds
+[0m02:14:52.398654 [debug] [Thread-1 (]: On test.lifeos.not_null_mart_spending_by_category_spending_total.173698099e: ROLLBACK
+[0m02:14:52.397687 [debug] [Thread-3 (]: Finished running node test.lifeos.not_null_mart_spending_by_category_account_id.2595a2c8d3
+[0m02:14:52.399028 [debug] [Thread-1 (]: On test.lifeos.not_null_mart_spending_by_category_spending_total.173698099e: Close
+[0m02:14:52.399363 [info ] [Thread-1 (]: 43 of 43 PASS not_null_mart_spending_by_category_spending_total ................ [[32mPASS[0m in 0.02s]
+[0m02:14:52.399682 [debug] [Thread-1 (]: Finished running node test.lifeos.not_null_mart_spending_by_category_spending_total.173698099e
+[0m02:14:52.400821 [debug] [MainThread]: On master: COMMIT
+[0m02:14:52.401050 [debug] [MainThread]: Using postgres connection "master"
+[0m02:14:52.401207 [debug] [MainThread]: On master: COMMIT
+[0m02:14:52.401359 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m02:14:52.405400 [debug] [MainThread]: SQL status: COMMIT in 0.004 seconds
+[0m02:14:52.405596 [debug] [MainThread]: On master: Close
+[0m02:14:52.405821 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m02:14:52.405982 [debug] [MainThread]: Connection 'test.lifeos.not_null_mart_spending_by_category_spending_total.173698099e' was properly closed.
+[0m02:14:52.406114 [debug] [MainThread]: Connection 'test.lifeos.assert_monthly_cashflow' was properly closed.
+[0m02:14:52.406247 [debug] [MainThread]: Connection 'test.lifeos.not_null_mart_spending_by_category_account_id.2595a2c8d3' was properly closed.
+[0m02:14:52.406397 [debug] [MainThread]: Connection 'test.lifeos.assert_category_totals' was properly closed.
+[0m02:14:52.406609 [info ] [MainThread]: 
+[0m02:14:52.406800 [info ] [MainThread]: Finished running 5 table models, 35 data tests, 3 view models in 0 hours 0 minutes and 0.68 seconds (0.68s).
+[0m02:14:52.409317 [debug] [MainThread]: Command end result
+[0m02:14:52.433868 [debug] [MainThread]: Wrote artifact WritableManifest to /workspace/target/manifest.json
+[0m02:14:52.435273 [debug] [MainThread]: Wrote artifact SemanticManifest to /workspace/target/semantic_manifest.json
+[0m02:14:52.436479 [debug] [MainThread]: Wrote artifact OsiDocument to /workspace/target/osi_document.json
+[0m02:14:52.440919 [debug] [MainThread]: Wrote artifact RunExecutionResult to /workspace/target/run_results.json
+[0m02:14:52.441102 [info ] [MainThread]: 
+[0m02:14:52.441326 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m02:14:52.441551 [info ] [MainThread]: 
+[0m02:14:52.441808 [info ] [MainThread]: Done. PASS=43 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=43
+[0m02:14:52.442523 [debug] [MainThread]: Resource report: {"command_name": "build", "command_success": true, "command_wall_clock_time": 1.7078631, "process_in_blocks": "96", "process_kernel_time": 0.194301, "process_mem_max_rss": "152612", "process_out_blocks": "6428", "process_user_time": 2.281023}
+[0m02:14:52.442812 [debug] [MainThread]: Command `dbt build` succeeded at 02:14:52.442757 after 1.71 seconds
+[0m02:14:52.443033 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9da85220>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9e0824e0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0xffff9e082600>]}
+[0m02:14:52.443229 [debug] [MainThread]: Flushing usage events
+[0m02:14:52.732848 [debug] [MainThread]: An error was encountered while trying to flush usage events

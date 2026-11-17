@@ -1,0 +1,18 @@
+services:
+  dbt:
+    build:
+      context: ./infra/dbt
+    profiles: [analytics]
+    working_dir: /workspace
+    volumes:
+      - ./dbt:/workspace
+    environment:
+      DBT_PROFILES_DIR: /workspace
+      DBT_HOST: db
+      DBT_PORT: "5432"
+      DBT_USER: ${POSTGRES_USER}
+      DBT_PASSWORD: ${POSTGRES_PASSWORD}
+      DBT_DBNAME: ${POSTGRES_DB}
+    depends_on:
+      db:
+        condition: service_healthy

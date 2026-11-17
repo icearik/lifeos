@@ -1,0 +1,31 @@
+version: 2
+sources:
+  - name: lifeos_raw
+    database: "{{ env_var('DBT_DBNAME', 'lifeos') }}"
+    schema: public
+    tables:
+      - name: accounts
+        columns:
+          - name: account_id
+            data_tests: [not_null, unique]
+      - name: transactions
+        columns:
+          - name: transaction_id
+            data_tests: [not_null, unique]
+          - name: account_id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('lifeos_raw', 'accounts')
+                    field: account_id
+          - name: source_name
+            data_tests: [not_null]
+      - name: ingestion_runs
+        columns:
+          - name: run_id
+            data_tests: [not_null, unique]
+      - name: raw_transactions
+        columns:
+          - name: raw_id
+            data_tests: [not_null, unique]
