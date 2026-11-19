@@ -1,7 +1,7 @@
 
 services:
   db:
-    image: postgres:16-alpine
+    image: pgvector/pgvector:pg16
     env_file:
       - .env
     environment:
@@ -90,6 +90,22 @@ services:
       db:
         condition: service_healthy
 
+  rag:
+    build:
+      context: .
+      dockerfile: infra/rag/Dockerfile
+    profiles: [rag]
+    working_dir: /workspace
+    volumes:
+      - ./data/documents:/documents:ro
+      - rag_model_cache:/root/.cache/huggingface
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-lifeos}:${POSTGRES_PASSWORD:-lifeos_dev_password}@db:5432/${POSTGRES_DB:-lifeos}
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   postgres_data:
   dagster_state:
+  rag_model_cache:

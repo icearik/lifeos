@@ -12,7 +12,7 @@ jobs:
       PYTHONPATH: .:apps/api:orchestration
     services:
       postgres:
-        image: postgres:16-alpine
+        image: pgvector/pgvector:pg16
         env:
           POSTGRES_USER: lifeos
           POSTGRES_PASSWORD: test_password
@@ -52,6 +52,7 @@ jobs:
               'database/init/001_schema.sql',
               'database/migrations/002_ingestion.sql',
               'database/migrations/003_ingestion_hardening.sql',
+              'database/migrations/004_documents.sql',
           ]
           with psycopg.connect(os.environ['DATABASE_URL']) as conn:
               for name in paths:
@@ -107,3 +108,16 @@ jobs:
           with psycopg.connect(os.environ['DATABASE_URL']) as conn:
               assert conn.execute('SELECT count(*) FROM transactions WHERE account_id=%s', (account_id,)).fetchone()[0] == 100
           PY
+
+      - name: Test Sprint 5 document RAG
+        env:
+          RUN_RAG_DB_TESTS: "1"
+        run: |
+          python -m pip install -r rag/requirements-ci.txt
+          python -m pytest tests/test_rag.py tests/test_rag_integration.py -v
+          PYTHONPATH=.:tests python tests/eval_retrieval.py
+      - name: Validate RAG Compose profile
+        run: |
+          printf 'POSTGRES_USER=lifeos\nPOSTGRES_PASSWORD=ci_compose_only\nPOSTGRES_DB=lifeos\n' > .env
+          docker compose --profile rag config --quiet
+          rm .env

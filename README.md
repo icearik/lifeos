@@ -4,7 +4,7 @@
 
 LifeOS is an incremental engineering project spanning **data engineering, backend development, and AI engineering**. Its first vertical slice is personal-finance CSV ingestion and analytics, developed with **synthetic data**. The longer-term vision includes document retrieval, grounded AI assistance, and a personal dashboard.
 
-> **Project status (Sprint 4):** Sprints 1, 2, and 2.1 have implementation patches; Sprint 3 adds dbt analytics models and CI integration; Sprint 4 adds Dagster orchestration, an opt-in daily schedule, and end-to-end CI. Features below describe code delivered in these sprints, **not a claim that your local deployment or GitHub Actions have passed verification**. Sprints 5–7 remain planned.
+> **Project status (Sprint 5):** Sprints 1, 2, and 2.1 have implementation patches; Sprint 3 adds dbt analytics models and CI integration; Sprint 4 adds Dagster orchestration, an opt-in daily schedule, and end-to-end CI. Features below describe code delivered in these sprints, **not a claim that your local deployment or GitHub Actions have passed verification**. Sprint 5 adds local document indexing and cited retrieval; Sprints 6–7 remain planned.
 
 ## Architecture
 
@@ -41,7 +41,8 @@ The pipeline separates **ingestion** (validated and auditable source loading) fr
 | Source-aware identity and audit hardening | PostgreSQL migrations, advisory locks | Sprint 2.1 |
 | Analytical transformations | dbt Core + dbt-postgres | Sprint 3 |
 | Orchestration | Dagster (jobs, retries, opt-in daily schedule) | Sprint 4 |
-| Retrieval and AI | Embeddings, RAG, LLM tools | Planned Sprints 5–6 |
+| Document retrieval | Local embeddings, pgvector, cited extractive responses | Sprint 5 |
+| LLM synthesis and analytical tools | Guarded generation and tool calling | Planned Sprint 6 |
 | Web experience | Dashboard and conversational UI | Planned Sprint 7 |
 
 ## Repository structure
@@ -75,6 +76,8 @@ lifeos/
 ├── infra/dagster/Dockerfile
 ├── infra/dbt/Dockerfile
 ├── scripts/generate_sample_data.py
+├── rag/                           # Local document indexing and retrieval
+├── infra/rag/Dockerfile
 ├── compose.yaml
 ├── .github/workflows/ci.yml
 ├── docs/sprints/               # Historical sprint implementation guides
@@ -222,7 +225,7 @@ docker compose config --quiet
 Sprint implementation guides: [Sprint 2](docs/sprints/sprint-02.md),
 [Sprint 2.1](docs/sprints/sprint-02-1.md),
 [Sprint 3](docs/sprints/sprint-03.md), and
-[Sprint 4](docs/sprints/sprint-04.md).
+[Sprint 4](docs/sprints/sprint-04.md), and [Sprint 5](docs/sprints/sprint-05.md).
 
 ## Sprint history
 
@@ -341,7 +344,7 @@ The Sprint 4 CI pipeline:
 | 2.1 | Source identity, adapter versioning, audit hardening, integration tests | Implemented in project patches |
 | 3 | dbt staging, dimensional models, finance marts, reconciliation, CI | Implementation provided; validate locally/CI |
 | 4 | Dagster job, retry, opt-in daily schedule, run history, end-to-end CI | Implementation provided; validate locally/CI |
-| 5 | Document ingestion, embeddings, retrieval, evaluated RAG | Planned |
+| 5 | Local document ingestion, embeddings, vector retrieval, citation plumbing tests | Implementation provided; verify locally/CI |
 | 6 | Guarded AI analytical tools, grounded Q&A, personal briefings | Planned |
 | 7 | Authentication, user workspaces, dashboard, conversational UI | Planned |
 
@@ -363,3 +366,17 @@ LifeOS is a **local-development project**, not a production-ready financial appl
 ---
 
 **Current focus:** Validate Sprint 4 end-to-end (Dagster ingestion → dbt build/tests → reconciliation → GitHub Actions) before starting document ingestion and RAG in Sprint 5.
+
+
+## Sprint 5 — Document retrieval
+
+Sprint 5 adds local Markdown/text indexing with SHA-256 idempotency, overlapping chunks, sentence-transformer embeddings, pgvector cosine retrieval, cited extractive passages, and deterministic CI integration tests. This is not yet LLM-generated RAG synthesis. See [Sprint 5 guide](docs/sprints/sprint-05.md).
+
+```bash
+docker compose up -d db
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -1 -U lifeos -d lifeos < database/migrations/004_documents.sql
+docker compose run --rm rag index /documents/sample.md --source-key synthetic/sample
+docker compose run --rm rag ask 'How are transfers counted?'
+```
+
+Use synthetic documents only. The RAG service is opt-in with `--profile rag`; the PostgreSQL image now includes pgvector.
