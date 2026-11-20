@@ -98,8 +98,12 @@ services:
     working_dir: /workspace
     volumes:
       - ./data/documents:/documents:ro
+      - ./tests/semantic_cases.example.json:/workspace/tests/semantic_cases.example.json:ro
       - rag_model_cache:/root/.cache/huggingface
     environment:
+      LIFEOS_LLM_ENDPOINT: ${LIFEOS_LLM_ENDPOINT:-}
+      LIFEOS_LLM_MODEL: ${LIFEOS_LLM_MODEL:-}
+      LIFEOS_LLM_API_KEY: ${LIFEOS_LLM_API_KEY:-}
       DATABASE_URL: postgresql://${POSTGRES_USER:-lifeos}:${POSTGRES_PASSWORD:-lifeos_dev_password}@db:5432/${POSTGRES_DB:-lifeos}
     depends_on:
       db:
