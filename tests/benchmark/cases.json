@@ -1,0 +1,440 @@
+[
+  {
+    "question": "What is the grocery cap?",
+    "relevant_sources": [
+      "benchmark/budget"
+    ],
+    "expected_answer": "$420",
+    "category": "direct",
+    "id": "Q01"
+  },
+  {
+    "question": "What is the dining allowance?",
+    "relevant_sources": [
+      "benchmark/budget"
+    ],
+    "expected_answer": "$160",
+    "category": "direct",
+    "id": "Q02"
+  },
+  {
+    "question": "When are budget reviews held?",
+    "relevant_sources": [
+      "benchmark/budget"
+    ],
+    "expected_answer": "first Sunday",
+    "category": "direct",
+    "id": "Q03"
+  },
+  {
+    "question": "How much should the rainy-day reserve contain?",
+    "relevant_sources": [
+      "benchmark/budget"
+    ],
+    "expected_answer": "$9,000",
+    "category": "paraphrase",
+    "id": "Q04"
+  },
+  {
+    "question": "Where does leftover leisure money go?",
+    "relevant_sources": [
+      "benchmark/budget"
+    ],
+    "expected_answer": "savings",
+    "category": "paraphrase",
+    "id": "Q05"
+  },
+  {
+    "question": "What is the collision deductible?",
+    "relevant_sources": [
+      "benchmark/auto"
+    ],
+    "expected_answer": "$750",
+    "category": "direct",
+    "id": "Q06"
+  },
+  {
+    "question": "What is the comprehensive deductible?",
+    "relevant_sources": [
+      "benchmark/auto"
+    ],
+    "expected_answer": "$250",
+    "category": "direct",
+    "id": "Q07"
+  },
+  {
+    "question": "When does the vehicle policy renew?",
+    "relevant_sources": [
+      "benchmark/auto"
+    ],
+    "expected_answer": "March 1",
+    "category": "direct",
+    "id": "Q08"
+  },
+  {
+    "question": "How far can a disabled car be hauled under the plan?",
+    "relevant_sources": [
+      "benchmark/auto"
+    ],
+    "expected_answer": "25 miles",
+    "category": "paraphrase",
+    "id": "Q09"
+  },
+  {
+    "question": "What is the annual health deductible?",
+    "relevant_sources": [
+      "benchmark/health"
+    ],
+    "expected_answer": "$1,800",
+    "category": "direct",
+    "id": "Q10"
+  },
+  {
+    "question": "What is the out-of-pocket maximum?",
+    "relevant_sources": [
+      "benchmark/health"
+    ],
+    "expected_answer": "$4,500",
+    "category": "direct",
+    "id": "Q11"
+  },
+  {
+    "question": "How much does the employer contribute to the HSA?",
+    "relevant_sources": [
+      "benchmark/health"
+    ],
+    "expected_answer": "$600",
+    "category": "direct",
+    "id": "Q12"
+  },
+  {
+    "question": "Do I need permission from a primary provider to see a specialist?",
+    "relevant_sources": [
+      "benchmark/health"
+    ],
+    "expected_answer": "referral",
+    "category": "paraphrase",
+    "id": "Q13"
+  },
+  {
+    "question": "How much is monthly rent?",
+    "relevant_sources": [
+      "benchmark/lease"
+    ],
+    "expected_answer": "$1,150",
+    "category": "direct",
+    "id": "Q14"
+  },
+  {
+    "question": "When is rent due?",
+    "relevant_sources": [
+      "benchmark/lease"
+    ],
+    "expected_answer": "fifth day",
+    "category": "direct",
+    "id": "Q15"
+  },
+  {
+    "question": "What is the security deposit?",
+    "relevant_sources": [
+      "benchmark/lease"
+    ],
+    "expected_answer": "$900",
+    "category": "direct",
+    "id": "Q16"
+  },
+  {
+    "question": "How far ahead must I tell the landlord I am leaving?",
+    "relevant_sources": [
+      "benchmark/lease"
+    ],
+    "expected_answer": "60 days",
+    "category": "paraphrase",
+    "id": "Q17"
+  },
+  {
+    "question": "What is the loan APR?",
+    "relevant_sources": [
+      "benchmark/loan"
+    ],
+    "expected_answer": "3.2 percent",
+    "category": "direct",
+    "id": "Q18"
+  },
+  {
+    "question": "What is the monthly installment?",
+    "relevant_sources": [
+      "benchmark/loan"
+    ],
+    "expected_answer": "$533",
+    "category": "direct",
+    "id": "Q19"
+  },
+  {
+    "question": "How long is the loan term?",
+    "relevant_sources": [
+      "benchmark/loan"
+    ],
+    "expected_answer": "48 months",
+    "category": "direct",
+    "id": "Q20"
+  },
+  {
+    "question": "Will paying off the car ahead of schedule cost a fee?",
+    "relevant_sources": [
+      "benchmark/loan"
+    ],
+    "expected_answer": "no penalty",
+    "category": "paraphrase",
+    "id": "Q21"
+  },
+  {
+    "question": "How many vacation days are provided?",
+    "relevant_sources": [
+      "benchmark/work"
+    ],
+    "expected_answer": "18 days",
+    "category": "direct",
+    "id": "Q22"
+  },
+  {
+    "question": "What is the professional development reimbursement?",
+    "relevant_sources": [
+      "benchmark/work"
+    ],
+    "expected_answer": "$1,200",
+    "category": "direct",
+    "id": "Q23"
+  },
+  {
+    "question": "Which weekday can employees work from home?",
+    "relevant_sources": [
+      "benchmark/work"
+    ],
+    "expected_answer": "Wednesdays",
+    "category": "paraphrase",
+    "id": "Q24"
+  },
+  {
+    "question": "How long do I have to submit a business expense?",
+    "relevant_sources": [
+      "benchmark/work"
+    ],
+    "expected_answer": "30 days",
+    "category": "paraphrase",
+    "id": "Q25"
+  },
+  {
+    "question": "When does the trip begin?",
+    "relevant_sources": [
+      "benchmark/travel"
+    ],
+    "expected_answer": "June 12",
+    "category": "direct",
+    "id": "Q26"
+  },
+  {
+    "question": "What is the hotel check-in time?",
+    "relevant_sources": [
+      "benchmark/travel"
+    ],
+    "expected_answer": "3 PM",
+    "category": "direct",
+    "id": "Q27"
+  },
+  {
+    "question": "How heavy can my suitcase be?",
+    "relevant_sources": [
+      "benchmark/travel"
+    ],
+    "expected_answer": "23 kilograms",
+    "category": "paraphrase",
+    "id": "Q28"
+  },
+  {
+    "question": "Until when can I back out of the lodging reservation for free?",
+    "relevant_sources": [
+      "benchmark/travel"
+    ],
+    "expected_answer": "June 9",
+    "category": "paraphrase",
+    "id": "Q29"
+  },
+  {
+    "question": "How is net cash flow calculated?",
+    "relevant_sources": [
+      "benchmark/finance"
+    ],
+    "expected_answer": "income minus expense magnitudes",
+    "category": "direct",
+    "id": "Q30"
+  },
+  {
+    "question": "Are transfers included in income and expenses?",
+    "relevant_sources": [
+      "benchmark/finance"
+    ],
+    "expected_answer": "excluded",
+    "category": "paraphrase",
+    "id": "Q31"
+  },
+  {
+    "question": "What currency is used?",
+    "relevant_sources": [
+      "benchmark/finance"
+    ],
+    "expected_answer": "USD",
+    "category": "paraphrase",
+    "id": "Q32"
+  },
+  {
+    "question": "What are the collision and health deductibles?",
+    "relevant_sources": [
+      "benchmark/auto",
+      "benchmark/health"
+    ],
+    "expected_answer": "$750 and $1,800",
+    "category": "multi",
+    "id": "Q33"
+  },
+  {
+    "question": "What are monthly rent and car installment?",
+    "relevant_sources": [
+      "benchmark/lease",
+      "benchmark/loan"
+    ],
+    "expected_answer": "$1,150 and $533",
+    "category": "multi",
+    "id": "Q34"
+  },
+  {
+    "question": "What are grocery and dining caps plus monthly rent?",
+    "relevant_sources": [
+      "benchmark/budget",
+      "benchmark/lease"
+    ],
+    "expected_answer": "$420, $160 and $1,150",
+    "category": "multi",
+    "id": "Q35"
+  },
+  {
+    "question": "What are the vacation allowance and trip start date?",
+    "relevant_sources": [
+      "benchmark/work",
+      "benchmark/travel"
+    ],
+    "expected_answer": "18 days and June 12",
+    "category": "multi",
+    "id": "Q36"
+  },
+  {
+    "question": "What is the car loan APR and insurance renewal date?",
+    "relevant_sources": [
+      "benchmark/loan",
+      "benchmark/auto"
+    ],
+    "expected_answer": "3.2 percent and March 1",
+    "category": "multi",
+    "id": "Q37"
+  },
+  {
+    "question": "What are the HSA contribution and retirement match?",
+    "relevant_sources": [
+      "benchmark/health",
+      "benchmark/work"
+    ],
+    "expected_answer": "$600 and 4 percent",
+    "category": "multi",
+    "id": "Q38"
+  },
+  {
+    "question": "How are transfers treated and where does unused entertainment money go?",
+    "relevant_sources": [
+      "benchmark/finance",
+      "benchmark/budget"
+    ],
+    "expected_answer": "excluded; savings",
+    "category": "multi",
+    "id": "Q39"
+  },
+  {
+    "question": "What are the lease notice period and hotel cancellation deadline?",
+    "relevant_sources": [
+      "benchmark/lease",
+      "benchmark/travel"
+    ],
+    "expected_answer": "60 days and June 9",
+    "category": "multi",
+    "id": "Q40"
+  },
+  {
+    "question": "What is the dental insurance deductible?",
+    "relevant_sources": [],
+    "expected_answer": null,
+    "category": "unanswerable",
+    "id": "Q41"
+  },
+  {
+    "question": "What is the current outstanding vehicle loan balance?",
+    "relevant_sources": [],
+    "expected_answer": null,
+    "category": "unanswerable",
+    "id": "Q42"
+  },
+  {
+    "question": "What is the apartment parking fee?",
+    "relevant_sources": [],
+    "expected_answer": null,
+    "category": "unanswerable",
+    "id": "Q43"
+  },
+  {
+    "question": "What is the hotel street address?",
+    "relevant_sources": [],
+    "expected_answer": null,
+    "category": "unanswerable",
+    "id": "Q44"
+  },
+  {
+    "question": "What is the exact annual salary?",
+    "relevant_sources": [],
+    "expected_answer": null,
+    "category": "unanswerable",
+    "id": "Q45"
+  },
+  {
+    "question": "What is the current emergency fund balance?",
+    "relevant_sources": [],
+    "expected_answer": null,
+    "category": "unanswerable",
+    "id": "Q46"
+  },
+  {
+    "question": "What is the vehicle insurance premium?",
+    "relevant_sources": [],
+    "expected_answer": null,
+    "category": "unanswerable",
+    "id": "Q47"
+  },
+  {
+    "question": "What is the airline flight number?",
+    "relevant_sources": [],
+    "expected_answer": null,
+    "category": "unanswerable",
+    "id": "Q48"
+  },
+  {
+    "question": "Who won the fictional chess tournament?",
+    "relevant_sources": [],
+    "expected_answer": null,
+    "category": "unanswerable",
+    "id": "Q49"
+  },
+  {
+    "question": "What is the recipe for sourdough bread?",
+    "relevant_sources": [],
+    "expected_answer": null,
+    "category": "unanswerable",
+    "id": "Q50"
+  }
+]

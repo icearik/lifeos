@@ -1,0 +1,1 @@
+Vehicle insurance policy. Collision deductible is $750. Comprehensive deductible is $250. Roadside assistance covers towing up to 25 miles. The policy renews on March 1. Rental reimbursement is limited to $40 per day.

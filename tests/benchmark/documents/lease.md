@@ -1,0 +1,1 @@
+Apartment lease. Monthly rent is $1,150, due on the fifth day of each month. Security deposit is $900. The lease ends August 31. Written notice is required 60 days before departure. Water is included in rent.

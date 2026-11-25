@@ -1,0 +1,1 @@
+Monthly household budget. Groceries are capped at $420 per month. Dining out has a $160 monthly allowance. The emergency fund target is $9,000. Unused entertainment allowance rolls into savings. Budget reviews occur on the first Sunday of each month.

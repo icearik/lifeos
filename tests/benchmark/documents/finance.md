@@ -1,0 +1,1 @@
+LifeOS finance reporting rules. Net cash flow equals income minus expense magnitudes. Transfers between accounts are excluded from income and expenses. Reports group transactions by calendar month and account. All amounts in this example use USD. Refunds require review before classification.

@@ -1,0 +1,1 @@
+Travel itinerary and booking terms. The fictional trip begins June 12. Hotel check-in is at 3 PM. The hotel booking can be cancelled without charge until June 9. The airline baggage allowance is one checked bag weighing up to 23 kilograms. Airport shuttle pickup is at 8 AM.

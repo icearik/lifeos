@@ -99,6 +99,7 @@ services:
     volumes:
       - ./data/documents:/documents:ro
       - ./tests/semantic_cases.example.json:/workspace/tests/semantic_cases.example.json:ro
+      - ./tests/benchmark:/workspace/tests/benchmark:ro
       - rag_model_cache:/root/.cache/huggingface
     environment:
       LIFEOS_LLM_ENDPOINT: ${LIFEOS_LLM_ENDPOINT:-}

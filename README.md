@@ -389,3 +389,8 @@ Use synthetic documents only. The RAG service is opt-in with `--profile rag`; th
 - Guide: [Sprint 5.1 hardening](docs/sprints/sprint-05-hardening.md).
 - Run `docker compose run --rm rag python -m rag.eval_cli /workspace/tests/semantic_cases.example.json` after indexing the sample document.
 - Run `docker compose run --rm rag ask "How are transfers counted?" --generate` only after explicitly configuring a local or trusted HTTPS LLM endpoint.
+
+
+## Sprint 5.1 — Expanded semantic benchmark
+
+50 labeled questions across eight synthetic documents; see [benchmark guide](docs/sprints/sprint-05-benchmark.md). CI checks dataset integrity and metric logic. Run the real model benchmark locally.

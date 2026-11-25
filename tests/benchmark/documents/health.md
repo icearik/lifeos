@@ -1,0 +1,1 @@
+Health benefit summary. Annual individual deductible is $1,800. The out-of-pocket maximum is $4,500. Preventive checkups in network cost $0. The employer contributes $600 annually to the health savings account. Specialist visits require a referral.

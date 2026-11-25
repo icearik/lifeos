@@ -1,0 +1,1 @@
+Employment benefits handbook. Annual paid vacation is 18 days. Professional development reimbursement is $1,200 per year. Remote work is allowed on Wednesdays. Expense claims must be filed within 30 days. The retirement match is 4 percent of eligible pay.
