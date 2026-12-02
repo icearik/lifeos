@@ -345,7 +345,7 @@ The Sprint 4 CI pipeline:
 | 3 | dbt staging, dimensional models, finance marts, reconciliation, CI | Implementation provided; validate locally/CI |
 | 4 | Dagster job, retry, opt-in daily schedule, run history, end-to-end CI | Implementation provided; validate locally/CI |
 | 5 | Local document ingestion, embeddings, vector retrieval, citation plumbing tests | Implementation provided; verify locally/CI |
-| 6 | Guarded AI analytical tools, grounded Q&A, personal briefings | Planned |
+| 6 | Guarded AI analytical tools, grounded Q&A, personal briefings | Implemented; verify locally/CI |
 | 7 | Authentication, user workspaces, dashboard, conversational UI | Planned |
 
 ## Known limitations and future hardening
@@ -394,3 +394,8 @@ Use synthetic documents only. The RAG service is opt-in with `--profile rag`; th
 ## Sprint 5.1 — Expanded semantic benchmark
 
 50 labeled questions across eight synthetic documents; see [benchmark guide](docs/sprints/sprint-05-benchmark.md). CI checks dataset integrity and metric logic. Run the real model benchmark locally.
+
+
+## Sprint 6 — Financial assistant
+
+Read-only fixed SQL tools, bounded LLM planning, cited tool results and offline monthly briefings. See [Sprint 6 guide](docs/sprints/sprint-06.md). Generated claims remain unverified.

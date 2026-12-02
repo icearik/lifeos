@@ -118,6 +118,7 @@ jobs:
           python -m pip install "httpx>=0.27,<1"
           python -m pytest tests/test_rag_hardening.py -v
           python -m pytest tests/test_benchmark.py -v
+          python -m pytest tests/test_assistant_tools.py tests/test_assistant_db.py -v
           PYTHONPATH=.:tests python tests/eval_retrieval.py
       - name: Validate RAG Compose profile
         run: |
