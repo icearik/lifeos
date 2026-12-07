@@ -407,3 +407,19 @@ See [hardening guide](docs/sprints/sprint-06-hardening.md). Assistant requires a
 ## Sprint 6.2 — Planner optimization
 
 See [optimization guide](docs/sprints/sprint-06-optimization.md). JSON mode, trusted scope injection and diagnostic benchmark modes E0–E4.
+
+## Sprint 6.3 — Generalization
+
+See [readiness guide](docs/sprints/sprint-06-readiness.md). Sprint 6.2 E4 measured 96% exact accuracy on 50 development cases; held-out results pending.
+
+## Sprint 6.4 — Planner generalization
+
+See [experiment guide](docs/sprints/sprint-06-generalization.md). G0 baseline: 69% exact, 48.57% recall on 100 development cases. New results pending.
+
+## Sprint 6.4.1 — Corrective validation
+
+G6 isolates validation fixes; G7 adds prompt changes. See [replay guide](docs/sprints/sprint-06-corrective.md). Results pending.
+
+## Sprint 6.5 — Frozen G6 planner
+
+Action-based assistant: explicit dates → G6 JSON planner → action-aware normalization → scope/date/tool validation → read-only tools → deterministic evidence rendering. G6 development benchmark: 93% exact, 100% validity, 95.71% recall, 73.33% unsupported abstention; live/replay provenance unconfirmed. Fresh synthetic benchmark results pending. See [finalization guide](docs/sprints/sprint-06-finalization.md).

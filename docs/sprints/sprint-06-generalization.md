@@ -1,0 +1,2 @@
+# Sprint 6.4
+G0 original action planner; G1 E4 on executable subset with grounding; G2 expanded examples; G3 uniform schema; G4 expanded examples plus extracted dates; G5 uniform schema plus dates. G3 and G4 are parallel ablations. Run `python -m assistant_tools.generalization_eval PATH --mode G5`. Optional `--capture-synthetic` only for synthetic data. Existing benchmarks unchanged. CLI action path uses G5. No live inference verified. Fresh independent evaluation still required. Date membership is not semantic authorization or comparison direction validation.

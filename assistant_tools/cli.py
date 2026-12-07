@@ -16,7 +16,7 @@ def main():
         if conn.execute('SELECT current_user').fetchone()[0]!='lifeos_assistant': p.error('Expected lifeos_assistant role')
         factory=lru_cache(maxsize=1)(LocalEmbedder)
         dispatch=lambda n,v:execute(n,v,conn,factory)
-        if a.mode=='ask': result=run(a.question,a.account_id,dispatch)
+        if a.mode=='ask': result=run(a.question,a.account_id,dispatch,actions=True)
         else:
             args=dict(month=a.month,account_id=a.account_id,currency='USD'); result={n:dispatch(n,args) for n in ('cashflow','spending')}
     print(json.dumps(result,indent=2)); return int(result.get('status')=='failed')

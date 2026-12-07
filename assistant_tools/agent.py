@@ -77,7 +77,7 @@ def plan(output,account_id,*,legacy=False):
         seen.add(key); normalized.append(item)
     return normalized
 
-def run(question,account_id,dispatch,call=model_call):
+def run(question,account_id,dispatch,call=model_call,*,actions=False):
     request_id=str(uuid4()); start=time.monotonic(); evidence=[]; status='failed'
     def log(event,**fields): print(json.dumps(dict(event=event,request_id=request_id,**fields)),file=sys.stderr)
     def result(answer,citations,error=None):
@@ -89,7 +89,18 @@ def run(question,account_id,dispatch,call=model_call):
             account_id=str(UUID(account_id))
             if not 1<=len(question.strip())<=2000: raise ValueError()
         except (ValueError,TypeError,AttributeError): raise Failure('invalid_request')
-        t=time.monotonic(); calls=plan(call(PLAN,dict(question=question)),account_id); log('plan_completed',duration_ms=round((time.monotonic()-t)*1000,2),count=len(calls))
+        t=time.monotonic()
+        if actions:
+            from .decision import PROMPT, decide, clarification
+            from .generalization import route
+            decision=route(question,account_id,call)
+            if decision['action']!='execute':
+                status='clarification_required' if decision['action']=='clarify' else 'abstained'
+                return dict(result(clarification(decision) if status=='clarification_required' else 'Unsupported request.',[]),decision=decision)
+            calls=decision['calls']
+        else:
+            calls=plan(call(PLAN,dict(question=question)),account_id)
+        log('plan_completed',duration_ms=round((time.monotonic()-t)*1000,2),count=len(calls))
         for item in calls:
             t=time.monotonic()
             try: data=dispatch(item['name'],item['args'])
