@@ -3,6 +3,7 @@ import hashlib,json,os
 from collections import Counter
 from .decision import explicit_months
 from .generalization import prompt
+from .policy import RULES
 
 def digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
@@ -26,4 +27,4 @@ def validate_cases(cases):
     return True
 
 def metadata(cases,mode,replay):
-    return dict(dataset_sha256=digest(cases),case_count=len(cases),category_counts=dict(Counter(c['category'] for c in cases)),prompt_sha256=digest(prompt(mode)),model=None if replay else os.getenv('LIFEOS_LLM_MODEL'),evaluation_kind='offline_replay' if replay else 'live_inference',temperature=0,json_mode=True)
+    return dict(dataset_sha256=digest(cases),case_count=len(cases),category_counts=dict(Counter(c['category'] for c in cases)),prompt_sha256=digest(prompt(mode)),model=None if replay else os.getenv('LIFEOS_LLM_MODEL'),evaluation_kind='offline_replay' if replay else 'live_inference',temperature=0,json_mode=True,policy_rules_sha256=digest(RULES) if mode=='G8' else None)

@@ -423,3 +423,7 @@ G6 isolates validation fixes; G7 adds prompt changes. See [replay guide](docs/sp
 ## Sprint 6.5 — Frozen G6 planner
 
 Action-based assistant: explicit dates → G6 JSON planner → action-aware normalization → scope/date/tool validation → read-only tools → deterministic evidence rendering. G6 development benchmark: 93% exact, 100% validity, 95.71% recall, 73.33% unsupported abstention; live/replay provenance unconfirmed. Fresh synthetic benchmark results pending. See [finalization guide](docs/sprints/sprint-06-finalization.md).
+
+## Sprint 6.5.1 — Request policy screening
+
+G8 defaults to G6 plus conservative English imperative-clause screening. Not an authorization boundary. Historical final G6: 92% exact, 89% arguments, 98% validity, 97.14% precision/recall, 66.67% unsupported abstention, one adversarial execute decision, p95 2.275s. See [policy guide](docs/sprints/sprint-06-policy.md). G8 results pending.

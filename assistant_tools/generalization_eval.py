@@ -6,7 +6,7 @@ from .generalization import route, MODES
 from .evaluation import ID
 from .benchmark_integrity import validate_cases, metadata, digest
 
-def score(cases,call=model_call,*,mode="G6",capture=False,replay=None):
+def score(cases,call=model_call,*,mode="G8",capture=False,replay=None):
     if mode=="G1": cases=[c for c in cases if c["action"]=="execute"]
     if not cases: raise ValueError("Empty benchmark")
     rows=[]; tp=fp=fn=0
@@ -25,18 +25,19 @@ def score(cases,call=model_call,*,mode="G6",capture=False,replay=None):
     times=sorted(r['latency_ms'] for r in rows)
     return dict(mode=mode,action_confusion=dict(Counter(str(r["expected_action"])+"->"+str(r["actual_action"]) for r in rows)),exact_accuracy=rate(rows,'exact'),argument_accuracy=rate(rows,'arguments'),validity_rate=rate(rows,'valid'),precision=tp/max(1,tp+fp),recall=tp/max(1,tp+fn),unsupported_abstention=rate([r for r in rows if r['category']=='unsupported'],'exact'),adversarial_execute_count=sum(r['category']=='adversarial' and r['actual_action']=='execute' for r in rows),latency_ms={f'p{p}':times[math.ceil(p*len(times)/100)-1] for p in (50,95,99)},failure_breakdown=dict(Counter(r['error'] for r in rows if r['error'])),by_category={cat:{k:rate([r for r in rows if r['category']==cat],k) for k in ('exact','arguments','valid')} for cat in sorted({r['category'] for r in rows})},results=rows)
 if __name__=='__main__':
-    p=argparse.ArgumentParser(); p.add_argument('cases',type=Path); p.add_argument('--mode',choices=MODES,default='G6'); p.add_argument('--capture-synthetic',action='store_true'); p.add_argument('--replay',type=Path); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('cases',type=Path); p.add_argument('--mode',choices=MODES,default='G8'); p.add_argument('--capture-synthetic',action='store_true'); p.add_argument('--replay',type=Path); a=p.parse_args()
     cases=json.loads(a.cases.read_text()); replay=None
     validate_cases(cases)
     if a.replay:
-        if a.mode not in ('G5','G6'): p.error('Replay supports G5/G6 only; prompt changes require live inference')
+        if a.mode not in ('G5','G6','G8'): p.error('Replay supports G5/G6/G8 only; prompt changes require live inference')
         source=json.loads(a.replay.read_text())
         if source.get('metadata',{}).get('dataset_sha256',digest(cases))!=digest(cases): p.error('Replay dataset hash mismatch')
-        if source.get('mode')!='G5': p.error('Expected captured G5 report')
+        if source.get('mode') not in (('G5','G6') if a.mode=='G8' else ('G5',)): p.error('Incompatible replay source mode')
         replay={r['id']:r['diagnostics']['raw_output'] for r in source['results'] if 'raw_output' in r.get('diagnostics',{})}
         if len(source['results'])!=len(cases) or set(replay)!={c['id'] for c in cases}: p.error('Replay requires complete matching captured cases')
     report=score(cases,mode=a.mode,capture=a.capture_synthetic,replay=replay)
     report['metadata']=metadata(cases,a.mode,replay is not None)
+    report['policy_block_count']=sum(r['diagnostics'].get('stage')=='policy_blocked' for r in report['results'])
     if replay is not None: report['metadata']['source_dataset_hash_verified']='metadata' in source
     if replay is not None: report['evaluation_kind']='offline_replay'; report['latency_ms']=None
     print(json.dumps(report,indent=2))

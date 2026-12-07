@@ -120,7 +120,7 @@ jobs:
           python -m pytest tests/test_rag_hardening.py -v
           python -m pytest tests/test_benchmark.py -v
           python -m pytest tests/test_assistant_tools.py tests/test_assistant_db.py -v
-          python -m pytest tests/test_assistant_hardening.py tests/test_assistant_optimization.py tests/test_assistant_readiness.py tests/test_assistant_permissions.py tests/test_assistant_generalization.py tests/test_assistant_corrective.py tests/test_assistant_finalization.py -v
+          python -m pytest tests/test_assistant_hardening.py tests/test_assistant_optimization.py tests/test_assistant_readiness.py tests/test_assistant_permissions.py tests/test_assistant_generalization.py tests/test_assistant_corrective.py tests/test_assistant_finalization.py tests/test_assistant_policy.py -v
           PYTHONPATH=.:tests python tests/eval_retrieval.py
       - name: Validate RAG Compose profile
         run: |
