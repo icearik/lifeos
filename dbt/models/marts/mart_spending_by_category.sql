@@ -1,3 +1,4 @@
+{{ config(grants={'select': ['lifeos_assistant']}) }}
 select
     account_id, currency, transaction_month, category,
     count(*) as expense_transaction_count,

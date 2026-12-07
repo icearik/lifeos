@@ -82,3 +82,5 @@ Thumbs.db
 
 data/documents/*
 !data/documents/sample.md
+
+*.code-workspace
