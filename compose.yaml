@@ -102,6 +102,8 @@ services:
       - ./tests/benchmark:/workspace/tests/benchmark:ro
       - rag_model_cache:/root/.cache/huggingface
     environment:
+      ASSISTANT_DATABASE_URL: ${ASSISTANT_DATABASE_URL:-}
+      LIFEOS_LLM_TIMEOUT: ${LIFEOS_LLM_TIMEOUT:-120}
       LIFEOS_LLM_ENDPOINT: ${LIFEOS_LLM_ENDPOINT:-}
       LIFEOS_LLM_MODEL: ${LIFEOS_LLM_MODEL:-}
       LIFEOS_LLM_API_KEY: ${LIFEOS_LLM_API_KEY:-}

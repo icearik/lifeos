@@ -399,3 +399,11 @@ Use synthetic documents only. The RAG service is opt-in with `--profile rag`; th
 ## Sprint 6 — Financial assistant
 
 Read-only fixed SQL tools, bounded LLM planning, cited tool results and offline monthly briefings. See [Sprint 6 guide](docs/sprints/sprint-06.md). Generated claims remain unverified.
+
+## Sprint 6.1 — Hardening
+
+See [hardening guide](docs/sprints/sprint-06-hardening.md). Assistant requires a restricted database login; answers render tool evidence directly.
+
+## Sprint 6.2 — Planner optimization
+
+See [optimization guide](docs/sprints/sprint-06-optimization.md). JSON mode, trusted scope injection and diagnostic benchmark modes E0–E4.

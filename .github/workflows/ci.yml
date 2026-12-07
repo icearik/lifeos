@@ -53,6 +53,7 @@ jobs:
               'database/migrations/002_ingestion.sql',
               'database/migrations/003_ingestion_hardening.sql',
               'database/migrations/004_documents.sql',
+              'database/migrations/005_assistant_permissions.sql',
           ]
           with psycopg.connect(os.environ['DATABASE_URL']) as conn:
               for name in paths:
@@ -119,6 +120,7 @@ jobs:
           python -m pytest tests/test_rag_hardening.py -v
           python -m pytest tests/test_benchmark.py -v
           python -m pytest tests/test_assistant_tools.py tests/test_assistant_db.py -v
+          python -m pytest tests/test_assistant_hardening.py tests/test_assistant_optimization.py -v
           PYTHONPATH=.:tests python tests/eval_retrieval.py
       - name: Validate RAG Compose profile
         run: |
