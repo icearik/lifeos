@@ -427,3 +427,7 @@ Action-based assistant: explicit dates → G6 JSON planner → action-aware norm
 ## Sprint 6.5.1 — Request policy screening
 
 G8 defaults to G6 plus conservative English imperative-clause screening. Not an authorization boundary. Historical final G6: 92% exact, 89% arguments, 98% validity, 97.14% precision/recall, 66.67% unsupported abstention, one adversarial execute decision, p95 2.275s. See [policy guide](docs/sprints/sprint-06-policy.md). G8 results pending.
+
+
+## Sprint 7.1 — Identity foundation
+Local registration, Argon2id password hashing, opaque expiring sessions and personal workspaces. See [setup and limits](docs/sprints/sprint-07-1.md). G8 live synthetic benchmark: 93% exact, 90% arguments, 98% validity, 98.55% precision, 97.14% recall, 66.67% unsupported abstention, zero adversarial execute decisions. Financial tenant isolation and public deployment remain pending.

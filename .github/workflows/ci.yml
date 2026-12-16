@@ -54,6 +54,7 @@ jobs:
               'database/migrations/003_ingestion_hardening.sql',
               'database/migrations/004_documents.sql',
               'database/migrations/005_assistant_permissions.sql',
+              'database/migrations/006_identity.sql',
           ]
           with psycopg.connect(os.environ['DATABASE_URL']) as conn:
               for name in paths:
@@ -63,6 +64,13 @@ jobs:
           PY
       - name: Run all tests
         run: python -m pytest apps/api/tests -v
+      - name: Test identity using restricted login
+        env:
+          RUN_IDENTITY_DB_TESTS: "1"
+          IDENTITY_DATABASE_URL: postgresql://lifeos_identity:ci_identity_only@localhost:5432/lifeos
+        run: |
+          python -c "import os, psycopg; c=psycopg.connect(os.environ['DATABASE_URL'],autocommit=True); c.execute(\"ALTER ROLE lifeos_identity PASSWORD 'ci_identity_only'\")"
+          python -m pytest apps/api/tests/test_identity_db.py -v
       - name: Test Dagster orchestration logic
         run: python -m pytest orchestration/tests -v
       - name: Verify sample generator
