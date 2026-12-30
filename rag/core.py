@@ -46,7 +46,7 @@ def _vector(values: list[float]) -> str:
     return '[' + ','.join(str(float(v)) for v in values) + ']'
 
 
-def index_file(path: Path, *, source_key: str, conn, embedder) -> dict:
+def index_file(path: Path, *, source_key: str, conn, embedder, workspace_id: UUID | None = None) -> dict:
     if not source_key or len(source_key) > 500:
         raise ValueError('source_key required (max 500 chars)')
     if path.suffix.lower() not in ('.txt', '.md'):
@@ -59,7 +59,9 @@ def index_file(path: Path, *, source_key: str, conn, embedder) -> dict:
     if not pieces:
         raise ValueError('Document is empty')
     digest = hashlib.sha256(data).hexdigest()
-    existing = conn.execute('SELECT document_id,content_hash FROM rag_documents WHERE source_key=%s', (source_key,)).fetchone()
+    existing = conn.execute('''SELECT document_id,content_hash FROM rag_documents
+        WHERE workspace_id IS NOT DISTINCT FROM %s::uuid AND source_key=%s
+        FOR UPDATE''', (workspace_id, source_key)).fetchone()
     if existing and existing[1] == digest:
         return {'status': 'skipped', 'document_id': str(existing[0]), 'chunks': 0}
     vectors = embedder.encode(pieces)
@@ -67,10 +69,10 @@ def index_file(path: Path, *, source_key: str, conn, embedder) -> dict:
         raise ValueError('Embedding count mismatch')
     # One transaction: no partial document versions or partially replaced chunks.
     with conn.transaction():
-        row = conn.execute('''INSERT INTO rag_documents(source_key,content_hash,title)
-            VALUES (%s,%s,%s) ON CONFLICT(source_key) DO UPDATE SET
+        row = conn.execute('''INSERT INTO rag_documents(workspace_id,source_key,content_hash,title)
+            VALUES (%s,%s,%s,%s) ON CONFLICT(workspace_id,source_key) DO UPDATE SET
             content_hash=excluded.content_hash,title=excluded.title,updated_at=now()
-            RETURNING document_id''', (source_key, digest, path.name)).fetchone()
+            RETURNING document_id''', (workspace_id, source_key, digest, path.name)).fetchone()
         document_id = row[0]
         conn.execute('DELETE FROM rag_chunks WHERE document_id=%s', (document_id,))
         for i, (piece, vec) in enumerate(zip(pieces, vectors)):
@@ -79,7 +81,7 @@ def index_file(path: Path, *, source_key: str, conn, embedder) -> dict:
     return {'status': 'indexed', 'document_id': str(document_id), 'chunks': len(pieces)}
 
 
-def retrieve(question: str, *, conn, embedder, limit: int = 4, min_similarity: float = 0.25) -> list[dict]:
+def retrieve(question: str, *, conn, embedder, limit: int = 4, min_similarity: float = 0.25, workspace_id: UUID | None = None) -> list[dict]:
     if not question.strip() or len(question) > 2000:
         raise ValueError('Question must contain 1-2000 characters')
     if not 1 <= limit <= 20:
@@ -88,9 +90,9 @@ def retrieve(question: str, *, conn, embedder, limit: int = 4, min_similarity: f
     rows = conn.execute('''SELECT d.source_key,d.title,c.ordinal,c.content,
                 1 - (c.embedding <=> %s::vector) AS similarity
             FROM rag_chunks c JOIN rag_documents d ON d.document_id=c.document_id
-            WHERE c.embedding_model=%s
+            WHERE c.embedding_model=%s AND d.workspace_id IS NOT DISTINCT FROM %s::uuid
             ORDER BY c.embedding <=> %s::vector, d.source_key, c.ordinal
-            LIMIT %s''', (vec, embedder.name, vec, limit)).fetchall()
+            LIMIT %s''', (vec, embedder.name, workspace_id, vec, limit)).fetchall()
     return [dict(source_key=r[0], title=r[1], chunk=r[2], text=r[3], similarity=float(r[4]))
             for r in rows if float(r[4]) >= min_similarity]
 
