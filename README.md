@@ -4,7 +4,7 @@
 
 LifeOS is an incremental engineering project spanning **data engineering, backend development, and AI engineering**. Its first vertical slice is personal-finance CSV ingestion and analytics, developed with **synthetic data**. The longer-term vision includes document retrieval, grounded AI assistance, and a personal dashboard.
 
-> **Project status (Sprint 7.2):** LifeOS now includes the identity foundation and a tenant-isolation implementation for accounts, transactions, documents, and two analytical marts. Validate the new migration and PostgreSQL/CI tests before treating it as ready. The platform remains local-only; no public assistant or upload endpoint yet.
+> **Project status (Sprint 7.3):** LifeOS now connects its G8 assistant and deterministic finance tools to authenticated workspace-scoped reads in a separate query API. The platform remains local-only: verify the Docker image, local planner and CI before relying on it, and do not expose it publicly yet.
 
 ## Architecture
 
@@ -22,9 +22,12 @@ flowchart LR
     Staging --> Core[dim_accounts / fct_transactions]
     Core --> Marts[Monthly cashflow / Category spending]
     Staging --> Recon[Ingestion reconciliation]
-    Marts -. future .-> Assistant[AI assistant / dashboard]
-    Docs[Documents] -. future .-> RAG[Document retrieval / RAG]
-    RAG -. future .-> Assistant
+    Marts --> RLS[Restricted tenant role / RLS]
+    Docs[Documents] --> RAG[Document retrieval / pgvector]
+    RAG --> RLS
+    RLS --> Assistant[Authenticated query API]
+    Identity[Identity API / bearer sessions] --> Assistant
+    Assistant -. future .-> Dashboard[Web dashboard]
 ```
 
 The pipeline separates **ingestion** (validated and auditable source loading) from **transformation** (tested, reusable analytical models). Sprint 4 uses Dagster to coordinate CSV ingestion, dbt transformations/tests, and reconciliation. Standalone Sprint 3 dbt commands remain available.
@@ -44,6 +47,7 @@ The pipeline separates **ingestion** (validated and auditable source loading) fr
 | Document retrieval | Local embeddings, pgvector, cited extractive responses | Sprint 5 |
 | LLM synthesis and analytical tools | Guarded generation and tool calling | Sprint 6 |
 | Identity and tenant reads | Opaque sessions, workspace ownership, PostgreSQL RLS | Sprints 7.1–7.2 |
+| Authenticated query API | Isolated FastAPI process, G8 planner, deterministic analytics | Sprint 7.3 |
 | Web experience | Dashboard and conversational UI | Planned Sprint 8 |
 
 ## Repository structure
@@ -55,7 +59,10 @@ lifeos/
 │   │   ├── ingestion/
 │   │   │   ├── core.py           # Validation, audit, idempotency, atomic imports
 │   │   │   └── cli.py            # CSV import command
-│   │   ├── main.py
+│   │   ├── main.py              # Identity, metadata and legacy health
+│   │   ├── query_main.py        # Isolated assistant / analytics service
+│   │   ├── query_routes.py
+│   │   ├── query_service.py
 │   │   ├── config.py
 │   │   └── database.py
 │   └── tests/                    # Unit and database integration tests
@@ -63,7 +70,11 @@ lifeos/
 │   ├── init/001_schema.sql
 │   └── migrations/
 │       ├── 002_ingestion.sql
-│       └── 003_ingestion_hardening.sql
+│       ├── 003_ingestion_hardening.sql
+│       ├── 004_documents.sql
+│       ├── 005_assistant_permissions.sql
+│       ├── 006_identity.sql
+│       └── 007_workspace_isolation.sql
 ├── dbt/
 │   ├── dbt_project.yml
 │   ├── profiles.yml
@@ -79,6 +90,7 @@ lifeos/
 ├── scripts/generate_sample_data.py
 ├── rag/                           # Local document indexing and retrieval
 ├── infra/rag/Dockerfile
+├── infra/query-api/Dockerfile
 ├── compose.yaml
 ├── .github/workflows/ci.yml
 ├── docs/sprints/               # Historical sprint implementation guides
@@ -348,8 +360,9 @@ The Sprint 4 CI pipeline:
 | 5 | Local document ingestion, embeddings, vector retrieval, citation plumbing tests | Implementation provided; verify locally/CI |
 | 6 | Guarded AI analytical tools, grounded Q&A, personal briefings | Implemented; verify locally/CI |
 | 7.1 | Authentication and workspaces | Implemented; verify locally/CI |
-| 7.2 | Workspace ownership, RLS, scoped document indexing, protected reads | Implementation provided; verify locally/CI |
-| 7.3–7.5 | Authenticated assistant API, conversations, security hardening | Planned |
+| 7.2 | Workspace ownership, RLS, scoped document indexing, protected reads | Implemented; CI passed on sprint-7-2 |
+| 7.3 | Authenticated query API, G8 assistant and direct analytics | Implemented; verify live Docker/model and CI |
+| 7.4–7.5 | Conversations and production security hardening | Planned |
 | 8 | Web UI and initial deployment | Planned |
 
 ## Known limitations and future hardening
@@ -369,7 +382,7 @@ LifeOS is a **local-development project**, not a production-ready financial appl
 
 ---
 
-**Current focus:** Verify Sprint 7.2 migration, cross-workspace isolation, and dbt policy persistence; then integrate the authenticated assistant in Sprint 7.3.
+**Current focus:** Run the Sprint 7.3 query API against the local planner and synthetic workspace data, then add durable conversations in Sprint 7.4.
 
 
 ## Sprint 5 — Document retrieval
@@ -468,3 +481,47 @@ required. Fresh volumes still initialize 001 only; apply 002–007 in order.
 credentials, public uploads and member management are absent, and the AI
 assistant is not wired to the new role. Use synthetic data until release gates
 pass. Do not use the old assistant CLI to access owned data.
+
+## Sprint 7.3 — Authenticated assistant and analytics API
+
+See [the implementation and walkthrough](docs/sprints/sprint-07-3.md). Requires
+Sprint 7.2 and migrations 001–007; **no new database migration**. Add the
+planner settings from `.env.example` to your local `.env`, keep the tenant URL,
+and start the opt-in service:
+
+```bash
+docker compose up -d db api
+docker compose --profile assistant up -d --build query-api
+```
+
+- Identity and metadata Swagger UI: http://localhost:8000/docs
+- Query Swagger UI: http://localhost:8001/docs
+
+Log in on the identity API, use the same bearer token to authorize the query
+API, and select an owned account UUID for finance queries. Use an explicit
+month/year. Documents-only requests do not require an account.
+
+| Method | Route (relative to /v1/workspaces/{workspace_id}) |
+| --- | --- |
+| POST | /assistant/ask |
+| GET | /analytics/cashflow |
+| GET | /analytics/spending |
+| GET | /analytics/compare |
+
+The query process has only the restricted tenant database URL, not the admin
+or identity URL. G8 runs once per request (with bounded transport retries),
+trusted scope is injected by the server, every tool runs under RLS, and
+authorization is rechecked before evidence leaves the service. The direct
+analytics endpoints require no LLM. The model receives the user's question
+and explicit months but **not** application-injected IDs, database rows or
+retrieved evidence; do not include private details in questions sent to an
+external planner. Remote HTTPS planners require explicit opt-in.
+No synthesis model receives financial results or document excerpts.
+
+CI retains previous tests and adds no-network query contract tests, a
+rendered Compose environment allowlist check, and a real PostgreSQL/dbt/
+pgvector two-tenant API integration test with deterministic planner/embeddings.
+
+**Local only:** no public deployment, uploads, conversation persistence,
+transport TLS, rate limits, or production resource controls yet. The old
+identity/admin API and ingestion remain separate trusted local processes.

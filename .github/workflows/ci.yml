@@ -40,6 +40,8 @@ jobs:
           docker compose config --quiet
           docker compose --profile analytics config --quiet
           docker compose --profile orchestration config --quiet
+          docker compose --profile assistant config --quiet
+          docker compose --profile assistant config --format json | python -c 'import json,sys; service=json.load(sys.stdin)["services"]["query-api"]; assert set(service["environment"]) == {"TENANT_DATABASE_URL","LIFEOS_LLM_ENDPOINT","LIFEOS_LLM_MODEL","LIFEOS_LLM_API_KEY","LIFEOS_QUERY_LLM_TIMEOUT","LIFEOS_ALLOW_REMOTE_PLANNER"}; assert "env_file" not in service'
           rm .env
       - name: Install dependencies
         run: |
@@ -68,6 +70,8 @@ jobs:
           PY
       - name: Run all tests
         run: python -m pytest apps/api/tests -v
+      - name: Test isolated query API contracts (no model server required)
+        run: python -m pytest tests/test_query_api.py -v
       - name: Test identity using restricted login
         env:
           RUN_IDENTITY_DB_TESTS: "1"
@@ -144,6 +148,7 @@ jobs:
         env:
           RUN_TENANT_DB_TESTS: "1"
           RUN_TENANT_DBT_TESTS: "1"
+          RUN_QUERY_DB_TESTS: "1"
           IDENTITY_DATABASE_URL: postgresql://lifeos_identity:ci_identity_only@localhost:5432/lifeos
           TENANT_DATABASE_URL: postgresql://lifeos_tenant:ci_tenant_only@localhost:5432/lifeos
           DBT_HOST: localhost
@@ -160,3 +165,4 @@ jobs:
               conn.execute("ALTER ROLE lifeos_tenant PASSWORD 'ci_tenant_only'")
           PYTHON
           python -m pytest apps/api/tests/test_workspace_db.py -v
+          python -m pytest tests/test_query_api_db.py -v

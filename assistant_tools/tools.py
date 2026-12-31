@@ -27,11 +27,16 @@ def validate(name, args):
 
 def money(x): return str(x) if isinstance(x, Decimal) else x
 
-def execute(name, args, conn, embedder_factory):
+def execute(name, args, conn, embedder_factory, *, workspace_id=None, prepared_query=None):
     validate(name,args)
     if name == 'documents':
-        from rag.core import retrieve
-        return {'source':'rag_chunks','rows':retrieve(args['question'],conn=conn,embedder=embedder_factory(),limit=4)}
+        from rag.core import retrieve, retrieve_prepared
+        if prepared_query is not None:
+            rows = retrieve_prepared(prepared_query, conn=conn, limit=4, workspace_id=workspace_id)
+        else:
+            rows = retrieve(args['question'], conn=conn, embedder=embedder_factory(),
+                            limit=4, workspace_id=workspace_id)
+        return {'source':'rag_chunks','rows':rows}
     params=(UUID(args['account_id']),args['currency'],month(args['month']))
     if name == 'spending':
         rows=conn.execute('SELECT category, spending_total FROM analytics.mart_spending_by_category WHERE account_id=%s AND currency=%s AND transaction_month=%s ORDER BY spending_total DESC, category LIMIT 20',params).fetchall()

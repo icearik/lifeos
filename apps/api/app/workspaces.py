@@ -4,7 +4,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Query, Response
 from psycopg.rows import dict_row
 
-from .identity import credential
+from .auth import credential
 from .tenant import workspace_connection
 
 router = APIRouter(prefix="/v1/workspaces", tags=["workspaces"])
