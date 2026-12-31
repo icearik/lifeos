@@ -40,6 +40,31 @@ services:
       - ./data/synthetic:/data/synthetic:ro
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 
+  query-api:
+    build:
+      context: .
+      dockerfile: infra/query-api/Dockerfile
+    profiles: [assistant]
+    ports:
+      - "127.0.0.1:8001:8001"
+    # Do NOT use env_file here: this process has no admin/identity credentials.
+    environment:
+      TENANT_DATABASE_URL: ${TENANT_DATABASE_URL:-}
+      LIFEOS_LLM_ENDPOINT: ${LIFEOS_LLM_ENDPOINT:-}
+      LIFEOS_LLM_MODEL: ${LIFEOS_LLM_MODEL:-}
+      LIFEOS_LLM_API_KEY: ${LIFEOS_LLM_API_KEY:-}
+      LIFEOS_QUERY_LLM_TIMEOUT: ${LIFEOS_QUERY_LLM_TIMEOUT:-20}
+      LIFEOS_ALLOW_REMOTE_PLANNER: ${LIFEOS_ALLOW_REMOTE_PLANNER:-false}
+    volumes:
+      - query_model_cache:/model-cache
+    depends_on:
+      db:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
   dbt:
     build:
       context: ./infra/dbt
@@ -116,3 +141,4 @@ volumes:
   postgres_data:
   dagster_state:
   rag_model_cache:
+  query_model_cache:

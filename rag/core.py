@@ -7,6 +7,7 @@ import hashlib
 import os
 import re
 from pathlib import Path
+from dataclasses import dataclass
 from uuid import UUID
 import psycopg
 
@@ -81,20 +82,40 @@ def index_file(path: Path, *, source_key: str, conn, embedder, workspace_id: UUI
     return {'status': 'indexed', 'document_id': str(document_id), 'chunks': len(pieces)}
 
 
-def retrieve(question: str, *, conn, embedder, limit: int = 4, min_similarity: float = 0.25, workspace_id: UUID | None = None) -> list[dict]:
+@dataclass(frozen=True)
+class PreparedQuery:
+    vector: str
+    model: str
+
+
+def prepare_query(question: str, embedder) -> PreparedQuery:
+    """Compute the embedding before entering a database transaction."""
     if not question.strip() or len(question) > 2000:
         raise ValueError('Question must contain 1-2000 characters')
+    return PreparedQuery(_vector(embedder.encode([question])[0]), embedder.name)
+
+
+def retrieve_prepared(prepared: PreparedQuery, *, conn, limit: int = 4,
+                      min_similarity: float = 0.25, workspace_id: UUID | None = None) -> list[dict]:
     if not 1 <= limit <= 20:
         raise ValueError('limit must be 1-20')
-    vec = _vector(embedder.encode([question])[0])
+    vec = prepared.vector
     rows = conn.execute('''SELECT d.source_key,d.title,c.ordinal,c.content,
                 1 - (c.embedding <=> %s::vector) AS similarity
             FROM rag_chunks c JOIN rag_documents d ON d.document_id=c.document_id
             WHERE c.embedding_model=%s AND d.workspace_id IS NOT DISTINCT FROM %s::uuid
             ORDER BY c.embedding <=> %s::vector, d.source_key, c.ordinal
-            LIMIT %s''', (vec, embedder.name, workspace_id, vec, limit)).fetchall()
+            LIMIT %s''', (vec, prepared.model, workspace_id, vec, limit)).fetchall()
     return [dict(source_key=r[0], title=r[1], chunk=r[2], text=r[3], similarity=float(r[4]))
             for r in rows if float(r[4]) >= min_similarity]
+
+
+def retrieve(question: str, *, conn, embedder, limit: int = 4, min_similarity: float = 0.25, workspace_id: UUID | None = None) -> list[dict]:
+    if not 1 <= limit <= 20:
+        raise ValueError('limit must be 1-20')
+    return retrieve_prepared(prepare_query(question, embedder), conn=conn,
+                             limit=limit, min_similarity=min_similarity,
+                             workspace_id=workspace_id)
 
 
 def answer(question: str, evidence: list[dict]) -> dict:

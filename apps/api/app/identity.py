@@ -2,12 +2,11 @@
 import os
 from contextlib import contextmanager
 from fastapi import APIRouter, Depends, HTTPException, Response
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, EmailStr, Field, ConfigDict
-from .security import hash_password, verify_password, new_token, token_digest
+from .security import hash_password, verify_password, new_token
+from .auth import credential
 
 router = APIRouter(prefix='/v1', tags=['identity'])
-bearer = HTTPBearer(auto_error=False)
 # Equalize the expensive verification path for unknown emails.
 DUMMY = hash_password('not-a-real-user-password')
 
@@ -28,11 +27,6 @@ def connection():
             raise HTTPException(503, 'Incorrect identity database role')
         conn.execute("SET LOCAL statement_timeout = '5s'")
         yield conn
-
-def credential(auth: HTTPAuthorizationCredentials = Depends(bearer)):
-    if not auth or len(auth.credentials) > 128:
-        raise HTTPException(401, 'Invalid session', headers={'WWW-Authenticate':'Bearer'})
-    return token_digest(auth.credentials)
 
 def current_user(conn, digest):
     row = conn.execute('SELECT u.user_id,u.email FROM identity.sessions s JOIN identity.users u USING(user_id) WHERE s.token_hash=%s AND s.expires_at>now()', (digest,)).fetchone()

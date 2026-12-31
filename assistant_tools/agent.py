@@ -62,6 +62,7 @@ def plan(output,account_id,*,legacy=False):
         if not isinstance(args,dict): reject('invalid_arguments')
         args=dict(args)
         if name!='documents':
+            if account_id is None: raise Failure('account_required')
             if legacy:
                 if args.get('account_id')!=account_id: reject('account_mismatch')
             else:
@@ -77,7 +78,7 @@ def plan(output,account_id,*,legacy=False):
         seen.add(key); normalized.append(item)
     return normalized
 
-def run(question,account_id,dispatch,call=model_call,*,actions=False):
+def run(question,account_id,dispatch,call=model_call,*,actions=False,allow_missing_account=False):
     request_id=str(uuid4()); start=time.monotonic(); evidence=[]; status='failed'
     def log(event,**fields): print(json.dumps(dict(event=event,request_id=request_id,**fields)),file=sys.stderr)
     def result(answer,citations,error=None):
@@ -86,7 +87,8 @@ def run(question,account_id,dispatch,call=model_call,*,actions=False):
         return out
     try:
         try:
-            account_id=str(UUID(account_id))
+            if account_id is not None or not allow_missing_account:
+                account_id=str(UUID(account_id))
             if not 1<=len(question.strip())<=2000: raise ValueError()
         except (ValueError,TypeError,AttributeError): raise Failure('invalid_request')
         t=time.monotonic()
