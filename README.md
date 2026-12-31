@@ -4,7 +4,7 @@
 
 LifeOS is an incremental engineering project spanning **data engineering, backend development, and AI engineering**. Its first vertical slice is personal-finance CSV ingestion and analytics, developed with **synthetic data**. The longer-term vision includes document retrieval, grounded AI assistance, and a personal dashboard.
 
-> **Project status (Sprint 5):** Sprints 1, 2, and 2.1 have implementation patches; Sprint 3 adds dbt analytics models and CI integration; Sprint 4 adds Dagster orchestration, an opt-in daily schedule, and end-to-end CI. Features below describe code delivered in these sprints, **not a claim that your local deployment or GitHub Actions have passed verification**. Sprint 5 adds local document indexing and cited retrieval; Sprints 6–7 remain planned.
+> **Project status (Sprint 7.2):** LifeOS now includes the identity foundation and a tenant-isolation implementation for accounts, transactions, documents, and two analytical marts. Validate the new migration and PostgreSQL/CI tests before treating it as ready. The platform remains local-only; no public assistant or upload endpoint yet.
 
 ## Architecture
 
@@ -42,8 +42,9 @@ The pipeline separates **ingestion** (validated and auditable source loading) fr
 | Analytical transformations | dbt Core + dbt-postgres | Sprint 3 |
 | Orchestration | Dagster (jobs, retries, opt-in daily schedule) | Sprint 4 |
 | Document retrieval | Local embeddings, pgvector, cited extractive responses | Sprint 5 |
-| LLM synthesis and analytical tools | Guarded generation and tool calling | Planned Sprint 6 |
-| Web experience | Dashboard and conversational UI | Planned Sprint 7 |
+| LLM synthesis and analytical tools | Guarded generation and tool calling | Sprint 6 |
+| Identity and tenant reads | Opaque sessions, workspace ownership, PostgreSQL RLS | Sprints 7.1–7.2 |
+| Web experience | Dashboard and conversational UI | Planned Sprint 8 |
 
 ## Repository structure
 
@@ -346,7 +347,10 @@ The Sprint 4 CI pipeline:
 | 4 | Dagster job, retry, opt-in daily schedule, run history, end-to-end CI | Implementation provided; validate locally/CI |
 | 5 | Local document ingestion, embeddings, vector retrieval, citation plumbing tests | Implementation provided; verify locally/CI |
 | 6 | Guarded AI analytical tools, grounded Q&A, personal briefings | Implemented; verify locally/CI |
-| 7 | Authentication, user workspaces, dashboard, conversational UI | Planned |
+| 7.1 | Authentication and workspaces | Implemented; verify locally/CI |
+| 7.2 | Workspace ownership, RLS, scoped document indexing, protected reads | Implementation provided; verify locally/CI |
+| 7.3–7.5 | Authenticated assistant API, conversations, security hardening | Planned |
+| 8 | Web UI and initial deployment | Planned |
 
 ## Known limitations and future hardening
 
@@ -357,7 +361,7 @@ The Sprint 4 CI pipeline:
 - Original files are not stored in immutable object storage; not every repeated observation has its own raw record.
 - Source corrections require an explicit versioning/reversal policy.
 - Dagster refreshes dbt models after imports only when its job runs; direct ingestion outside Dagster still requires a separate dbt build.
-- The database does not yet implement tenant-scoped authorization; do not expose financial data through a public API.
+- Tenant RLS now protects restricted read roles; admin ingestion and dbt still bypass RLS, so keep those credentials and services private. Public API deployment remains blocked.
 
 ## Security
 
@@ -365,7 +369,7 @@ LifeOS is a **local-development project**, not a production-ready financial appl
 
 ---
 
-**Current focus:** Validate Sprint 4 end-to-end (Dagster ingestion → dbt build/tests → reconciliation → GitHub Actions) before starting document ingestion and RAG in Sprint 5.
+**Current focus:** Verify Sprint 7.2 migration, cross-workspace isolation, and dbt policy persistence; then integrate the authenticated assistant in Sprint 7.3.
 
 
 ## Sprint 5 — Document retrieval
@@ -431,3 +435,36 @@ G8 defaults to G6 plus conservative English imperative-clause screening. Not an 
 
 ## Sprint 7.1 — Identity foundation
 Local registration, Argon2id password hashing, opaque expiring sessions and personal workspaces. See [setup and limits](docs/sprints/sprint-07-1.md). G8 live synthetic benchmark: 93% exact, 90% arguments, 98% validity, 98.55% precision, 97.14% recall, 66.67% unsupported abstention, zero adversarial execute decisions. Financial tenant isolation and public deployment remain pending.
+
+## Sprint 7.2 — Tenant isolation
+
+See [Sprint 7.2 implementation and walkthrough](docs/sprints/sprint-07-2.md).
+Apply migration `007_workspace_isolation.sql` after 006 (backup first), set a
+password for the new restricted `lifeos_tenant` role, and configure
+`TENANT_DATABASE_URL` in your existing `.env`. Rebuild API and RAG, then run
+`docker compose run --rm dbt build`. All earlier migrations 001–006 remain
+required. Fresh volumes still initialize 001 only; apply 002–007 in order.
+
+- Accounts and documents own a nullable workspace FK; transactions/chunks inherit
+  ownership through their parents. Unassigned pre-existing data stays invisible
+  to authenticated users until a trusted operator explicitly assigns it.
+- Tenant context binds the server-hashed bearer session and requested workspace
+  inside a read-only transaction. PostgreSQL checks expiry and active membership.
+  Both new endpoints require a valid session and return 404 for inaccessible
+  workspaces: `GET /v1/workspaces/{workspace_id}/accounts` and
+  `GET /v1/workspaces/{workspace_id}/documents`.
+- The old assistant login reads only unassigned synthetic/legacy documents and
+  finance marts. Both finance marts re-install RLS policies in dbt post-hooks.
+  Raw ingestion/audit data, identity tables, and ungranted dbt models remain
+  inaccessible to the tenant role.
+- Trusted document indexing supports `--workspace-id UUID`; source keys are
+  unique per workspace, including a separate NULL legacy namespace. Existing
+  RAG CLI and evaluation default to the legacy namespace.
+- CI applies migration 007, tests real tenant logins, session revocation,
+  cross-tenant reads, context reset, denied writes, and two complete dbt builds.
+  The old tests and earlier CI jobs remain enabled.
+
+**No public deployment yet:** the local API process still has admin/identity
+credentials, public uploads and member management are absent, and the AI
+assistant is not wired to the new role. Use synthetic data until release gates
+pass. Do not use the old assistant CLI to access owned data.

@@ -1,6 +1,7 @@
 import argparse
 import json
 from pathlib import Path
+from uuid import UUID
 from rag.core import LocalEmbedder, answer, connect, index_file, retrieve
 from rag.synthesis import synthesize
 
@@ -10,6 +11,7 @@ def main():
     add = sub.add_parser('index')
     add.add_argument('path', type=Path)
     add.add_argument('--source-key', required=True)
+    add.add_argument('--workspace-id', type=UUID, help='Trusted operator: index into this workspace; default is legacy')
     ask = sub.add_parser('ask')
     ask.add_argument('question')
     ask.add_argument('--limit', type=int, default=4)
@@ -18,7 +20,7 @@ def main():
     embedder = LocalEmbedder()
     with connect() as conn:
         if args.action == 'index':
-            output = index_file(args.path, source_key=args.source_key, conn=conn, embedder=embedder)
+            output = index_file(args.path, source_key=args.source_key, conn=conn, embedder=embedder, workspace_id=args.workspace_id)
         else:
             evidence = retrieve(args.question, conn=conn, embedder=embedder, limit=args.limit)
             output = synthesize(args.question, evidence) if args.generate else answer(args.question, evidence)

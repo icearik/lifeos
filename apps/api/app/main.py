@@ -2,6 +2,7 @@ from fastapi import FastAPI, HTTPException
 
 from app.database import check_database
 from app.identity import router as identity_router
+from app.workspaces import router as workspace_router
 
 
 app = FastAPI(
@@ -12,6 +13,7 @@ app = FastAPI(
 
 
 app.include_router(identity_router)
+app.include_router(workspace_router)
 
 @app.get("/health")
 def health():

@@ -58,6 +58,7 @@ jobs:
               'database/migrations/004_documents.sql',
               'database/migrations/005_assistant_permissions.sql',
               'database/migrations/006_identity.sql',
+              'database/migrations/007_workspace_isolation.sql',
           ]
           with psycopg.connect(os.environ['DATABASE_URL']) as conn:
               for name in paths:
@@ -138,3 +139,24 @@ jobs:
           printf 'POSTGRES_USER=lifeos\nPOSTGRES_PASSWORD=ci_compose_only\nPOSTGRES_DB=lifeos\n' > .env
           docker compose --profile rag config --quiet
           rm .env
+
+      - name: Verify tenant isolation and dbt policy persistence
+        env:
+          RUN_TENANT_DB_TESTS: "1"
+          RUN_TENANT_DBT_TESTS: "1"
+          IDENTITY_DATABASE_URL: postgresql://lifeos_identity:ci_identity_only@localhost:5432/lifeos
+          TENANT_DATABASE_URL: postgresql://lifeos_tenant:ci_tenant_only@localhost:5432/lifeos
+          DBT_HOST: localhost
+          DBT_PORT: "5432"
+          DBT_USER: lifeos
+          DBT_PASSWORD: test_password
+          DBT_DBNAME: lifeos
+          DBT_PROFILES_DIR: dbt
+        run: |
+          python - <<'PYTHON'
+          import os
+          import psycopg
+          with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+              conn.execute("ALTER ROLE lifeos_tenant PASSWORD 'ci_tenant_only'")
+          PYTHON
+          python -m pytest apps/api/tests/test_workspace_db.py -v

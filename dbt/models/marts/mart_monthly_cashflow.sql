@@ -1,4 +1,5 @@
-{{ config(grants={'select': ['lifeos_assistant']}) }}
+{{ config(grants={'select': ['lifeos_assistant', 'lifeos_tenant']},
+          post_hook="CALL identity.secure_finance_mart('{{ this }}'::regclass)") }}
 select
     account_id, currency, transaction_month,
     count(*) as transaction_count,
