@@ -7,7 +7,7 @@ COPY rag/requirements.txt /tmp/rag-requirements.txt
 RUN pip install --no-cache-dir -r /tmp/api-requirements.txt -r /tmp/rag-requirements.txt
 RUN groupadd --system query && useradd --system --gid query --home-dir /home/query --create-home query \
     && mkdir /model-cache && chown query:query /model-cache
-COPY apps/api/app/__init__.py apps/api/app/auth.py apps/api/app/security.py apps/api/app/tenant.py apps/api/app/query_main.py apps/api/app/query_routes.py apps/api/app/query_service.py /code/app/
+COPY apps/api/app/__init__.py apps/api/app/auth.py apps/api/app/security.py apps/api/app/tenant.py apps/api/app/query_main.py apps/api/app/query_routes.py apps/api/app/query_service.py apps/api/app/conversation_service.py apps/api/app/conversation_routes.py /code/app/
 COPY assistant_tools /code/assistant_tools
 COPY rag /code/rag
 USER query

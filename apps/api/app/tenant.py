@@ -1,4 +1,4 @@
-"""Request-scoped, read-only PostgreSQL access for authenticated workspaces."""
+"""Request-scoped, read-only-by-default PostgreSQL access for authenticated workspaces."""
 import os
 from contextlib import contextmanager
 from uuid import UUID
@@ -8,7 +8,7 @@ from fastapi import HTTPException
 
 
 @contextmanager
-def workspace_connection(workspace_id: UUID, digest: str):
+def workspace_connection(workspace_id: UUID, digest: str, *, write: bool = False):
     """Yield a tuple-row connection; never fall back to DATABASE_URL.
 
     PostgreSQL validates the session and membership for each statement via RLS.
@@ -20,7 +20,7 @@ def workspace_connection(workspace_id: UUID, digest: str):
         raise HTTPException(503, "Workspace service not configured")
     try:
         with psycopg.connect(url, connect_timeout=5) as conn:
-            conn.execute("SET TRANSACTION READ ONLY")
+            conn.execute("SET TRANSACTION READ WRITE" if write else "SET TRANSACTION READ ONLY")
             if conn.execute("SELECT current_user, session_user").fetchone() != (
                 "lifeos_tenant", "lifeos_tenant"
             ):

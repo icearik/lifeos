@@ -61,6 +61,7 @@ jobs:
               'database/migrations/005_assistant_permissions.sql',
               'database/migrations/006_identity.sql',
               'database/migrations/007_workspace_isolation.sql',
+              'database/migrations/008_conversations.sql',
           ]
           with psycopg.connect(os.environ['DATABASE_URL']) as conn:
               for name in paths:
@@ -71,7 +72,7 @@ jobs:
       - name: Run all tests
         run: python -m pytest apps/api/tests -v
       - name: Test isolated query API contracts (no model server required)
-        run: python -m pytest tests/test_query_api.py -v
+        run: python -m pytest tests/test_query_api.py tests/test_conversations.py -v
       - name: Test identity using restricted login
         env:
           RUN_IDENTITY_DB_TESTS: "1"
@@ -149,6 +150,7 @@ jobs:
           RUN_TENANT_DB_TESTS: "1"
           RUN_TENANT_DBT_TESTS: "1"
           RUN_QUERY_DB_TESTS: "1"
+          RUN_CONVERSATION_DB_TESTS: "1"
           IDENTITY_DATABASE_URL: postgresql://lifeos_identity:ci_identity_only@localhost:5432/lifeos
           TENANT_DATABASE_URL: postgresql://lifeos_tenant:ci_tenant_only@localhost:5432/lifeos
           DBT_HOST: localhost
@@ -165,4 +167,4 @@ jobs:
               conn.execute("ALTER ROLE lifeos_tenant PASSWORD 'ci_tenant_only'")
           PYTHON
           python -m pytest apps/api/tests/test_workspace_db.py -v
-          python -m pytest tests/test_query_api_db.py -v
+          python -m pytest tests/test_query_api_db.py tests/test_conversations_db.py -v

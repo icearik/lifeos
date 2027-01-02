@@ -85,7 +85,7 @@ def scoped_tool(name, args, *, workspace_id: UUID, digest: str,
                        workspace_id=workspace_id, prepared_query=prepared)
 
 
-def ask(workspace_id: UUID, digest: str, question: str, account_id: UUID | None):
+def ask(workspace_id: UUID, digest: str, question: str, account_id: UUID | None, *, plan_guard=None):
     # Never call the LLM on behalf of an unauthorized workspace or account.
     authorize(workspace_id, digest, account_id)
 
@@ -94,7 +94,7 @@ def ask(workspace_id: UUID, digest: str, question: str, account_id: UUID | None)
                            digest=digest, account_id=account_id)
 
     result = run(question, str(account_id) if account_id is not None else None,
-                 dispatch, call=planner, actions=True, allow_missing_account=True)
+                 dispatch, call=planner, actions=True, allow_missing_account=True, plan_guard=plan_guard)
     # Recheck after inference, including abstentions / clarification / failures.
     # A revoked session or ownership change must not return cached evidence.
     authorize(workspace_id, digest, account_id)

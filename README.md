@@ -525,3 +525,47 @@ pgvector two-tenant API integration test with deterministic planner/embeddings.
 **Local only:** no public deployment, uploads, conversation persistence,
 transport TLS, rate limits, or production resource controls yet. The old
 identity/admin API and ingestion remain separate trusted local processes.
+
+## Sprint 7.4 — Persistent conversations and structured clarification
+
+See [Sprint 7.4 implementation and walkthrough](docs/sprints/sprint-07-4.md).
+Requires Sprint 7.3. Back up the database, stop the query service, apply
+`database/migrations/008_conversations.sql` once as the migration owner,
+then rebuild the query API. Fresh databases require migrations 002–008
+after the 001 bootstrap.
+
+The existing stateless `/assistant/ask` and analytics routes remain compatible.
+New authenticated routes relative to `/v1/workspaces/{workspace_id}`:
+
+| Method | Route | Purpose |
+| --- | --- | --- |
+| POST | /conversations | Create conversation (version 0) |
+| GET | /conversations | List own conversations (paginated) |
+| GET | /conversations/{conversation_id} | Current version and pending slots |
+| GET | /conversations/{conversation_id}/turns | Paginated history metadata |
+| POST | /conversations/{conversation_id}/turns | New question or structured clarification |
+
+Every turn requires a client-generated UUID `client_turn_id` and the current
+`expected_version`. A pending monthly question can be continued with
+`"clarification": {"month": "2026-01"}`; a comparison requires both months.
+The prior question is reconstructed server-side; the normalized planner
+must respect the specified intent and dates before any tool executes.
+Stale or already-committed turns return 409 and must be reconciled by reading
+conversation state. No tool results are replayed on duplicate submission.
+
+Conversation state is scoped to the individual user **and** workspace via
+PostgreSQL RLS. Short read/write transactions surround inference, which
+runs outside database transactions. Only an atomic compare-and-swap with
+the append advances a conversation. Financial and document tables remain
+read-only to the tenant role. Persisted history contains user-supplied input,
+account selection, status and clarification metadata, **not** assistant
+answer text, raw financial evidence, document excerpts or citations.
+User-supplied questions may themselves contain sensitive information.
+
+CI includes migration 008, schema/plan-guard tests and real PostgreSQL
+integration tests for user/workspace isolation, continuation, stale and
+duplicate turns, concurrency, rollback and session revocation.
+
+**Local only:** use synthetic data. Unrestricted conversational follow-ups,
+history deletion/retention controls, uploads, frontend, TLS, rate limits,
+operational limits and deployment hardening are still pending.

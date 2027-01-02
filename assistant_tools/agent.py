@@ -78,7 +78,7 @@ def plan(output,account_id,*,legacy=False):
         seen.add(key); normalized.append(item)
     return normalized
 
-def run(question,account_id,dispatch,call=model_call,*,actions=False,allow_missing_account=False):
+def run(question,account_id,dispatch,call=model_call,*,actions=False,allow_missing_account=False,plan_guard=None):
     request_id=str(uuid4()); start=time.monotonic(); evidence=[]; status='failed'
     def log(event,**fields): print(json.dumps(dict(event=event,request_id=request_id,**fields)),file=sys.stderr)
     def result(answer,citations,error=None):
@@ -102,6 +102,7 @@ def run(question,account_id,dispatch,call=model_call,*,actions=False,allow_missi
             calls=decision['calls']
         else:
             calls=plan(call(PLAN,dict(question=question)),account_id)
+        if plan_guard is not None: plan_guard(calls)
         log('plan_completed',duration_ms=round((time.monotonic()-t)*1000,2),count=len(calls))
         for item in calls:
             t=time.monotonic()

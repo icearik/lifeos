@@ -13,6 +13,8 @@ apps/api/app/**
 !apps/api/app/query_main.py
 !apps/api/app/query_routes.py
 !apps/api/app/query_service.py
+!apps/api/app/conversation_service.py
+!apps/api/app/conversation_routes.py
 !assistant_tools/
 assistant_tools/**
 !assistant_tools/*.py
